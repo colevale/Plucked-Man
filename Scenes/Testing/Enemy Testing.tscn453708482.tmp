@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://dkiu0x42oub7s"]
+
+[ext_resource type="PackedScene" uid="uid://dvdoa4ffbr4of" path="res://Scenes/Testing/Box.tscn" id="2_pvio2"]
+[ext_resource type="PackedScene" uid="uid://bp14tv1jqivov" path="res://Scenes/Enemies/Fline Mine.tscn" id="4_b405d"]
+[ext_resource type="PackedScene" uid="uid://br5ujcjm6x6v5" path="res://Scenes/Enemies/Tankle.tscn" id="5_j24i1"]
+[ext_resource type="PackedScene" uid="uid://c174nq0003hbp" path="res://Scenes/Enemies/Scrubot.tscn" id="6_pvio2"]
+[ext_resource type="PackedScene" uid="uid://d06ef46xjkix6" path="res://Scenes/Enemies/Grabber.tscn" id="6_t8efy"]
+[ext_resource type="PackedScene" uid="uid://cc7quy4p36hry" path="res://Scenes/Level Objects/Pluckman Spawner.tscn" id="7_tseap"]
+
+[node name="EnemyTesting" type="Node2D" unique_id=607693179]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=487013643]
+zoom = Vector2(4, 4)
+
+[node name="Box" parent="." unique_id=328725460 instance=ExtResource("2_pvio2")]
+position = Vector2(0, 39)
+
+[node name="Box6" parent="." unique_id=1584940170 instance=ExtResource("2_pvio2")]
+position = Vector2(-32, 39)
+
+[node name="Box3" parent="." unique_id=1653827206 instance=ExtResource("2_pvio2")]
+position = Vector2(32, 39)
+
+[node name="Box2" parent="." unique_id=1801872198 instance=ExtResource("2_pvio2")]
+position = Vector2(-87, -85)
+
+[node name="Box9" parent="." unique_id=1377665103 instance=ExtResource("2_pvio2")]
+position = Vector2(-119, -85)
+
+[node name="Box10" parent="." unique_id=803085485 instance=ExtResource("2_pvio2")]
+position = Vector2(-55, -85)
+
+[node name="Box4" parent="." unique_id=691507996 instance=ExtResource("2_pvio2")]
+position = Vector2(45, -71)
+
+[node name="Box8" parent="." unique_id=181297162 instance=ExtResource("2_pvio2")]
+position = Vector2(65, 62)
+
+[node name="Box5" parent="." unique_id=481976442 instance=ExtResource("2_pvio2")]
+position = Vector2(76, -45)
+
+[node name="Box11" parent="." unique_id=1149943380 instance=ExtResource("2_pvio2")]
+position = Vector2(-121, 45)
+
+[node name="Box12" parent="." unique_id=957667252 instance=ExtResource("2_pvio2")]
+position = Vector2(-89, 45)
+
+[node name="Box7" parent="." unique_id=1644038858 instance=ExtResource("2_pvio2")]
+position = Vector2(100, 20)
+
+[node name="Fline Mine" parent="." unique_id=202463446 instance=ExtResource("4_b405d")]
+position = Vector2(43, -36)
+thrusterRotateSpeed = -1.5
+
+[node name="Scrubot" parent="." unique_id=1766134704 instance=ExtResource("6_pvio2")]
+position = Vector2(5, 15)
+turnOnPlayer = true
+attackSpeed = 4.0
+attackCooldownMax = 2.0
+
+[node name="Grabber" parent="." unique_id=118655659 instance=ExtResource("6_t8efy")]
+position = Vector2(-55, -70)
+
+[node name="Tankle" parent="." unique_id=1195821909 instance=ExtResource("5_j24i1")]
+position = Vector2(-122, 21)
+
+[node name="Pluckman Spawner" parent="." unique_id=1331374000 instance=ExtResource("7_tseap")]
+position = Vector2(-25, -16)

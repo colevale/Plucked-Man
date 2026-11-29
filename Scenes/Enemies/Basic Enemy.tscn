@@ -34,6 +34,7 @@ scale = Vector2(5, 1)
 texture = ExtResource("3_v4n5w")
 
 [node name="Contact Hitbox" type="Area2D" parent="." unique_id=2025154701]
+collision_mask = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Contact Hitbox" unique_id=194725216]
 position = Vector2(0, 1.5)
