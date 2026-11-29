@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://wtecctfxe1q6"]
+
+[ext_resource type="Texture2D" uid="uid://b6fh5wf78njth" path="res://Art/Sprites/Tiles/Tile 2.png" id="1_bamgi"]
+[ext_resource type="Texture2D" uid="uid://bpek65jw7rcp3" path="res://Art/Sprites/Tiles/Tile 3.png" id="2_gtxj1"]
+[ext_resource type="Texture2D" uid="uid://behig4ywdgxra" path="res://Art/Sprites/Tiles/Tile 1.png" id="3_sqlok"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8c4cd"]
+texture = ExtResource("1_bamgi")
+0:0/size_in_atlas = Vector2i(2, 2)
+0:0/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gusuq"]
+texture = ExtResource("2_gtxj1")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_g4v7s"]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_8c4cd")
+sources/1 = SubResource("TileSetAtlasSource_gusuq")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_l8wo6"]
+texture = ExtResource("3_sqlok")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_yf5fn"]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetAtlasSource_l8wo6")
+
+[node name="Level" type="Node2D" unique_id=159042618]
+
+[node name="Sections" type="Node" parent="." unique_id=1337151681]
+
+[node name="Main Hub" type="Node" parent="Sections" unique_id=214152316]
+
+[node name="Rooms" type="Node" parent="Sections/Main Hub" unique_id=1049253580]
+
+[node name="Room1" type="TileMapLayer" parent="Sections/Main Hub/Rooms" unique_id=406786312]
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Main Hub/Rooms/Room1" unique_id=841450156]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Main Hub/Rooms/Room1" unique_id=2077344294]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Main Hub/Rooms/Room1/RoomArea" unique_id=963028298]
+
+[node name="Room2" type="TileMapLayer" parent="Sections/Main Hub/Rooms" unique_id=2059073086]
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Main Hub/Rooms/Room2" unique_id=977348835]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Main Hub/Rooms/Room2" unique_id=785199986]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Main Hub/Rooms/Room2/RoomArea" unique_id=457672784]
+
+[node name="Room3" type="TileMapLayer" parent="Sections/Main Hub/Rooms" unique_id=1241733015]
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Main Hub/Rooms/Room3" unique_id=483356966]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Main Hub/Rooms/Room3" unique_id=1556373933]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Main Hub/Rooms/Room3/RoomArea" unique_id=1853721692]
+
+[node name="Room4" type="TileMapLayer" parent="Sections/Main Hub/Rooms" unique_id=206805565]
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Main Hub/Rooms/Room4" unique_id=54385965]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Main Hub/Rooms/Room4" unique_id=1195404537]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Main Hub/Rooms/Room4/RoomArea" unique_id=812360860]
+
+[node name="Tutorial" type="Node" parent="Sections" unique_id=1937570056]
+
+[node name="Rooms" type="Node" parent="Sections/Tutorial" unique_id=350895963]
+
+[node name="Section 1" type="Node" parent="Sections" unique_id=1360442082]
+
+[node name="Rooms" type="Node" parent="Sections/Section 1" unique_id=466466348]
+
+[node name="Section 2" type="Node" parent="Sections" unique_id=1376257499]
+
+[node name="Rooms" type="Node" parent="Sections/Section 2" unique_id=300479019]
+
+[node name="Section 3" type="Node" parent="Sections" unique_id=1854342714]
+
+[node name="Rooms" type="Node" parent="Sections/Section 3" unique_id=155155439]
+
+[node name="Boss Hallway" type="Node" parent="Sections" unique_id=1223418367]
+
+[node name="Rooms" type="Node" parent="Sections/Boss Hallway" unique_id=1774637038]
+
+[node name="Boss Room" type="Node" parent="Sections" unique_id=1107862479]
+
+[node name="Rooms" type="Node" parent="Sections/Boss Room" unique_id=1643365860]
