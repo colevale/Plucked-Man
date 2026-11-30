@@ -21,6 +21,15 @@ height = 28.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_57qmd"]
 radius = 12.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 85.00588
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(7, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
+size = Vector2(6.5, 20)
+
 [node name="Pluckman" type="CharacterBody2D" unique_id=581896398 groups=["Minion"]]
 collision_layer = 2056
 collision_mask = 9
@@ -41,5 +50,25 @@ collision_layer = 0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PickupArea" unique_id=1207322997]
 position = Vector2(0, -12)
 shape = SubResource("CircleShape2D_57qmd")
+
+[node name="Attack Radius" type="Area2D" parent="." unique_id=1819513588]
+position = Vector2(0, -12)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Attack Radius" unique_id=1493837042]
+shape = SubResource("CircleShape2D_g4v7s")
+debug_color = Color(0.6064575, 0.36521652, 1, 0.41960785)
+
+[node name="Hitboxes" type="Area2D" parent="." unique_id=184981039]
+position = Vector2(0, -12)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitboxes" unique_id=1723141848]
+position = Vector2(12, 0)
+shape = SubResource("RectangleShape2D_g4v7s")
+debug_color = Color(0.98860484, 0, 0.30533502, 0.41960785)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Hitboxes" unique_id=764316204]
+position = Vector2(-14, 0)
+shape = SubResource("RectangleShape2D_yf5fn")
+debug_color = Color(0.96992856, 0, 0.4612713, 0.41960785)
 
 [connection signal="body_entered" from="PickupArea" to="." method="_on_pickup_area_body_entered"]
