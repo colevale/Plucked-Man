@@ -138,8 +138,8 @@ func _on_contact_hitbox_body_entered(body: Node2D) -> void:
 		body._updateHP(contactDamage)
 		
 	if body.is_in_group("Minion") :
-		print("enemy working")
-		body._updateHP(contactDamage)
+		if body.pluckman_state != 0 :
+			body._updateHP(contactDamage)
 
 #Taking damage____________________________________________________________________
 func _updateHP(dir : int):

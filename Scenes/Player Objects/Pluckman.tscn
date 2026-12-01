@@ -28,10 +28,10 @@ radius = 85.00588
 size = Vector2(7, 20)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
-size = Vector2(6.5, 20)
+size = Vector2(7.25, 20)
 
 [node name="Pluckman" type="CharacterBody2D" unique_id=581896398 groups=["Minion"]]
-collision_layer = 2056
+collision_layer = 2057
 collision_mask = 9
 script = ExtResource("1_e8lqk")
 maxHP = 3
@@ -67,7 +67,7 @@ shape = SubResource("RectangleShape2D_g4v7s")
 debug_color = Color(0.98860484, 0, 0.30533502, 0.41960785)
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Hitboxes" unique_id=764316204]
-position = Vector2(-14, 0)
+position = Vector2(-13.625, 0)
 shape = SubResource("RectangleShape2D_yf5fn")
 debug_color = Color(0.96992856, 0, 0.4612713, 0.41960785)
 

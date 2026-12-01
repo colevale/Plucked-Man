@@ -229,14 +229,14 @@ camera = NodePath("../../../FollowCamera")
 spawned_obj = NodePath("../../../Player")
 
 [node name="Fline Mine" parent="." unique_id=118655659 instance=ExtResource("10_f6tis")]
-position = Vector2(92, -101)
+position = Vector2(93, -103)
 floor_block_on_wall = true
 idleSpeed = 4.0
 velocityDecayMult = 0.5
 attackSpeed = 100.0
 
 [node name="Tankle" parent="." unique_id=1365352674 instance=ExtResource("11_onw18")]
-position = Vector2(457, 24)
+position = Vector2(107, 24)
 floor_block_on_wall = true
 
 [node name="Grabber" parent="." unique_id=716182831 instance=ExtResource("12_lovgm")]
