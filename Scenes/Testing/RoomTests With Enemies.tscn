@@ -236,7 +236,7 @@ velocityDecayMult = 0.5
 attackSpeed = 100.0
 
 [node name="Tankle" parent="." unique_id=1365352674 groups=["Enemy"] instance=ExtResource("11_onw18")]
-position = Vector2(107, 24)
+position = Vector2(-78, -296)
 floor_block_on_wall = true
 minAngleRad = 0.0
 maxAngleRad = 1.5707963267948966
@@ -260,6 +260,6 @@ floor_block_on_wall = true
 walkSpeed = 20.0
 
 [node name="Scrubot" parent="." unique_id=1591534441 groups=["Enemy"] instance=ExtResource("13_ln2b3")]
-position = Vector2(4, -296)
+position = Vector2(213, 24)
 walkSpeed = 50.0
 attackSpeed = 2.5

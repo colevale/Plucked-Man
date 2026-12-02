@@ -97,25 +97,16 @@ _data = {
 
 [node name="Tankle" unique_id=118655659 instance=ExtResource("1_w6m6g")]
 script = ExtResource("2_lstfk")
-minAngleRad = null
-maxAngleRad = null
+minAngleRad = 0.0
+maxAngleRad = 1.5707963267948966
 angleOffsetRad = 3.142
 projectileScene = "res://Scenes/Testing/Projectile.tscn"
-walkSpeed = null
-startDirection = null
+walkSpeed = 10.0
+startDirection = 1.0
 customSearchlightBehavior = true
-turnOnPlayer = null
-attackSpeed = null
-attackCooldownMax = null
-canAttackColor = null
-cantAttackColor = null
-contactDamage = null
+turnOnPlayer = true
+turnOnMinion = true
 eyeRow = 3
-eyesNeutralPos = null
-eyesSidePos = null
-eyesSpeed = null
-eyesHurtTimerMax = null
-maxHP = null
 
 [node name="CollisionShape2D" parent="." index="0" unique_id=271179105]
 position = Vector2(0, 2)

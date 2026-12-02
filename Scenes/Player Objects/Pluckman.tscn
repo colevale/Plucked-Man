@@ -19,12 +19,12 @@ radius = 8.0
 height = 28.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_57qmd"]
-radius = 12.0
+radius = 16.0
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g4v7s"]
 
 [node name="Pluckman" type="CharacterBody2D" unique_id=581896398 groups=["Minion"]]
-collision_layer = 2057
+collision_layer = 2185
 collision_mask = 9
 script = ExtResource("1_e8lqk")
 maxHP = 3
@@ -41,7 +41,7 @@ shape = SubResource("CapsuleShape2D_lkpr1")
 collision_layer = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PickupArea" unique_id=1207322997]
-position = Vector2(0, -12)
+position = Vector2(0, -13)
 shape = SubResource("CircleShape2D_57qmd")
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=184981039]

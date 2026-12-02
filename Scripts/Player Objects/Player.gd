@@ -27,6 +27,8 @@ var heldPluckman: Node2D
 var holdingPluckman: bool = false
 var facingDirection: int = 1 #1 or -1 depending on direction
 
+var removeLock: bool = false
+
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
@@ -70,16 +72,17 @@ func _physics_process(delta: float) -> void:
 			pluckmanPos_hist.pop_back()
 
 	# Updates pluckman placement to target positions based on movement array
-	for i in range(pluckmanArray.size()):
-		var target_index = (i+1) * spacing
-		if target_index < pluckmanPos_hist.size():
-			pluckmanArray[i].targetPos = pluckmanPos_hist[target_index]
-			
-		# function to make sure that pluckmen know if player is grounded or not
-		if not is_on_floor():
-			pluckmanArray[i].change_playerGrounded(false)
-		elif is_on_floor():
-			pluckmanArray[i].change_playerGrounded(true)
+	if removeLock == false:
+		for i in range(pluckmanArray.size()):
+			var target_index = (i+1) * spacing
+			if target_index < pluckmanPos_hist.size():
+				pluckmanArray[i].targetPos = pluckmanPos_hist[target_index]
+				
+			# function to make sure that pluckmen know if player is grounded or not
+			if not is_on_floor():
+				pluckmanArray[i].change_playerGrounded(false)
+			elif is_on_floor():
+				pluckmanArray[i].change_playerGrounded(true)
 	
 	#Pluckman Throwing
 	if pluckmanArray.size() > 0:
@@ -120,6 +123,7 @@ func add_pluckman(newPluckman: Node2D) -> void:
 	pluckmanArray.append(newPluckman)
 	
 func remove_pluckman(pluckmanToRemove: Node2D) -> void:
+	removeLock = true
 	for i in range(pluckmanAmount):
 		if pluckmanArray.size() > 0 and pluckmanToRemove == pluckmanArray[i]:
 			pluckmanArray.remove_at(i)
@@ -129,6 +133,7 @@ func remove_pluckman(pluckmanToRemove: Node2D) -> void:
 			thrownPluckmen.remove_at(i)
 			print("found pluckman")
 			break
+	removeLock = false
 
 func addMorePluckman():
 	var currentPluckmenHeld = pluckmanArray.size() + thrownPluckmen.size()
