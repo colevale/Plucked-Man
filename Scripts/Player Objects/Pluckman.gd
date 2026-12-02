@@ -13,6 +13,7 @@ enum State { IDLE, FOLLOWING, THROWN, CONTROL}
 @export var follow_speed: float = 200.0
 @export var jump_velocity: float = -400.0
 @export var jump_threshold: float = 50.0
+@export var throwDamage: int = 3
 
 var player: Node2D
 var playerGrounded: bool = true
@@ -138,3 +139,8 @@ func _on_pickup_area_body_entered(body: Node2D) -> void:
 			player = body
 			change_state(1)
 			player.add_pluckman(self)
+
+func _on_hitbox_body_entered(body: Node2D) -> void:
+	if body.is_in_group("Enemy"):
+		if pluckman_state == State.THROWN:
+			body._updateHP(throwDamage)
