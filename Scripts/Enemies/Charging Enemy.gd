@@ -41,7 +41,7 @@ func _ready() -> void:
 
 #SCANNING_______________________________________________________________________
 func _scan(_delta : float):
-	if !isAttacking && attackCooldownCur <= 0 && searchRay.is_colliding() && searchRay.get_collider().get("name") == "Player" :
+	if !isAttacking && attackCooldownCur <= 0 && searchRay.is_colliding() && searchRay.get_collider().get("name") == "Player":
 		_attack(searchRay.get_collider())
 		attackCooldownCur = landCooldown
 		
@@ -56,6 +56,7 @@ func _attackMove(delta : float):
 
 func _attack(node : Node2D):
 	super._attack(node)
+	set_collision_layer_value(1, false)
 	if velocity.x > 0 :
 		treadsAnim.speed_scale = treadsSpeed * attackSpeed
 	else :
@@ -65,6 +66,7 @@ func _attack(node : Node2D):
 
 func _endAttack():
 	super._endAttack()
+	set_collision_layer_value(1, true)
 	if velocity.x > 0 :
 		treadsAnim.speed_scale = treadsSpeed
 	else :

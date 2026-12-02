@@ -27,6 +27,7 @@ var treadsAnim : AnimationPlayer
 var treadsSpeed : float
 
 @export var turnOnPlayer : bool = true
+@export var turnOnMinion : bool = true
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -79,7 +80,7 @@ func _shouldTurnAround(dir : float) -> bool :
 		return true
 	elif dir < 0 && !leftVertRay.is_colliding() :
 		return true
-	elif horizRay.is_colliding() && horizRay.get_collider() != null && (!horizRay.get_collider().is_in_group("Player") || turnOnPlayer):
+	elif horizRay.is_colliding() && horizRay.get_collider() != null && (!horizRay.get_collider().is_in_group("Player") || turnOnPlayer) && (!horizRay.get_collider().is_in_group("Minion") || turnOnMinion):
 		return true
 	
 	return false

@@ -228,23 +228,38 @@ level_scene = NodePath("..")
 camera = NodePath("../../../FollowCamera")
 spawned_obj = NodePath("../../../Player")
 
-[node name="Fline Mine" parent="." unique_id=118655659 instance=ExtResource("10_f6tis")]
-position = Vector2(92, -101)
+[node name="Fline Mine" parent="." unique_id=118655659 groups=["Enemy"] instance=ExtResource("10_f6tis")]
+position = Vector2(93, -103)
 floor_block_on_wall = true
 idleSpeed = 4.0
 velocityDecayMult = 0.5
 attackSpeed = 100.0
 
-[node name="Tankle" parent="." unique_id=1365352674 instance=ExtResource("11_onw18")]
-position = Vector2(457, 24)
+[node name="Tankle" parent="." unique_id=1365352674 groups=["Enemy"] instance=ExtResource("11_onw18")]
+position = Vector2(-78, -296)
 floor_block_on_wall = true
+minAngleRad = 0.0
+maxAngleRad = 1.5707963267948966
+walkSpeed = 10.0
+startDirection = 1.0
+turnOnPlayer = true
+attackSpeed = 20.0
+attackCooldownMax = 5.0
+canAttackColor = Color(0, 1, 0, 1)
+cantAttackColor = Color(1, 0, 0, 0.5)
+contactDamage = 1.0
+eyesNeutralPos = Vector2(0, 0)
+eyesSidePos = Vector2(0, 0)
+eyesSpeed = 2.0
+eyesHurtTimerMax = 0.5
+maxHP = 10
 
-[node name="Grabber" parent="." unique_id=716182831 instance=ExtResource("12_lovgm")]
+[node name="Grabber" parent="." unique_id=716182831 groups=["Enemy"] instance=ExtResource("12_lovgm")]
 position = Vector2(-13, -257)
 floor_block_on_wall = true
 walkSpeed = 20.0
 
-[node name="Scrubot" parent="." unique_id=1591534441 instance=ExtResource("13_ln2b3")]
-position = Vector2(4, -296)
+[node name="Scrubot" parent="." unique_id=1591534441 groups=["Enemy"] instance=ExtResource("13_ln2b3")]
+position = Vector2(213, 24)
 walkSpeed = 50.0
 attackSpeed = 2.5

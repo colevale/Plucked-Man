@@ -120,6 +120,7 @@ walkSpeed = 10.0
 startDirection = 1.0
 customSearchlightBehavior = false
 turnOnPlayer = false
+turnOnMinion = true
 eyeRow = 1
 eyesNeutralPos = Vector2(-9, 2)
 eyesSidePos = Vector2(-6, 3)

@@ -13,6 +13,7 @@ enum State { IDLE, FOLLOWING, THROWN, CONTROL}
 @export var follow_speed: float = 200.0
 @export var jump_velocity: float = -400.0
 @export var jump_threshold: float = 50.0
+@export var throwDamage: int = 3
 
 var player: Node2D
 var playerGrounded: bool = true
@@ -35,6 +36,7 @@ var move: bool = false
 func _ready():
 	#Turns off physics collider and sets the target position to where it is on spawn
 	change_state(0)
+	set_collision_layer_value(1, true)
 
 func _physics_process(delta: float) -> void:
 	# Changes what to do depending on state (For idle currently nothing but can be changed if we add pluckman spawners)
@@ -133,6 +135,12 @@ func _on_pickup_area_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Player"):
 		if pluckman_state != State.FOLLOWING and body.pluckmanArray.size() < 3: # Checks if the pluckman not following and if the array is the right size (should probably change to a get variable)
 			# Turns on physics collider, adds the pluckman, turns off pickup collider (a little redundant but can be changed later)
+			set_collision_layer_value(1, false)
 			player = body
 			change_state(1)
 			player.add_pluckman(self)
+
+func _on_hitbox_body_entered(body: Node2D) -> void:
+	if body.is_in_group("Enemy"):
+		if pluckman_state == State.THROWN:
+			body._updateHP(throwDamage)

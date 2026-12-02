@@ -138,8 +138,8 @@ func _on_contact_hitbox_body_entered(body: Node2D) -> void:
 		body._updateHP(contactDamage)
 		
 	if body.is_in_group("Minion") :
-		print("enemy working")
-		body._updateHP(contactDamage)
+		if (body.pluckman_state % 2) != 0 : #idle = 0, thrown = 2 therefore can only be damaged while following or in control state
+			body._updateHP(contactDamage)
 
 #Taking damage____________________________________________________________________
 func _updateHP(dir : int):

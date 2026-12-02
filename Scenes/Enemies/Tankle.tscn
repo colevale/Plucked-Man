@@ -105,6 +105,7 @@ walkSpeed = 10.0
 startDirection = 1.0
 customSearchlightBehavior = true
 turnOnPlayer = true
+turnOnMinion = true
 eyeRow = 3
 
 [node name="CollisionShape2D" parent="." index="0" unique_id=271179105]
