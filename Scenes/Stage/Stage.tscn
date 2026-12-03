@@ -480,6 +480,106 @@ collision_mask = 0
 
 [node name="Rooms" type="Node" parent="Sections/Section 2" unique_id=300479019]
 
+[node name="Room1" type="TileMapLayer" parent="Sections/Section 2/Rooms" unique_id=1215536244]
+position = Vector2(-352, -352)
+tile_map_data = PackedByteArray("AAD//wEAAQAAAAAAAAAAAAEAAQAAAAAAAAABAAEAAQAAAAAAAAACAAEAAQAAAAAAAAADAAEAAQAAAAAAAAAEAAEAAQAAAAAAAAAFAAEAAQAAAAAAAAAGAAEAAQAAAAAAAAAHAAEAAQAAAAAAAAAIAAEAAQAAAAAAAAAJAAEAAQAAAAAAAAAKAAEAAQAAAAAAAAALAAEAAQAAAAAAAAAMAAEAAQAAAAAAAAANAAEAAQAAAAAAAAAOAAEAAQAAAAAAAAAPAAEAAQAAAAAAAAAQAAEAAQAAAAAAAAAQAAAAAQAAAAAAAAAQAP//AQAAAAAAAAAQAP7/AQAAAAAAAAAQAP3/AQAAAAAAAAAQAPz/AQAAAAAAAAAQAPv/AQAAAAAAAAD///7/AQAAAAAAAAAAAP7/AQAAAAAAAAABAP7/AQAAAAAAAAACAP7/AQAAAAAAAAADAP7/AQAAAAAAAAAEAP7/AQAAAAAAAAAFAP7/AQAAAAAAAAAGAP7/AQAAAAAAAAAHAP7/AQAAAAAAAAAIAP7/AQAAAAAAAAAJAP7/AQAAAAAAAAAKAP7/AQAAAAAAAAAKAP3/AQAAAAAAAAAKAPz/AQAAAAAAAAAKAPv/AQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Section 2/Rooms/Room1" unique_id=343993525]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Section 2/Rooms/Room1" unique_id=74849272]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 2/Rooms/Room1/RoomArea" unique_id=329927637]
+
+[node name="Platforms" type="Node" parent="Sections/Section 2/Rooms/Room1" unique_id=1898121610]
+
+[node name="Spawners" type="Node" parent="Sections/Section 2/Rooms/Room1" unique_id=856504448]
+
+[node name="Enemies" type="Node" parent="Sections/Section 2/Rooms/Room1" unique_id=460457989]
+
+[node name="Room2" type="TileMapLayer" parent="Sections/Section 2/Rooms" unique_id=1639268896]
+position = Vector2(64, -576)
+tile_map_data = PackedByteArray("AAD9/wEAAQAAAAAAAAD8/wEAAQAAAAAAAAD7/wEAAQAAAAAAAAADAAEAAQAAAAAAAAAEAAEAAQAAAAAAAAAFAAAAAQAAAAAAAAD7/wAAAQAAAAAAAAD6/wAAAQAAAAAAAAD6////AQAAAAAAAAD5////AQAAAAAAAAD5//7/AQAAAAAAAAD5//r/AQAAAAAAAAD5//n/AQAAAAAAAAAEAAAAAQAAAAAAAAAFAP//AQAAAAAAAAAFAP7/AQAAAAAAAAAFAP3/AQAAAAAAAAAFAPz/AQAAAAAAAAAFAPv/AQAAAAAAAAAFAPr/AQAAAAAAAAAFAPn/AQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Section 2/Rooms/Room2" unique_id=1955447388]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Section 2/Rooms/Room2" unique_id=1410409413]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 2/Rooms/Room2/RoomArea" unique_id=393948905]
+
+[node name="Platforms" type="Node" parent="Sections/Section 2/Rooms/Room2" unique_id=2109258358]
+
+[node name="Spawners" type="Node" parent="Sections/Section 2/Rooms/Room2" unique_id=21387693]
+
+[node name="Enemies" type="Node" parent="Sections/Section 2/Rooms/Room2" unique_id=1514128091]
+
+[node name="Room3" type="TileMapLayer" parent="Sections/Section 2/Rooms" unique_id=1298861674]
+position = Vector2(-224, -672)
+tile_map_data = PackedByteArray("AAABAAEAAQAAAAAAAAAAAAEAAQAAAAAAAAD//wEAAQAAAAAAAAD+/wEAAQAAAAAAAAD9/wEAAQAAAAAAAAD9/wAAAQAAAAAAAAD8/wAAAQAAAAAAAAD7/wAAAQAAAAAAAAD6/wAAAQAAAAAAAAD5/wAAAQAAAAAAAAD4/wAAAQAAAAAAAAD3/wAAAQAAAAAAAAD2/wAAAQAAAAAAAAD2////AQAAAAAAAAD1////AQAAAAAAAAD0////AQAAAAAAAADz////AQAAAAAAAADy////AQAAAAAAAADx////AQAAAAAAAADw////AQAAAAAAAADv////AQAAAAAAAADu////AQAAAAAAAADt////AQAAAAAAAADt//7/AQAAAAAAAADs//7/AQAAAAAAAADr//7/AQAAAAAAAADq//7/AQAAAAAAAADp//7/AQAAAAAAAADo//7/AQAAAAAAAADl//7/AQAAAAAAAADk//7/AQAAAAAAAADk//3/AQAAAAAAAADj//3/AQAAAAAAAADi//3/AQAAAAAAAADh//3/AQAAAAAAAADg//3/AQAAAAAAAADf//3/AQAAAAAAAADe//3/AQAAAAAAAADd//3/AQAAAAAAAADc//3/AQAAAAAAAADc//z/AQAAAAAAAADb//z/AQAAAAAAAADa//z/AQAAAAAAAADZ//z/AQAAAAAAAADY//z/AQAAAAAAAADX//z/AQAAAAAAAADW//z/AQAAAAAAAADm//7/AQAAAAAAAADn//7/AQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Section 2/Rooms/Room3" unique_id=2054112746]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Section 2/Rooms/Room3" unique_id=410676539]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 2/Rooms/Room3/RoomArea" unique_id=2131805039]
+
+[node name="Platforms" type="Node" parent="Sections/Section 2/Rooms/Room3" unique_id=1131102494]
+
+[node name="Spawners" type="Node" parent="Sections/Section 2/Rooms/Room3" unique_id=1719031295]
+
+[node name="Enemies" type="Node" parent="Sections/Section 2/Rooms/Room3" unique_id=841529951]
+
+[node name="Room4" type="TileMapLayer" parent="Sections/Section 2/Rooms" unique_id=506789121]
+position = Vector2(-1024, -640)
+tile_map_data = PackedByteArray("AAABAP//AQAAAAAAAAACAP//AQAAAAAAAAADAP//AQAAAAAAAAAEAP//AQAAAAAAAAAEAAAAAQAAAAAAAAAEAAEAAQAAAAAAAAAEAAIAAQAAAAAAAAABAAQAAQAAAAAAAAD+/wQAAQAAAAAAAAABAAMAAQAAAAAAAAACAAMAAQAAAAAAAAADAAMAAQAAAAAAAAAEAAMAAQAAAAAAAAD+/wMAAQAAAAAAAAD9/wMAAQAAAAAAAAD8/wMAAQAAAAAAAAD7/wMAAQAAAAAAAAD6/wMAAQAAAAAAAAD+////AQAAAAAAAAD9////AQAAAAAAAAD8////AQAAAAAAAAD7////AQAAAAAAAAD5/wMAAQAAAAAAAAD4/wMAAQAAAAAAAAD3/wMAAQAAAAAAAAD/////AQAAAAAAAAAAAP//AQAAAAAAAADu/wUAAQAAAAAAAADv/wUAAQAAAAAAAADw/wUAAQAAAAAAAADw/wQAAQAAAAAAAADx/wQAAQAAAAAAAADx/wMAAQAAAAAAAADy/wMAAQAAAAAAAADz/wMAAQAAAAAAAAD0/wMAAQAAAAAAAAD1/wMAAQAAAAAAAAD2/wMAAQAAAAAAAAD7//7/AQAAAAAAAAD6//7/AQAAAAAAAAD5//7/AQAAAAAAAAD4//7/AQAAAAAAAAD3//7/AQAAAAAAAAD2//7/AQAAAAAAAAD1//7/AQAAAAAAAAD0//7/AQAAAAAAAADz//7/AQAAAAAAAADz////AQAAAAAAAADy////AQAAAAAAAADx////AQAAAAAAAADw////AQAAAAAAAADw/wAAAQAAAAAAAADv/wAAAQAAAAAAAADu/wAAAQAAAAAAAADt/wAAAQAAAAAAAADs/wAAAQAAAAAAAADr/wAAAQAAAAAAAADq//7/AQAAAAAAAADq////AQAAAAAAAADq/wAAAQAAAAAAAADu/wYAAQAAAAAAAADt/wYAAQAAAAAAAADs/wYAAQAAAAAAAADr/wYAAQAAAAAAAADq/wYAAQAAAAAAAADq/wcAAQAAAAAAAADp/wcAAQAAAAAAAADo/wcAAQAAAAAAAADn/wcAAQAAAAAAAADn/wYAAQAAAAAAAADn/wUAAQAAAAAAAADn/wQAAQAAAAAAAADn/wMAAQAAAAAAAADn/wIAAQAAAAAAAADn/wEAAQAAAAAAAADn/wAAAQAAAAAAAADn////AQAAAAAAAADn//7/AQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Section 2/Rooms/Room4" unique_id=260994135]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Section 2/Rooms/Room4" unique_id=1794311696]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 2/Rooms/Room4/RoomArea" unique_id=41592032]
+
+[node name="Platforms" type="Node" parent="Sections/Section 2/Rooms/Room4" unique_id=1264784157]
+
+[node name="Spawners" type="Node" parent="Sections/Section 2/Rooms/Room4" unique_id=1059488839]
+
+[node name="Enemies" type="Node" parent="Sections/Section 2/Rooms/Room4" unique_id=974840756]
+
+[node name="Room5" type="TileMapLayer" parent="Sections/Section 2/Rooms" unique_id=940629113]
+position = Vector2(-1664, -832)
+tile_map_data = PackedByteArray("AAADAAIAAQAAAAAAAAACAAIAAQAAAAAAAAADAP3/AQAAAAAAAAADAPz/AQAAAAAAAAACAAMAAQAAAAAAAAADAPv/AQAAAAAAAAABAAMAAQAAAAAAAAABAAQAAQAAAAAAAAAAAAQAAQAAAAAAAAD//wQAAQAAAAAAAAD6/wQAAQAAAAAAAAD5/wQAAQAAAAAAAAD5/wMAAQAAAAAAAAD4/wMAAQAAAAAAAAD4/wIAAQAAAAAAAAD3/wIAAQAAAAAAAAD3//7/AQAAAAAAAAD3//3/AQAAAAAAAAD3//z/AQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Section 2/Rooms/Room5" unique_id=2107274296]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Section 2/Rooms/Room5" unique_id=151830887]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 2/Rooms/Room5/RoomArea" unique_id=599123565]
+
+[node name="Platforms" type="Node" parent="Sections/Section 2/Rooms/Room5" unique_id=106102775]
+
+[node name="Spawners" type="Node" parent="Sections/Section 2/Rooms/Room5" unique_id=1058121898]
+
+[node name="Enemies" type="Node" parent="Sections/Section 2/Rooms/Room5" unique_id=1846835025]
+
 [node name="Section 3" type="Node" parent="Sections" unique_id=1854342714]
 
 [node name="Rooms" type="Node" parent="Sections/Section 3" unique_id=155155439]
