@@ -112,7 +112,7 @@ func _physics_process(delta: float) -> void:
 			for i in range(thrownPluckmen.size()):
 				var currentPluckman = thrownPluckmen.pop_front()
 				currentPluckman.change_state(1)
-				currentPluckman.position = $ThrowPoint.global_position
+				currentPluckman.global_position = $ThrowPoint.global_position
 				pluckmanArray.push_back(currentPluckman)
 
 	move_and_slide()
