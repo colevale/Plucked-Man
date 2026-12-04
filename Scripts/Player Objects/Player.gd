@@ -13,6 +13,14 @@ const JUMP_VELOCITY = -400.0
 
 @export var curr_spawn: Marker2D
 
+#Player Variables
+@export var max_jumps: int = 1
+var jumps_used: int = 0
+
+var heldPluckman: Node2D
+var holdingPluckman: bool = false
+var facingDirection: int = 1 #1 or -1 depending on direction
+
 # Pluckman Variables
 @export var pluckmanAmount: int = 3
 @export var spacing: int = 15
@@ -23,15 +31,13 @@ var pluckmanPos_hist: Array[Vector2] = [] # Position array
 var pluckmanArray: Array[Node2D] = [] # Pluckman Node array
 var thrownPluckmen: Array[Node2D] = []
 
-var heldPluckman: Node2D
-var holdingPluckman: bool = false
-var facingDirection: int = 1 #1 or -1 depending on direction
-
 var removeLock: bool = false
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
-	if not is_on_floor():
+	if is_on_floor():
+		jumps_used = 0
+	else:
 		velocity += get_gravity() * delta
 
 	# Handle jump and falling through platforms, currently using layer 5 as a method for platforms you can drop down from, but can be changed
@@ -40,8 +46,12 @@ func _physics_process(delta: float) -> void:
 			set_collision_mask_value(5, false)
 		elif is_on_floor():
 			velocity.y = JUMP_VELOCITY
+			jumps_used += 1
 			set_collision_mask_value(5, true)
 		else:
+			if jumps_used < max_jumps:
+				velocity.y = JUMP_VELOCITY
+				jumps_used += 1
 			set_collision_mask_value(5, true)
 		
 

@@ -115,6 +115,7 @@ player = NodePath("../Player")
 [node name="Player" parent="." unique_id=860349107 node_paths=PackedStringArray("camera") instance=ExtResource("2_f6tis")]
 position = Vector2(0, -100)
 camera = NodePath("../FollowCamera")
+max_jumps = 2
 
 [node name="Rooms" type="Node" parent="." unique_id=218290953]
 
@@ -238,26 +239,12 @@ attackSpeed = 100.0
 [node name="Tankle" parent="." unique_id=1365352674 groups=["Enemy"] instance=ExtResource("11_onw18")]
 position = Vector2(-78, -296)
 floor_block_on_wall = true
-minAngleRad = 0.0
-maxAngleRad = 1.5707963267948966
-walkSpeed = 10.0
-startDirection = 1.0
-turnOnPlayer = true
-attackSpeed = 20.0
-attackCooldownMax = 5.0
-canAttackColor = Color(0, 1, 0, 1)
-cantAttackColor = Color(1, 0, 0, 0.5)
-contactDamage = 1.0
-eyesNeutralPos = Vector2(0, 0)
-eyesSidePos = Vector2(0, 0)
-eyesSpeed = 2.0
-eyesHurtTimerMax = 0.5
-maxHP = 10
 
 [node name="Grabber" parent="." unique_id=716182831 groups=["Enemy"] instance=ExtResource("12_lovgm")]
 position = Vector2(-13, -257)
 floor_block_on_wall = true
 walkSpeed = 20.0
+turnOnMinion = true
 
 [node name="Scrubot" parent="." unique_id=1591534441 groups=["Enemy"] instance=ExtResource("13_ln2b3")]
 position = Vector2(213, 24)
