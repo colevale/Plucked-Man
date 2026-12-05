@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b6fh5wf78njth"
-path="res://.godot/imported/Tile 2.png-c64853507387761acf5f328d89043562.ctex"
+uid="uid://b03fqe73g425k"
+path="res://.godot/imported/Tankle.png-548684eabc8955956087014346c82032.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Art/Sprites/Placeholders/Tile 2.png"
-dest_files=["res://.godot/imported/Tile 2.png-c64853507387761acf5f328d89043562.ctex"]
+source_file="res://Art/Sprites/Enemies/Tankle.png"
+dest_files=["res://.godot/imported/Tankle.png-548684eabc8955956087014346c82032.ctex"]
 
 [params]
 
