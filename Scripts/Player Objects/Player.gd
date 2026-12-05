@@ -120,7 +120,6 @@ func _physics_process(delta: float) -> void:
 # Room Detector Function
 func _on_room_detector_area_entered(area: Area2D) -> void:
 	var collision_room = area.get_parent()
-	print(collision_room)
 	camera.change_room(collision_room)
 	var spawner = collision_room.find_child("Player Spawner", false, true)
 	if spawner:
