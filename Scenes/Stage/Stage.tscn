@@ -1,18 +1,26 @@
 [gd_scene format=4 uid="uid://wtecctfxe1q6"]
 
+[ext_resource type="PackedScene" uid="uid://kc584722235l" path="res://Scenes/Player Objects/Follow Camera.tscn" id="1_2s2j5"]
 [ext_resource type="Texture2D" uid="uid://b6fh5wf78njth" path="res://Art/Sprites/Tiles/Tile 2.png" id="1_bamgi"]
 [ext_resource type="Texture2D" uid="uid://bpek65jw7rcp3" path="res://Art/Sprites/Tiles/Tile 3.png" id="2_gtxj1"]
+[ext_resource type="PackedScene" uid="uid://cclg2aqoigr26" path="res://Scenes/Player Objects/Player.tscn" id="2_jptyp"]
 [ext_resource type="Texture2D" uid="uid://behig4ywdgxra" path="res://Art/Sprites/Tiles/Tile 1.png" id="3_sqlok"]
+[ext_resource type="PackedScene" uid="uid://cdj2whrd01lol" path="res://Scenes/Level Objects/Player Spawner.tscn" id="4_gtxj1"]
+[ext_resource type="PackedScene" uid="uid://cc7quy4p36hry" path="res://Scenes/Level Objects/Pluckman Spawner.tscn" id="6_7nmd1"]
+[ext_resource type="PackedScene" uid="uid://b5msxrojcfplj" path="res://Scenes/Level Objects/Barrier.tscn" id="8_t88q6"]
+[ext_resource type="PackedScene" uid="uid://cy31bsfpf6uhl" path="res://Scenes/Level Objects/Button.tscn" id="9_2erbf"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8c4cd"]
 texture = ExtResource("1_bamgi")
 0:0/size_in_atlas = Vector2i(2, 2)
 0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gusuq"]
 texture = ExtResource("2_gtxj1")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 
 [sub_resource type="TileSet" id="TileSet_g4v7s"]
 tile_size = Vector2i(32, 32)
@@ -30,6 +38,15 @@ tile_size = Vector2i(32, 32)
 sources/0 = SubResource("TileSetAtlasSource_l8wo6")
 
 [node name="Level" type="Node2D" unique_id=159042618]
+
+[node name="Player" parent="." unique_id=860349107 node_paths=PackedStringArray("camera") instance=ExtResource("2_jptyp")]
+position = Vector2(2396, 840)
+camera = NodePath("../FollowCamera")
+
+[node name="FollowCamera" parent="." unique_id=672479724 node_paths=PackedStringArray("room", "player") instance=ExtResource("1_2s2j5")]
+position = Vector2(2399, 827)
+room = NodePath("../Sections/Tutorial/Rooms/Room2")
+player = NodePath("../Player")
 
 [node name="Sections" type="Node" parent="." unique_id=1337151681]
 
@@ -123,6 +140,16 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Tutorial/Rooms/Room1/RoomArea" unique_id=976238016]
+polygon = PackedVector2Array(-96, -96, 96, -96, 96, 64, -96, 64)
+
+[node name="Platforms" type="Node" parent="Sections/Tutorial/Rooms/Room1" unique_id=671503784]
+
+[node name="Spawners" type="Node" parent="Sections/Tutorial/Rooms/Room1" unique_id=434113565]
+
+[node name="Pluckman Spawner" parent="Sections/Tutorial/Rooms/Room1/Spawners" unique_id=1331374000 instance=ExtResource("6_7nmd1")]
+position = Vector2(2047, 825)
+
+[node name="Enemies" type="Node" parent="Sections/Tutorial/Rooms/Room1" unique_id=1931973523]
 
 [node name="Room2" type="TileMapLayer" parent="Sections/Tutorial/Rooms" unique_id=1089170219]
 position = Vector2(2432, 832)
@@ -137,6 +164,38 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Tutorial/Rooms/Room2/RoomArea" unique_id=733661596]
+polygon = PackedVector2Array(-285, -32, -285, 32, 192, 32, 192, -160, -64, -160, -64, -96, -256, -96, -256, -32)
+
+[node name="Platforms" type="Node" parent="Sections/Tutorial/Rooms/Room2" unique_id=1219785393]
+
+[node name="Spawners" type="Node" parent="Sections/Tutorial/Rooms/Room2" unique_id=1016155184]
+
+[node name="Player Spawner" parent="Sections/Tutorial/Rooms/Room2/Spawners" unique_id=940676347 node_paths=PackedStringArray("level_scene", "camera", "spawned_obj") instance=ExtResource("4_gtxj1")]
+position = Vector2(2334, 840)
+level_scene = NodePath("../..")
+camera = NodePath("../../../../../../FollowCamera")
+spawned_obj = NodePath("../../../../../../Player")
+
+[node name="Enemies" type="Node" parent="Sections/Tutorial/Rooms/Room2" unique_id=1351614893]
+
+[node name="Buttons + Barriers" type="Node" parent="Sections/Tutorial/Rooms/Room2" unique_id=282315781]
+
+[node name="Barrier" parent="Sections/Tutorial/Rooms/Room2/Buttons + Barriers" unique_id=2019439973 instance=ExtResource("8_t88q6")]
+position = Vector2(2432, 832)
+tile_map_data = PackedByteArray("AAD3////AAAAAAAAAAD3/wAAAAAAAAAAAAA=")
+
+[node name="Button" parent="Sections/Tutorial/Rooms/Room2/Buttons + Barriers" unique_id=783043058 node_paths=PackedStringArray("barrier") instance=ExtResource("9_2erbf")]
+position = Vector2(2256, 864)
+barrier = NodePath("../Barrier")
+
+[node name="Barrier2" parent="Sections/Tutorial/Rooms/Room2/Buttons + Barriers" unique_id=590729327 instance=ExtResource("8_t88q6")]
+position = Vector2(2432, 832)
+tile_map_data = PackedByteArray("AAAGAP//AAAAAAAAAAAGAAAAAAAAAAAAAAA=")
+
+[node name="Button2" parent="Sections/Tutorial/Rooms/Room2/Buttons + Barriers" unique_id=763423921 node_paths=PackedStringArray("barrier") instance=ExtResource("9_2erbf")]
+position = Vector2(2624, 752)
+rotation = -1.5707964
+barrier = NodePath("../Barrier2")
 
 [node name="Room3" type="TileMapLayer" parent="Sections/Tutorial/Rooms" unique_id=256438995]
 position = Vector2(2784, -64)
@@ -151,6 +210,13 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Tutorial/Rooms/Room3/RoomArea" unique_id=2065320126]
+polygon = PackedVector2Array(-157, 32, -157, 96, 32, 96, 32, 128, -128, 128, -128, 448, -157, 448, -157, 512, 32, 512, 32, 544, -128, 544, -128, 704, -64, 704, -64, 736, -128, 736, -128, 864, -157, 864, -157, 928, 192, 928, 192, 832, 128, 832, 128, 800, 192, 800, 192, 640, 128, 640, 128, 608, 192, 608, 192, 352, 32, 352, 32, 320, 221, 320, 221, 256, 192, 256, 192, -64, -128, -64, -128, 32)
+
+[node name="Platforms" type="Node" parent="Sections/Tutorial/Rooms/Room3" unique_id=337050434]
+
+[node name="Spawners" type="Node" parent="Sections/Tutorial/Rooms/Room3" unique_id=746694013]
+
+[node name="Enemies" type="Node" parent="Sections/Tutorial/Rooms/Room3" unique_id=393968782]
 
 [node name="Room4" type="TileMapLayer" parent="Sections/Tutorial/Rooms" unique_id=723948506]
 position = Vector2(2240, 0)
@@ -165,6 +231,13 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Tutorial/Rooms/Room4/RoomArea" unique_id=1238035931]
+polygon = PackedVector2Array(384, -192, 384, 32, -541, 32, -541, -32, -512, -32, -512, -64, -384, -64, -384, -192)
+
+[node name="Platforms" type="Node" parent="Sections/Tutorial/Rooms/Room4" unique_id=1864812504]
+
+[node name="Spawners" type="Node" parent="Sections/Tutorial/Rooms/Room4" unique_id=343308386]
+
+[node name="Enemies" type="Node" parent="Sections/Tutorial/Rooms/Room4" unique_id=677613145]
 
 [node name="Room5" type="TileMapLayer" parent="Sections/Tutorial/Rooms" unique_id=1747835206]
 position = Vector2(2528, 384)
@@ -179,6 +252,13 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Tutorial/Rooms/Room5/RoomArea" unique_id=77804311]
+polygon = PackedVector2Array(96, -96, 96, 64, -256, 64, -256, -96)
+
+[node name="Platforms" type="Node" parent="Sections/Tutorial/Rooms/Room5" unique_id=893929842]
+
+[node name="Spawners" type="Node" parent="Sections/Tutorial/Rooms/Room5" unique_id=167770558]
+
+[node name="Enemies" type="Node" parent="Sections/Tutorial/Rooms/Room5" unique_id=42115072]
 
 [node name="Room6" type="TileMapLayer" parent="Sections/Tutorial/Rooms" unique_id=1850917906]
 position = Vector2(3104, 224)
@@ -193,6 +273,13 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Tutorial/Rooms/Room6/RoomArea" unique_id=1095708543]
+polygon = PackedVector2Array(-96, -160, 192, -160, 192, -64, 384, -64, 384, 32, -96, 32)
+
+[node name="Platforms" type="Node" parent="Sections/Tutorial/Rooms/Room6" unique_id=1443101832]
+
+[node name="Spawners" type="Node" parent="Sections/Tutorial/Rooms/Room6" unique_id=393847005]
+
+[node name="Enemies" type="Node" parent="Sections/Tutorial/Rooms/Room6" unique_id=473682736]
 
 [node name="Section 1" type="Node" parent="Sections" unique_id=1360442082]
 

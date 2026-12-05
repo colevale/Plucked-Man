@@ -41,10 +41,10 @@ func setup_camera_limits():
 	var map_height = used_rect.size.y * cell_size.y
 	
 	# Sets Limits
-	limit_left = used_rect.position.x * cell_size.x
-	limit_right = limit_left + map_width
-	limit_top = used_rect.position.y * cell_size.y
-	limit_bottom = limit_top + map_height
+	limit_left = global_position.x + (used_rect.position.x * cell_size.x)
+	limit_right = global_position.x + (limit_left + map_width)
+	limit_top = global_position.y + (used_rect.position.y * cell_size.y)
+	limit_bottom = global_position.y + (limit_top + map_height)
 	
 	#Test Script to see limits
 	print("used_rect: ", used_rect, " cell_size: ", cell_size, " map_width: ", map_width, " map_height: ", map_height)
