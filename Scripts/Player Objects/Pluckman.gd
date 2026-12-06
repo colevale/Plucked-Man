@@ -91,11 +91,13 @@ func control_commands(delta: float):
 		if Input.is_action_just_pressed("click"):
 			clickPos = get_global_mouse_position()
 			if not clicked:
-				if position.distance_to(clickPos) < spriteRadius:
+				if global_position.distance_to(clickPos) < spriteRadius:
 					clicked = true
+					print("pluckman selected")
 			elif clicked:
-				if position.distance_to(clickPos) < moveAreaRadius:
+				if global_position.distance_to(clickPos) < moveAreaRadius:
 					move = true
+					print("move to area")
 				clicked = false
 		
 		if move == true:
@@ -133,7 +135,7 @@ func remove_player():
 func _on_pickup_area_body_entered(body: Node2D) -> void:
 	# Checks if it's player (can probably be better than this)
 	if body.is_in_group("Player"):
-		if pluckman_state != State.FOLLOWING and body.pluckmanArray.size() < 3: # Checks if the pluckman not following and if the array is the right size (should probably change to a get variable)
+		if pluckman_state != State.FOLLOWING and body.pluckmanArray.size() < body.pluckmanAmount and player == null: # Checks if the pluckman not following and if the array is the right size (should probably change to a get variable)
 			# Turns on physics collider, adds the pluckman, turns off pickup collider (a little redundant but can be changed later)
 			set_collision_layer_value(1, false)
 			player = body

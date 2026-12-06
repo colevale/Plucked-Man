@@ -10,6 +10,10 @@
 [ext_resource type="PackedScene" uid="uid://b5msxrojcfplj" path="res://Scenes/Level Objects/Barrier.tscn" id="8_t88q6"]
 [ext_resource type="PackedScene" uid="uid://cy31bsfpf6uhl" path="res://Scenes/Level Objects/Button.tscn" id="9_2erbf"]
 [ext_resource type="PackedScene" uid="uid://c0gb8pqjax772" path="res://Scenes/Level Objects/Platform.tscn" id="10_jptyp"]
+[ext_resource type="PackedScene" uid="uid://bp14tv1jqivov" path="res://Scenes/Enemies/Fline Mine.tscn" id="11_7nmd1"]
+[ext_resource type="PackedScene" uid="uid://c174nq0003hbp" path="res://Scenes/Enemies/Scrubot.tscn" id="11_jpob3"]
+[ext_resource type="PackedScene" uid="uid://d06ef46xjkix6" path="res://Scenes/Enemies/Grabber.tscn" id="12_2erbf"]
+[ext_resource type="PackedScene" uid="uid://br5ujcjm6x6v5" path="res://Scenes/Enemies/Tankle.tscn" id="13_jpob3"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8c4cd"]
 texture = ExtResource("1_bamgi")
@@ -239,6 +243,84 @@ button_activated = true
 position = Vector2(2832, 592)
 button_activated = true
 
+[node name="Platform3" type="Node" parent="Sections/Tutorial/Rooms/Room3/Platforms" unique_id=1236855778]
+
+[node name="Platform" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform3" unique_id=1229162465 instance=ExtResource("10_jptyp")]
+position = Vector2(2864, 496)
+button_activated = true
+
+[node name="Platform2" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform3" unique_id=1066103689 instance=ExtResource("10_jptyp")]
+position = Vector2(2832, 496)
+button_activated = true
+
+[node name="Platform3" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform3" unique_id=20911337 instance=ExtResource("10_jptyp")]
+position = Vector2(2800, 496)
+button_activated = true
+
+[node name="Platform4" type="Node" parent="Sections/Tutorial/Rooms/Room3/Platforms" unique_id=1673953434]
+
+[node name="Platform" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform4" unique_id=576326242 instance=ExtResource("10_jptyp")]
+position = Vector2(2799, 400)
+button_activated = true
+
+[node name="Platform2" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform4" unique_id=1645611626 instance=ExtResource("10_jptyp")]
+position = Vector2(2767, 400)
+button_activated = true
+
+[node name="Platform5" type="Node" parent="Sections/Tutorial/Rooms/Room3/Platforms" unique_id=1633426634]
+
+[node name="Platform" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform5" unique_id=1722399909 instance=ExtResource("10_jptyp")]
+position = Vector2(2800, 336)
+button_activated = true
+
+[node name="Platform2" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform5" unique_id=1396579471 instance=ExtResource("10_jptyp")]
+position = Vector2(2768, 336)
+button_activated = true
+
+[node name="Platform6" type="Node" parent="Sections/Tutorial/Rooms/Room3/Platforms" unique_id=199019736]
+
+[node name="Platform" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform6" unique_id=1032606439 instance=ExtResource("10_jptyp")]
+position = Vector2(2800, 272)
+button_activated = true
+
+[node name="Platform2" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform6" unique_id=1340251029 instance=ExtResource("10_jptyp")]
+position = Vector2(2768, 272)
+button_activated = true
+
+[node name="Platform8" type="Node" parent="Sections/Tutorial/Rooms/Room3/Platforms" unique_id=887148002]
+
+[node name="Platform" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform8" unique_id=760054476 instance=ExtResource("10_jptyp")]
+position = Vector2(2863, 208)
+button_activated = true
+
+[node name="Platform2" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform8" unique_id=1766846871 instance=ExtResource("10_jptyp")]
+position = Vector2(2831, 208)
+button_activated = true
+
+[node name="Platform9" type="Node" parent="Sections/Tutorial/Rooms/Room3/Platforms" unique_id=1723680499]
+
+[node name="Platform" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform9" unique_id=1798370499 instance=ExtResource("10_jptyp")]
+position = Vector2(2864, 145)
+button_activated = true
+
+[node name="Platform2" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform9" unique_id=1598445141 instance=ExtResource("10_jptyp")]
+position = Vector2(2832, 145)
+button_activated = true
+
+[node name="Platform10" type="Node" parent="Sections/Tutorial/Rooms/Room3/Platforms" unique_id=966695092]
+
+[node name="Platform" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform10" unique_id=2135022130 instance=ExtResource("10_jptyp")]
+position = Vector2(2863, 80)
+button_activated = true
+
+[node name="Platform2" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform10" unique_id=439067922 instance=ExtResource("10_jptyp")]
+position = Vector2(2831, 80)
+button_activated = true
+
+[node name="Platform3" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform10" unique_id=1159171939 instance=ExtResource("10_jptyp")]
+position = Vector2(2799, 80)
+button_activated = true
+
 [node name="Spawners" type="Node" parent="Sections/Tutorial/Rooms/Room3" unique_id=746694013]
 
 [node name="Enemies" type="Node" parent="Sections/Tutorial/Rooms/Room3" unique_id=393968782]
@@ -251,7 +333,19 @@ activate_triggers = [NodePath("../../Platforms/Platform1/Platform"), NodePath(".
 
 [node name="Button2" parent="Sections/Tutorial/Rooms/Room3/Button + Barriers" unique_id=296725028 node_paths=PackedStringArray("activate_triggers") instance=ExtResource("9_2erbf")]
 position = Vector2(2960, 544)
-activate_triggers = [NodePath("../../Platforms/Platform2/Platform"), NodePath("../../Platforms/Platform2/Platform2"), NodePath("../../Platforms/Platform2/Platform3"), NodePath("../../Platforms/Platform2/Platform4")]
+activate_triggers = [NodePath("../../Platforms/Platform2/Platform"), NodePath("../../Platforms/Platform2/Platform2"), NodePath("../../Platforms/Platform2/Platform3"), NodePath("../../Platforms/Platform2/Platform4"), NodePath("../Barrier"), NodePath("../../Platforms/Platform3/Platform"), NodePath("../../Platforms/Platform3/Platform2"), NodePath("../../Platforms/Platform3/Platform3")]
+
+[node name="Barrier" parent="Sections/Tutorial/Rooms/Room3/Button + Barriers" unique_id=1325258009 instance=ExtResource("8_t88q6")]
+position = Vector2(2656, 384)
+tile_map_data = PackedByteArray("AAD//wAAAAAAAAAAAAD//wEAAAAAAAAAAAA=")
+
+[node name="Barrier2" parent="Sections/Tutorial/Rooms/Room3/Button + Barriers" unique_id=1559019230 instance=ExtResource("8_t88q6")]
+position = Vector2(3008, 224)
+tile_map_data = PackedByteArray("AAD/////AAAAAAAAAAD//wAAAAAAAAAAAAA=")
+
+[node name="Barrier3" parent="Sections/Tutorial/Rooms/Room3/Button + Barriers" unique_id=1724653194 instance=ExtResource("8_t88q6")]
+position = Vector2(2656, 0)
+tile_map_data = PackedByteArray("AAD/////AAAAAAAAAAD//wAAAAAAAAAAAAA=")
 
 [node name="Room4" type="TileMapLayer" parent="Sections/Tutorial/Rooms" unique_id=723948506]
 position = Vector2(2240, 0)
@@ -274,6 +368,27 @@ polygon = PackedVector2Array(384, -192, 384, 32, -541, 32, -541, -32, -512, -32,
 
 [node name="Enemies" type="Node" parent="Sections/Tutorial/Rooms/Room4" unique_id=677613145]
 
+[node name="Scrubot" parent="Sections/Tutorial/Rooms/Room4/Enemies" unique_id=118655659 instance=ExtResource("11_jpob3")]
+position = Vector2(2224, 24)
+
+[node name="Buttons + Barriers" type="Node" parent="Sections/Tutorial/Rooms/Room4" unique_id=818548367]
+
+[node name="Barrier" parent="Sections/Tutorial/Rooms/Room4/Buttons + Barriers" unique_id=799192343 instance=ExtResource("8_t88q6")]
+position = Vector2(2400, 0)
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAAAAP//AAAAAAAAAAAAAP7/AAAAAAAAAAD///7/AAAAAAAAAAD+//7/AAAAAAAAAAD9//7/AAAAAAAAAAA=")
+
+[node name="Barrier2" parent="Sections/Tutorial/Rooms/Room4/Buttons + Barriers" unique_id=1735345765 instance=ExtResource("8_t88q6")]
+position = Vector2(2112, 0)
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAD/////AAAAAAAAAAD///7/AAAAAAAAAAD7//r/AAAAAAAAAAD7//v/AAAAAAAAAAD7//z/AAAAAAAAAAD7//3/AAAAAAAAAAD7//7/AAAAAAAAAAD7////AAAAAAAAAAD7/wAAAAAAAAAAAAD9//7/AAAAAAAAAAD+//7/AAAAAAAAAAD8/wAAAAAAAAAAAAD9/wAAAAAAAAAAAAA=")
+
+[node name="Button" parent="Sections/Tutorial/Rooms/Room4/Buttons + Barriers" unique_id=994590360 node_paths=PackedStringArray("activate_triggers") instance=ExtResource("9_2erbf")]
+position = Vector2(2352, 32)
+activate_triggers = [NodePath("../Barrier")]
+
+[node name="Button2" parent="Sections/Tutorial/Rooms/Room4/Buttons + Barriers" unique_id=667618319 node_paths=PackedStringArray("activate_triggers") instance=ExtResource("9_2erbf")]
+position = Vector2(2064, 32)
+activate_triggers = [NodePath("../Barrier2")]
+
 [node name="Room5" type="TileMapLayer" parent="Sections/Tutorial/Rooms" unique_id=1747835206]
 position = Vector2(2528, 384)
 tile_map_data = PackedByteArray("AAADAAIAAQAAAAAAAAACAAIAAQAAAAAAAAABAAIAAQAAAAAAAAAAAAIAAQAAAAAAAAD//wIAAQAAAAAAAAD+/wIAAQAAAAAAAAD9/wIAAQAAAAAAAAD8/wIAAQAAAAAAAAD7/wIAAQAAAAAAAAD6/wIAAQAAAAAAAAD5/wIAAQAAAAAAAAD4/wIAAQAAAAAAAAD3/wIAAQAAAAAAAAD3/wEAAQAAAAAAAAD3/wAAAQAAAAAAAAD3////AQAAAAAAAAD3//7/AQAAAAAAAAD3//3/AQAAAAAAAAD3//z/AQAAAAAAAAD4//z/AQAAAAAAAAD5//z/AQAAAAAAAAD6//z/AQAAAAAAAAD7//z/AQAAAAAAAAD8//z/AQAAAAAAAAD9//z/AQAAAAAAAAD+//z/AQAAAAAAAAD///z/AQAAAAAAAAAAAPz/AQAAAAAAAAABAPz/AQAAAAAAAAACAPz/AQAAAAAAAAADAPz/AQAAAAAAAAADAP3/AQAAAAAAAAADAP7/AQAAAAAAAAADAP//AQAAAAAAAAA=")
@@ -295,6 +410,15 @@ polygon = PackedVector2Array(96, -96, 96, 64, -256, 64, -256, -96)
 
 [node name="Enemies" type="Node" parent="Sections/Tutorial/Rooms/Room5" unique_id=42115072]
 
+[node name="Fline Mine" parent="Sections/Tutorial/Rooms/Room5/Enemies" unique_id=2123773344 instance=ExtResource("11_7nmd1")]
+position = Vector2(2366, 373)
+
+[node name="Buttons + Barriers" type="Node" parent="Sections/Tutorial/Rooms/Room5" unique_id=123153412]
+
+[node name="Button" parent="Sections/Tutorial/Rooms/Room5/Buttons + Barriers" unique_id=1500135967 node_paths=PackedStringArray("activate_triggers") instance=ExtResource("9_2erbf")]
+position = Vector2(2320, 448)
+activate_triggers = [NodePath("../../../Room3/Platforms/Platform4/Platform"), NodePath("../../../Room3/Platforms/Platform4/Platform2"), NodePath("../../../Room3/Platforms/Platform5/Platform"), NodePath("../../../Room3/Platforms/Platform5/Platform2"), NodePath("../../../Room3/Button + Barriers/Barrier2"), NodePath("../../../Room3/Platforms/Platform6/Platform"), NodePath("../../../Room3/Platforms/Platform6/Platform2")]
+
 [node name="Room6" type="TileMapLayer" parent="Sections/Tutorial/Rooms" unique_id=1850917906]
 position = Vector2(3104, 224)
 tile_map_data = PackedByteArray("AAD8/wEAAQAAAAAAAAD9/wEAAQAAAAAAAAD+/wEAAQAAAAAAAAD//wEAAQAAAAAAAAAAAAEAAQAAAAAAAAABAAEAAQAAAAAAAAACAAEAAQAAAAAAAAADAAEAAQAAAAAAAAAEAAEAAQAAAAAAAAAFAAEAAQAAAAAAAAAGAAEAAQAAAAAAAAAHAAEAAQAAAAAAAAAIAAEAAQAAAAAAAAAGAP3/AQAAAAAAAAAGAPz/AQAAAAAAAAAGAPv/AQAAAAAAAAAGAPr/AQAAAAAAAAAFAPr/AQAAAAAAAAAEAPr/AQAAAAAAAAADAPr/AQAAAAAAAAACAPr/AQAAAAAAAAABAPr/AQAAAAAAAAAAAPr/AQAAAAAAAAD///r/AQAAAAAAAAD+//r/AQAAAAAAAAD9//r/AQAAAAAAAAD8//r/AQAAAAAAAAD8//v/AQAAAAAAAAD8//z/AQAAAAAAAAD8//3/AQAAAAAAAAD8//7/AQAAAAAAAAAJAAEAAQAAAAAAAAAKAAEAAQAAAAAAAAALAAEAAQAAAAAAAAAMAAEAAQAAAAAAAAAMAAAAAQAAAAAAAAAMAP//AQAAAAAAAAAMAP7/AQAAAAAAAAAMAP3/AQAAAAAAAAALAP3/AQAAAAAAAAAKAP3/AQAAAAAAAAAJAP3/AQAAAAAAAAAIAP3/AQAAAAAAAAAHAP3/AQAAAAAAAAA=")
@@ -315,6 +439,19 @@ polygon = PackedVector2Array(-96, -160, 192, -160, 192, -64, 384, -64, 384, 32, 
 [node name="Spawners" type="Node" parent="Sections/Tutorial/Rooms/Room6" unique_id=393847005]
 
 [node name="Enemies" type="Node" parent="Sections/Tutorial/Rooms/Room6" unique_id=473682736]
+
+[node name="Grabber" parent="Sections/Tutorial/Rooms/Room6/Enemies" unique_id=145607248 instance=ExtResource("12_2erbf")]
+position = Vector2(3408, 159)
+turnOnMinion = true
+
+[node name="Tankle" parent="Sections/Tutorial/Rooms/Room6/Enemies" unique_id=988339790 instance=ExtResource("13_jpob3")]
+position = Vector2(3183, 248)
+
+[node name="Buttons + Barriers" type="Node" parent="Sections/Tutorial/Rooms/Room6" unique_id=1237999595]
+
+[node name="Button" parent="Sections/Tutorial/Rooms/Room6/Buttons + Barriers" unique_id=376950447 node_paths=PackedStringArray("activate_triggers") instance=ExtResource("9_2erbf")]
+position = Vector2(3440, 256)
+activate_triggers = [NodePath("../../../Room3/Platforms/Platform10/Platform"), NodePath("../../../Room3/Platforms/Platform10/Platform2"), NodePath("../../../Room3/Platforms/Platform10/Platform3"), NodePath("../../../Room3/Button + Barriers/Barrier3"), NodePath("../../../Room3/Platforms/Platform8/Platform"), NodePath("../../../Room3/Platforms/Platform8/Platform2"), NodePath("../../../Room3/Platforms/Platform9/Platform"), NodePath("../../../Room3/Platforms/Platform9/Platform2")]
 
 [node name="Section 1" type="Node" parent="Sections" unique_id=1360442082]
 
