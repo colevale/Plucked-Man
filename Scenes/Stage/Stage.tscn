@@ -1496,6 +1496,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Boss Hallway/Rooms/Room1/RoomArea" unique_id=551038271]
+polygon = PackedVector2Array(192, -32, 193, 32, -799, 32, -799, -32, -736, -32, -736, -128, 0, -128, 0, -32)
 
 [node name="Platforms" type="Node" parent="Sections/Boss Hallway/Rooms/Room1" unique_id=2132594913]
 
@@ -1516,6 +1517,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Boss Hallway/Rooms/Room2/RoomArea" unique_id=876420888]
+polygon = PackedVector2Array(-32, -32, 64, -32, 64, 992, 160, 992, 160, 1152, 64, 1152, 64, 1216, -32, 1216, -32, 1152, -128, 1152, -128, 992, -32, 992)
 
 [node name="Platforms" type="Node" parent="Sections/Boss Hallway/Rooms/Room2" unique_id=1594770188]
 
@@ -1536,6 +1538,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Boss Hallway/Rooms/Room3/RoomArea" unique_id=668967683]
+polygon = PackedVector2Array(96, 32, 96, -32, 64, -32, 64, -96, -288, -96, -288, 64, -320, 64, -320, 224, -96, 224, -96, 160, 96, 160, 96, 64, 0, 64, 0, 32)
 
 [node name="Platforms" type="Node" parent="Sections/Boss Hallway/Rooms/Room3" unique_id=995704642]
 
@@ -1555,7 +1558,8 @@ tile_set = SubResource("TileSet_yf5fn")
 collision_layer = 2
 collision_mask = 0
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Boss Hallway/Rooms/Room4/RoomArea" unique_id=599718398]
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Boss Hallway/Rooms/Room4/RoomArea" unique_id=1264124779]
+polygon = PackedVector2Array(-32, -96, 32, -96, 32, -32, 128, -32, 128, 96, -160, 96, -256, 0, -1120, 0, -1120, -64, -192, -64, -192, -32, -32, -32)
 
 [node name="Platforms" type="Node" parent="Sections/Boss Hallway/Rooms/Room4" unique_id=1253799131]
 
