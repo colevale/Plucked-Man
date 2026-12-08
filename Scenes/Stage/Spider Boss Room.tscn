@@ -1,0 +1,263 @@
+[gd_scene format=4 uid="uid://cnus1qlawujhj"]
+
+[ext_resource type="PackedScene" uid="uid://kc584722235l" path="res://Scenes/Player Objects/Follow Camera.tscn" id="1_of355"]
+[ext_resource type="PackedScene" uid="uid://cclg2aqoigr26" path="res://Scenes/Player Objects/Player.tscn" id="2_g16hp"]
+[ext_resource type="Texture2D" uid="uid://b6fh5wf78njth" path="res://Art/Sprites/Tiles/Tile 2.png" id="3_7rswe"]
+[ext_resource type="Texture2D" uid="uid://bpek65jw7rcp3" path="res://Art/Sprites/Tiles/Tile 3.png" id="4_du5ts"]
+[ext_resource type="Texture2D" uid="uid://behig4ywdgxra" path="res://Art/Sprites/Tiles/Tile 1.png" id="5_at0x6"]
+[ext_resource type="PackedScene" uid="uid://ix088eq7ber1" path="res://Scenes/Enemies/Spider Boss.tscn" id="6_jqi84"]
+[ext_resource type="PackedScene" uid="uid://bktkttrso8kn6" path="res://Scenes/Testing/Boss Platform.tscn" id="7_ekr4g"]
+[ext_resource type="PackedScene" uid="uid://bpnpk1b8ym2o8" path="res://Scenes/Enemies/Boss/Security Light.tscn" id="8_3ym4c"]
+[ext_resource type="PackedScene" uid="uid://br3k12g2tkrs4" path="res://Scenes/Enemies/Boss/Security Light Floating.tscn" id="9_55i2x"]
+[ext_resource type="PackedScene" uid="uid://cbdp2p7vqff13" path="res://Scenes/Enemies/Boss/EMP Button.tscn" id="10_pmcvu"]
+[ext_resource type="PackedScene" uid="uid://dixyv8s0jl1ml" path="res://Scenes/Player Objects/Pluckman.tscn" id="11_fii5j"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4ayqm"]
+texture = ExtResource("3_7rswe")
+0:0/size_in_atlas = Vector2i(2, 2)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_07b4q"]
+texture = ExtResource("4_du5ts")
+0:0/size_in_atlas = Vector2i(2, 2)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
+[sub_resource type="TileSet" id="TileSet_g4v7s"]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 1
+sources/1 = SubResource("TileSetAtlasSource_4ayqm")
+sources/2 = SubResource("TileSetAtlasSource_07b4q")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1rtl3"]
+texture = ExtResource("5_at0x6")
+0:0/size_in_atlas = Vector2i(2, 2)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_yf5fn"]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetAtlasSource_1rtl3")
+
+[node name="TestGame" type="Node2D" unique_id=134058211 groups=["Enemy"]]
+
+[node name="FollowCamera" parent="." unique_id=672479724 node_paths=PackedStringArray("room", "player") instance=ExtResource("1_of355")]
+position = Vector2(0, -100)
+room = NodePath("../Important Parts/Room1")
+player = NodePath("../Player")
+
+[node name="Player" parent="." unique_id=860349107 node_paths=PackedStringArray("camera") instance=ExtResource("2_g16hp")]
+position = Vector2(-155, 208)
+camera = NodePath("../FollowCamera")
+
+[node name="Pluckman" parent="." unique_id=581896398 instance=ExtResource("11_fii5j")]
+position = Vector2(-228, 197)
+
+[node name="Pluckman2" parent="." unique_id=1015952275 instance=ExtResource("11_fii5j")]
+position = Vector2(-274, 198)
+
+[node name="Pluckman3" parent="." unique_id=370307852 instance=ExtResource("11_fii5j")]
+position = Vector2(-314, 208)
+
+[node name="Important Parts" type="Node" parent="." unique_id=330381777]
+
+[node name="Boss Elements" type="Node2D" parent="Important Parts" unique_id=901738794]
+z_index = 2
+
+[node name="SpiderBoss" parent="Important Parts/Boss Elements" unique_id=1449670284 node_paths=PackedStringArray("player", "platformHolder") instance=ExtResource("6_jqi84")]
+z_index = -1
+position = Vector2(0, 224)
+player = NodePath("../../../Player")
+platformHolder = NodePath("../Platforms")
+
+[node name="Platforms" type="Node2D" parent="Important Parts/Boss Elements" unique_id=645241995]
+
+[node name="1 L" parent="Important Parts/Boss Elements/Platforms" unique_id=813560724 instance=ExtResource("7_ekr4g")]
+position = Vector2(-256, 150)
+scale = Vector2(1, 1)
+onPos = Vector2(-256, 150)
+offPos = Vector2(-450, 150)
+onPhases = Array[bool]([false, true, true, true, true, false])
+whichWall = Vector2(-1, 0)
+doubleXOnFinal = true
+
+[node name="SecurityLight" parent="Important Parts/Boss Elements/Platforms/1 L" unique_id=1527831460 node_paths=PackedStringArray("rayDest") instance=ExtResource("8_3ym4c")]
+position = Vector2(53, -8)
+rayDest = NodePath("../../../SpiderBoss")
+
+[node name="SecurityLight2" parent="Important Parts/Boss Elements/Platforms/1 L" unique_id=815635165 node_paths=PackedStringArray("rayDest") instance=ExtResource("8_3ym4c")]
+position = Vector2(-53, -8)
+rayDest = NodePath("../../../SpiderBoss")
+
+[node name="1 R" parent="Important Parts/Boss Elements/Platforms" unique_id=30917380 instance=ExtResource("7_ekr4g")]
+position = Vector2(256, 150)
+scale = Vector2(1, 1)
+onPos = Vector2(256, 150)
+offPos = Vector2(450, 150)
+onPhases = Array[bool]([false, true, true, true, true, false])
+whichWall = Vector2(1, 0)
+doubleXOnFinal = true
+
+[node name="SecurityLight3" parent="Important Parts/Boss Elements/Platforms/1 R" unique_id=596594683 node_paths=PackedStringArray("rayDest") instance=ExtResource("8_3ym4c")]
+position = Vector2(53, -8)
+rayDest = NodePath("../../../SpiderBoss")
+
+[node name="SecurityLight4" parent="Important Parts/Boss Elements/Platforms/1 R" unique_id=464523000 node_paths=PackedStringArray("rayDest") instance=ExtResource("8_3ym4c")]
+position = Vector2(-53, -8)
+rayDest = NodePath("../../../SpiderBoss")
+
+[node name="2 L1" parent="Important Parts/Boss Elements/Platforms" unique_id=717424947 instance=ExtResource("7_ekr4g")]
+position = Vector2(-55, 110)
+scale = Vector2(1, 1)
+onPos = Vector2(-55, 110)
+offPos = Vector2(-55, -300)
+onPhases = Array[bool]([false, false, true, false, false, false])
+whichWall = Vector2(-1, 0)
+swapXOnFail = true
+
+[node name="SecurityLight3" parent="Important Parts/Boss Elements/Platforms/2 L1" unique_id=545788364 node_paths=PackedStringArray("rayDest") instance=ExtResource("8_3ym4c")]
+position = Vector2(52, -8)
+rayDest = NodePath("../../../SpiderBoss")
+
+[node name="SecurityLight4" parent="Important Parts/Boss Elements/Platforms/2 L1" unique_id=384786514 node_paths=PackedStringArray("rayDest") instance=ExtResource("8_3ym4c")]
+position = Vector2(-54, -8)
+rayDest = NodePath("../../../SpiderBoss")
+
+[node name="EmpButton" parent="Important Parts/Boss Elements/Platforms/2 L1" unique_id=1065765366 groups=["EMP"] instance=ExtResource("10_pmcvu")]
+position = Vector2(0, -8)
+collision_layer = 1
+collision_mask = 9
+
+[node name="2 R2" parent="Important Parts/Boss Elements/Platforms" unique_id=576186740 instance=ExtResource("7_ekr4g")]
+position = Vector2(150, 75)
+scale = Vector2(1, 1)
+onPos = Vector2(150, 75)
+offPos = Vector2(150, -300)
+onPhases = Array[bool]([false, false, true, false, false, false])
+whichWall = Vector2(-1, 0)
+swapXOnFail = true
+
+[node name="SecurityLight5" parent="Important Parts/Boss Elements/Platforms/2 R2" unique_id=597048246 node_paths=PackedStringArray("rayDest") instance=ExtResource("8_3ym4c")]
+position = Vector2(52, -8)
+rayDest = NodePath("../../../SpiderBoss")
+
+[node name="SecurityLight6" parent="Important Parts/Boss Elements/Platforms/2 R2" unique_id=337559667 node_paths=PackedStringArray("rayDest") instance=ExtResource("8_3ym4c")]
+position = Vector2(-54, -8)
+rayDest = NodePath("../../../SpiderBoss")
+
+[node name="EmpButton2" parent="Important Parts/Boss Elements/Platforms/2 R2" unique_id=1189271340 groups=["EMP"] instance=ExtResource("10_pmcvu")]
+position = Vector2(0, -8)
+collision_layer = 1
+collision_mask = 9
+
+[node name="3 R 1" parent="Important Parts/Boss Elements/Platforms" unique_id=1398313666 instance=ExtResource("7_ekr4g")]
+position = Vector2(320, 85)
+scale = Vector2(1, 1)
+onPos = Vector2(320, 85)
+offPos = Vector2(450, 85)
+onPhases = Array[bool]([false, false, false, true, false, false])
+whichWall = Vector2(1, 0)
+swapXOnFail = true
+
+[node name="3 R 2" parent="Important Parts/Boss Elements/Platforms" unique_id=73660852 instance=ExtResource("7_ekr4g")]
+position = Vector2(185, 20)
+scale = Vector2(1, 1)
+onPos = Vector2(185, 20)
+offPos = Vector2(450, 20)
+onPhases = Array[bool]([false, false, false, true, false, false])
+whichWall = Vector2(1, 0)
+swapXOnFail = true
+
+[node name="3 C 3" parent="Important Parts/Boss Elements/Platforms" unique_id=1785875590 instance=ExtResource("7_ekr4g")]
+position = Vector2(0, 70)
+scale = Vector2(1, 1)
+onPos = Vector2(0, 70)
+offPos = Vector2(0, -300)
+onPhases = Array[bool]([false, false, false, true, false, false])
+whichWall = Vector2(0, -1)
+
+[node name="EmpButton2" parent="Important Parts/Boss Elements/Platforms/3 C 3" unique_id=991176642 groups=["EMP"] instance=ExtResource("10_pmcvu")]
+position = Vector2(0, -8)
+collision_layer = 1
+collision_mask = 9
+
+[node name="SecurityLight" parent="Important Parts/Boss Elements/Platforms/3 C 3" unique_id=1774333051 instance=ExtResource("9_55i2x")]
+position = Vector2(60, 6)
+rotation = 2.0943952
+
+[node name="SecurityLight2" parent="Important Parts/Boss Elements/Platforms/3 C 3" unique_id=1162467816 instance=ExtResource("9_55i2x")]
+position = Vector2(-60.000004, 6)
+rotation = -2.0943952
+
+[node name="3 C 4" parent="Important Parts/Boss Elements/Platforms" unique_id=1978364933 instance=ExtResource("7_ekr4g")]
+position = Vector2(0, -35)
+scale = Vector2(1, 1)
+onPos = Vector2(0, -35)
+offPos = Vector2(0, -300)
+onPhases = Array[bool]([false, false, false, true, false, false])
+whichWall = Vector2(0, -1)
+
+[node name="SecurityLight3" parent="Important Parts/Boss Elements/Platforms/3 C 4" unique_id=1503409239 node_paths=PackedStringArray("rayDest") instance=ExtResource("8_3ym4c")]
+position = Vector2(-1, -8)
+rayDest = NodePath("../../../SpiderBoss")
+
+[node name="3 L 5" parent="Important Parts/Boss Elements/Platforms" unique_id=51721687 instance=ExtResource("7_ekr4g")]
+position = Vector2(-200, -70)
+scale = Vector2(1, 1)
+onPos = Vector2(-200, -70)
+offPos = Vector2(-200, -300)
+onPhases = Array[bool]([false, false, false, true, false, false])
+whichWall = Vector2(1, 0)
+swapXOnFail = true
+
+[node name="EmpButton3" parent="Important Parts/Boss Elements/Platforms/3 L 5" unique_id=1956493898 groups=["EMP"] instance=ExtResource("10_pmcvu")]
+position = Vector2(0, -8)
+collision_layer = 1
+collision_mask = 9
+
+[node name="SecurityLight3" parent="Important Parts/Boss Elements/Platforms/3 L 5" unique_id=153631706 instance=ExtResource("9_55i2x")]
+position = Vector2(60, 6)
+rotation = 2.0943952
+
+[node name="SecurityLight4" parent="Important Parts/Boss Elements/Platforms/3 L 5" unique_id=1432982476 instance=ExtResource("9_55i2x")]
+position = Vector2(-60, 6)
+rotation = -2.0943952
+
+[node name="SecurityLight5" parent="Important Parts/Boss Elements/Platforms/3 L 5" unique_id=991342515 node_paths=PackedStringArray("rayDest") instance=ExtResource("8_3ym4c")]
+position = Vector2(52, -8)
+rayDest = NodePath("../../../SpiderBoss")
+
+[node name="SecurityLight6" parent="Important Parts/Boss Elements/Platforms/3 L 5" unique_id=1032526375 node_paths=PackedStringArray("rayDest") instance=ExtResource("8_3ym4c")]
+position = Vector2(-54, -8)
+rayDest = NodePath("../../../SpiderBoss")
+
+[node name="Stationary Parts" type="Node2D" parent="Important Parts/Boss Elements" unique_id=1980382774]
+
+[node name="EmpButton Floor Left" parent="Important Parts/Boss Elements/Stationary Parts" unique_id=1910227043 groups=["EMP"] instance=ExtResource("10_pmcvu")]
+position = Vector2(-256, 224)
+collision_layer = 1
+collision_mask = 9
+
+[node name="EmpButton Floor Right" parent="Important Parts/Boss Elements/Stationary Parts" unique_id=1824556529 groups=["EMP"] instance=ExtResource("10_pmcvu")]
+position = Vector2(256, 224)
+collision_layer = 1
+collision_mask = 9
+
+[node name="Room1" type="TileMapLayer" parent="Important Parts" unique_id=1299990806]
+z_index = 8
+tile_map_data = PackedByteArray("AAD///j/AgAAAAAAAAD+//j/AgAAAAAAAAD9//j/AgAAAAAAAAD8//j/AgAAAAAAAAD7//j/AgAAAAAAAAD6//j/AgAAAAAAAAD5//j/AgAAAAAAAAD4//j/AgAAAAAAAAD3//j/AgAAAAAAAAD2//j/AgAAAAAAAAD1//j/AgAAAAAAAAD0//j/AgAAAAAAAADz//j/AgAAAAAAAAAAAPj/AgAAAAAAAAABAPj/AgAAAAAAAAACAPj/AgAAAAAAAAADAPj/AgAAAAAAAAAEAPj/AgAAAAAAAAAFAPj/AgAAAAAAAAAGAPj/AgAAAAAAAAAHAPj/AgAAAAAAAAAIAPj/AgAAAAAAAAAJAPj/AgAAAAAAAAAKAPj/AgAAAAAAAAALAPj/AgAAAAAAAAAMAPj/AgAAAAAAAAAMAPn/AgAAAAAAAAAMAPr/AgAAAAAAAAAMAPv/AgAAAAAAAAAMAPz/AgAAAAAAAAAMAP3/AgAAAAAAAAAMAP7/AgAAAAAAAAAMAP//AgAAAAAAAAAMAAAAAgAAAAAAAAAMAAEAAgAAAAAAAAAMAAIAAgAAAAAAAAAMAAMAAgAAAAAAAAAMAAQAAgAAAAAAAAAMAAUAAgAAAAAAAAAMAAYAAgAAAAAAAAAMAAcAAgAAAAAAAAALAAcAAgAAAAAAAAAKAAcAAgAAAAAAAAAJAAcAAgAAAAAAAAAIAAcAAgAAAAAAAAAHAAcAAgAAAAAAAAAGAAcAAgAAAAAAAAAFAAcAAgAAAAAAAAAEAAcAAgAAAAAAAAADAAcAAgAAAAAAAAACAAcAAgAAAAAAAAABAAcAAgAAAAAAAAAAAAcAAgAAAAAAAAD//wcAAgAAAAAAAAD+/wcAAgAAAAAAAAD9/wcAAgAAAAAAAAD8/wcAAgAAAAAAAAD7/wcAAgAAAAAAAAD6/wcAAgAAAAAAAAD5/wcAAgAAAAAAAAD4/wcAAgAAAAAAAAD3/wcAAgAAAAAAAAD2/wcAAgAAAAAAAAD1/wcAAgAAAAAAAAD0/wcAAgAAAAAAAADz/wcAAgAAAAAAAADz/wYAAgAAAAAAAADz/wUAAgAAAAAAAADz/wQAAgAAAAAAAADz/wMAAgAAAAAAAADz/wIAAgAAAAAAAADz/wEAAgAAAAAAAADz/wAAAgAAAAAAAADz////AgAAAAAAAADz//7/AgAAAAAAAADz//3/AgAAAAAAAADz//z/AgAAAAAAAADz//v/AgAAAAAAAADz//r/AgAAAAAAAADz//n/AgAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Important Parts/Room1" unique_id=1498019181]
+modulate = Color(0.1075, 0.360125, 0.43, 1)
+z_index = -10
+tile_map_data = PackedByteArray("AAD4/wAAAAAAAAAAAAD5/wAAAAAAAAAAAAD6/wAAAAAAAAAAAAD7/wAAAAAAAAAAAAD8/wAAAAAAAAAAAAD9/wAAAAAAAAAAAAD+/wAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAADAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAFAAAAAAAAAAAAAAAGAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAKAAAAAAAAAAAAAAAKAP//AAAAAAAAAAAKAP7/AAAAAAAAAAAKAP3/AAAAAAAAAAAKAPz/AAAAAAAAAAAKAPv/AAAAAAAAAAAKAPr/AAAAAAAAAAD4//r/AAAAAAAAAAD4//v/AAAAAAAAAAD4//z/AAAAAAAAAAD4//3/AAAAAAAAAAD4//7/AAAAAAAAAAD4////AAAAAAAAAAD9//z/AAAAAAAAAAD9//v/AAAAAAAAAAD9//r/AAAAAAAAAAD5//r/AAAAAAAAAAD5//v/AAAAAAAAAAD5//z/AAAAAAAAAAD5//3/AAAAAAAAAAD5//7/AAAAAAAAAAD5////AAAAAAAAAAD6////AAAAAAAAAAD6//7/AAAAAAAAAAD6//3/AAAAAAAAAAD6//z/AAAAAAAAAAD6//v/AAAAAAAAAAD6//r/AAAAAAAAAAD7//r/AAAAAAAAAAD7//v/AAAAAAAAAAD7//z/AAAAAAAAAAD7//3/AAAAAAAAAAD7//7/AAAAAAAAAAD7////AAAAAAAAAAD8////AAAAAAAAAAD8//7/AAAAAAAAAAD8//3/AAAAAAAAAAD8//z/AAAAAAAAAAD8//v/AAAAAAAAAAD8//r/AAAAAAAAAAD9//3/AAAAAAAAAAD9//7/AAAAAAAAAAD9////AAAAAAAAAAD+////AAAAAAAAAAD+//7/AAAAAAAAAAD+//3/AAAAAAAAAAD+//z/AAAAAAAAAAD+//v/AAAAAAAAAAD+//r/AAAAAAAAAAD///r/AAAAAAAAAAD///v/AAAAAAAAAAD///z/AAAAAAAAAAD///3/AAAAAAAAAAD///7/AAAAAAAAAAD/////AAAAAAAAAAAAAP//AAAAAAAAAAAAAP7/AAAAAAAAAAAAAP3/AAAAAAAAAAAAAPz/AAAAAAAAAAAAAPv/AAAAAAAAAAAAAPr/AAAAAAAAAAABAPr/AAAAAAAAAAABAPv/AAAAAAAAAAABAPz/AAAAAAAAAAABAP3/AAAAAAAAAAABAP7/AAAAAAAAAAABAP//AAAAAAAAAAACAP//AAAAAAAAAAACAP7/AAAAAAAAAAACAP3/AAAAAAAAAAACAPz/AAAAAAAAAAACAPv/AAAAAAAAAAACAPr/AAAAAAAAAAADAPr/AAAAAAAAAAADAPv/AAAAAAAAAAADAPz/AAAAAAAAAAADAP3/AAAAAAAAAAADAP7/AAAAAAAAAAADAP//AAAAAAAAAAAEAP//AAAAAAAAAAAEAP7/AAAAAAAAAAAEAP3/AAAAAAAAAAAEAPz/AAAAAAAAAAAEAPv/AAAAAAAAAAAEAPr/AAAAAAAAAAAFAPr/AAAAAAAAAAAFAPv/AAAAAAAAAAAFAPz/AAAAAAAAAAAFAP3/AAAAAAAAAAAFAP7/AAAAAAAAAAAFAP//AAAAAAAAAAAGAP//AAAAAAAAAAAGAP7/AAAAAAAAAAAGAP3/AAAAAAAAAAAGAPz/AAAAAAAAAAAGAPv/AAAAAAAAAAAGAPr/AAAAAAAAAAAHAPr/AAAAAAAAAAAHAPv/AAAAAAAAAAAHAPz/AAAAAAAAAAAHAP3/AAAAAAAAAAAHAP7/AAAAAAAAAAAHAP//AAAAAAAAAAAIAP//AAAAAAAAAAAIAP7/AAAAAAAAAAAIAP3/AAAAAAAAAAAIAPz/AAAAAAAAAAAIAPv/AAAAAAAAAAAIAPr/AAAAAAAAAAAJAPr/AAAAAAAAAAAJAPv/AAAAAAAAAAAJAPz/AAAAAAAAAAAJAP3/AAAAAAAAAAAJAP7/AAAAAAAAAAAJAP//AAAAAAAAAAD4//n/AAAAAAAAAAD5//n/AAAAAAAAAAD6//n/AAAAAAAAAAD7//n/AAAAAAAAAAD8//n/AAAAAAAAAAD9//n/AAAAAAAAAAD+//n/AAAAAAAAAAD///n/AAAAAAAAAAAAAPn/AAAAAAAAAAABAPn/AAAAAAAAAAACAPn/AAAAAAAAAAADAPn/AAAAAAAAAAAEAPn/AAAAAAAAAAAFAPn/AAAAAAAAAAAGAPn/AAAAAAAAAAAHAPn/AAAAAAAAAAAIAPn/AAAAAAAAAAAJAPn/AAAAAAAAAAAKAPn/AAAAAAAAAAD3//n/AAAAAAAAAAD2//n/AAAAAAAAAAD1//n/AAAAAAAAAAD0//n/AAAAAAAAAAD0//r/AAAAAAAAAAD0//v/AAAAAAAAAAD0//z/AAAAAAAAAAD0//3/AAAAAAAAAAD0//7/AAAAAAAAAAD0////AAAAAAAAAAD0/wAAAAAAAAAAAAD0/wEAAAAAAAAAAAD0/wIAAAAAAAAAAAD0/wMAAAAAAAAAAAD0/wQAAAAAAAAAAAD0/wUAAAAAAAAAAAD0/wYAAAAAAAAAAAD1/wYAAAAAAAAAAAD2/wYAAAAAAAAAAAD3/wYAAAAAAAAAAAD4/wYAAAAAAAAAAAD5/wYAAAAAAAAAAAD6/wYAAAAAAAAAAAD7/wYAAAAAAAAAAAD8/wYAAAAAAAAAAAD9/wYAAAAAAAAAAAD+/wYAAAAAAAAAAAD//wYAAAAAAAAAAAAAAAYAAAAAAAAAAAABAAYAAAAAAAAAAAACAAYAAAAAAAAAAAADAAYAAAAAAAAAAAAEAAYAAAAAAAAAAAAFAAYAAAAAAAAAAAAGAAYAAAAAAAAAAAAHAAYAAAAAAAAAAAAIAAYAAAAAAAAAAAAIAAUAAAAAAAAAAAAJAAUAAAAAAAAAAAAKAAUAAAAAAAAAAAAJAAYAAAAAAAAAAAAKAAYAAAAAAAAAAAALAAYAAAAAAAAAAAALAAUAAAAAAAAAAAALAAQAAAAAAAAAAAALAAMAAAAAAAAAAAALAAIAAAAAAAAAAAALAAEAAAAAAAAAAAALAAAAAAAAAAAAAAALAP//AAAAAAAAAAALAP7/AAAAAAAAAAALAP3/AAAAAAAAAAALAPz/AAAAAAAAAAALAPv/AAAAAAAAAAALAPr/AAAAAAAAAAALAPn/AAAAAAAAAAD2//z/AAAAAAAAAAD2//v/AAAAAAAAAAD2//r/AAAAAAAAAAD1//r/AAAAAAAAAAD1//v/AAAAAAAAAAD1//z/AAAAAAAAAAD1//3/AAAAAAAAAAD1//7/AAAAAAAAAAD1////AAAAAAAAAAD1/wAAAAAAAAAAAAD1/wEAAAAAAAAAAAD1/wIAAAAAAAAAAAD1/wMAAAAAAAAAAAD1/wQAAAAAAAAAAAD1/wUAAAAAAAAAAAD2/wUAAAAAAAAAAAD2/wQAAAAAAAAAAAD2/wMAAAAAAAAAAAD2/wIAAAAAAAAAAAD2/wEAAAAAAAAAAAD2/wAAAAAAAAAAAAD2////AAAAAAAAAAD2//7/AAAAAAAAAAD2//3/AAAAAAAAAAD3//3/AAAAAAAAAAD3//z/AAAAAAAAAAD3//v/AAAAAAAAAAD3//r/AAAAAAAAAAD3//7/AAAAAAAAAAD3////AAAAAAAAAAD3/wAAAAAAAAAAAAD3/wEAAAAAAAAAAAD3/wIAAAAAAAAAAAD3/wMAAAAAAAAAAAD3/wQAAAAAAAAAAAD3/wUAAAAAAAAAAAD4/wUAAAAAAAAAAAD4/wQAAAAAAAAAAAD4/wMAAAAAAAAAAAD4/wIAAAAAAAAAAAD4/wEAAAAAAAAAAAD5/wEAAAAAAAAAAAD5/wIAAAAAAAAAAAD5/wMAAAAAAAAAAAD5/wQAAAAAAAAAAAD5/wUAAAAAAAAAAAD6/wUAAAAAAAAAAAD6/wQAAAAAAAAAAAD6/wMAAAAAAAAAAAD6/wIAAAAAAAAAAAD6/wEAAAAAAAAAAAD7/wEAAAAAAAAAAAD7/wIAAAAAAAAAAAD7/wMAAAAAAAAAAAD7/wQAAAAAAAAAAAD7/wUAAAAAAAAAAAD8/wUAAAAAAAAAAAD8/wQAAAAAAAAAAAD8/wMAAAAAAAAAAAD8/wIAAAAAAAAAAAD8/wEAAAAAAAAAAAD9/wEAAAAAAAAAAAD9/wIAAAAAAAAAAAD9/wMAAAAAAAAAAAD9/wQAAAAAAAAAAAD9/wUAAAAAAAAAAAD+/wUAAAAAAAAAAAD+/wQAAAAAAAAAAAD+/wMAAAAAAAAAAAD+/wIAAAAAAAAAAAD+/wEAAAAAAAAAAAD//wEAAAAAAAAAAAD//wIAAAAAAAAAAAD//wMAAAAAAAAAAAD//wQAAAAAAAAAAAD//wUAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAEAAAAAAAAAAAABAAEAAAAAAAAAAAABAAIAAAAAAAAAAAABAAMAAAAAAAAAAAABAAQAAAAAAAAAAAABAAUAAAAAAAAAAAACAAUAAAAAAAAAAAACAAQAAAAAAAAAAAACAAMAAAAAAAAAAAACAAIAAAAAAAAAAAACAAEAAAAAAAAAAAADAAEAAAAAAAAAAAADAAIAAAAAAAAAAAADAAMAAAAAAAAAAAADAAQAAAAAAAAAAAADAAUAAAAAAAAAAAAEAAUAAAAAAAAAAAAEAAQAAAAAAAAAAAAEAAMAAAAAAAAAAAAEAAIAAAAAAAAAAAAEAAEAAAAAAAAAAAAFAAEAAAAAAAAAAAAFAAIAAAAAAAAAAAAFAAMAAAAAAAAAAAAFAAQAAAAAAAAAAAAFAAUAAAAAAAAAAAAGAAUAAAAAAAAAAAAGAAQAAAAAAAAAAAAGAAMAAAAAAAAAAAAGAAIAAAAAAAAAAAAGAAEAAAAAAAAAAAAHAAEAAAAAAAAAAAAHAAIAAAAAAAAAAAAHAAMAAAAAAAAAAAAHAAQAAAAAAAAAAAAHAAUAAAAAAAAAAAAIAAQAAAAAAAAAAAAIAAMAAAAAAAAAAAAIAAIAAAAAAAAAAAAIAAEAAAAAAAAAAAAJAAEAAAAAAAAAAAAJAAIAAAAAAAAAAAAJAAMAAAAAAAAAAAAJAAQAAAAAAAAAAAAKAAQAAAAAAAAAAAAKAAMAAAAAAAAAAAAKAAIAAAAAAAAAAAAKAAEAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="Room1Area" type="Area2D" parent="Important Parts/Room1" unique_id=1352159790]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Important Parts/Room1/Room1Area" unique_id=2023631546]
+visible = false
+polygon = PackedVector2Array(-384, -224, 384, -224, 384, 224, -384, 224)

@@ -1,0 +1,256 @@
+[gd_resource type="VisualShader" format=3 uid="uid://bymlcfwecpjby"]
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_0xrtu"]
+operator = 2
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_0cnyl"]
+parameter_name = "T"
+default_value_enabled = true
+default_value = 1.0
+
+[sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_0xrtu"]
+output_port_for_preview = 0
+default_input_values = [0, Vector2(0, 0), 1, Vector2(0, 0)]
+expanded_output_ports = [0]
+op_type = 0
+operator = 2
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_pf7yr"]
+input_name = "uv"
+
+[sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_7tpd0"]
+default_input_values = [0, Vector2(0, 0), 1, Vector2(0, 0)]
+expanded_output_ports = [0]
+op_type = 0
+
+[sub_resource type="VisualShaderNodeVectorDistance" id="VisualShaderNodeVectorDistance_0cnyl"]
+default_input_values = [0, Vector2(0, 0), 1, Vector2(0, 0)]
+op_type = 0
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_pf7yr"]
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_8sqav"]
+parameter_name = "Radius"
+default_value_enabled = true
+default_value = 0.1
+
+[sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_8sqav"]
+default_input_values = [0, Vector2(0, 0), 1, Vector2(0, 0)]
+op_type = 0
+operator = 2
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_j26pm"]
+parameter_name = "Rounding"
+default_value_enabled = true
+default_value = 64.0
+
+[sub_resource type="VisualShaderNodeVectorFunc" id="VisualShaderNodeVectorFunc_prk7y"]
+default_input_values = [0, Vector2(0, 0)]
+op_type = 0
+function = 31
+
+[sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_fqplo"]
+output_port_for_preview = 0
+default_input_values = [0, Vector2(0, 0), 1, Vector2(0, 0)]
+expanded_output_ports = [0]
+op_type = 0
+operator = 3
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_5rth0"]
+input_name = "time"
+
+[sub_resource type="VisualShaderNodeVectorCompose" id="VisualShaderNodeVectorCompose_0xrtu"]
+op_type = 0
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_fxo0s"]
+default_input_values = [0, 0.0, 1, 1.0]
+operator = 2
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_11pc2"]
+operator = 2
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_syfce"]
+parameter_name = "Width"
+default_value_enabled = true
+default_value = 0.02
+
+[sub_resource type="VisualShaderNodeFloatFunc" id="VisualShaderNodeFloatFunc_m2hml"]
+function = 0
+
+[sub_resource type="VisualShaderNodeFloatFunc" id="VisualShaderNodeFloatFunc_7tpd0"]
+function = 1
+
+[sub_resource type="VisualShaderNodeVectorCompose" id="VisualShaderNodeVectorCompose_0cnyl"]
+op_type = 0
+
+[sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_pf7yr"]
+default_input_values = [0, Vector2(0, 0), 1, Vector2(0.5, 0.5)]
+op_type = 0
+operator = 1
+
+[sub_resource type="VisualShaderNodeVectorDistance" id="VisualShaderNodeVectorDistance_8sqav"]
+output_port_for_preview = 0
+default_input_values = [0, Vector2(0, 0), 1, Vector2(0, 0)]
+op_type = 0
+
+[sub_resource type="VisualShaderNodeCompare" id="VisualShaderNodeCompare_syfce"]
+function = 5
+
+[sub_resource type="VisualShaderNodeSwitch" id="VisualShaderNodeSwitch_j26pm"]
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_prk7y"]
+operator = 2
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_fqplo"]
+parameter_name = "Alpha_Radius"
+default_value_enabled = true
+default_value = 0.5
+
+[sub_resource type="VisualShaderNodeFloatFunc" id="VisualShaderNodeFloatFunc_5rth0"]
+output_port_for_preview = 0
+function = 31
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_nj22j"]
+default_input_values = [0, 0.0, 1, 4.0]
+operator = 5
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_0xrtu"]
+parameter_name = "Radius_Amplitude"
+default_value_enabled = true
+default_value = 0.2
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_fxo0s"]
+input_name = "time"
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_11pc2"]
+parameter_name = "Radius_Pulse_Speed"
+default_value_enabled = true
+default_value = 1.0
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_m2hml"]
+operator = 2
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_7tpd0"]
+operator = 2
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_0cnyl"]
+
+[sub_resource type="VisualShaderNodeFloatFunc" id="VisualShaderNodeFloatFunc_0xrtu"]
+function = 0
+
+[sub_resource type="VisualShaderNodeCompare" id="VisualShaderNodeCompare_prk7y"]
+function = 3
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_8sqav"]
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_prk7y"]
+parameter_name = "Min_Alpha"
+default_value_enabled = true
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_syfce"]
+operator = 2
+
+[sub_resource type="VisualShaderNodeColorParameter" id="VisualShaderNodeColorParameter_0xrtu"]
+parameter_name = "Color"
+default_value_enabled = true
+default_value = Color(0, 0.63529414, 1, 1)
+
+[sub_resource type="VisualShaderNodeCompare" id="VisualShaderNodeCompare_fqplo"]
+function = 5
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_5rth0"]
+
+[sub_resource type="VisualShaderNodeFloatOp" id="VisualShaderNodeFloatOp_fu3ys"]
+operator = 1
+
+[resource]
+mode = 1
+flags/light_only = false
+nodes/fragment/0/position = Vector2(1184, 880)
+nodes/fragment/2/node = SubResource("VisualShaderNodeInput_pf7yr")
+nodes/fragment/2/position = Vector2(-4064, 224)
+nodes/fragment/3/node = SubResource("VisualShaderNodeFloatParameter_8sqav")
+nodes/fragment/3/position = Vector2(-1440, 736)
+nodes/fragment/4/node = SubResource("VisualShaderNodeFloatParameter_syfce")
+nodes/fragment/4/position = Vector2(-880, 1136)
+nodes/fragment/6/node = SubResource("VisualShaderNodeCompare_prk7y")
+nodes/fragment/6/position = Vector2(32, 608)
+nodes/fragment/7/node = SubResource("VisualShaderNodeCompare_fqplo")
+nodes/fragment/7/position = Vector2(32, 832)
+nodes/fragment/8/node = SubResource("VisualShaderNodeFloatOp_5rth0")
+nodes/fragment/8/position = Vector2(-400, 1056)
+nodes/fragment/9/node = SubResource("VisualShaderNodeFloatOp_fu3ys")
+nodes/fragment/9/position = Vector2(-416, 768)
+nodes/fragment/10/node = SubResource("VisualShaderNodeFloatOp_0xrtu")
+nodes/fragment/10/position = Vector2(272, 720)
+nodes/fragment/16/node = SubResource("VisualShaderNodeFloatParameter_0cnyl")
+nodes/fragment/16/position = Vector2(-2496, -144)
+nodes/fragment/18/node = SubResource("VisualShaderNodeVectorOp_0xrtu")
+nodes/fragment/18/position = Vector2(-1808, 48)
+nodes/fragment/27/node = SubResource("VisualShaderNodeVectorOp_7tpd0")
+nodes/fragment/27/position = Vector2(-992, 288)
+nodes/fragment/28/node = SubResource("VisualShaderNodeVectorDistance_0cnyl")
+nodes/fragment/28/position = Vector2(-752, 416)
+nodes/fragment/29/node = SubResource("VisualShaderNodeFloatOp_pf7yr")
+nodes/fragment/29/position = Vector2(-544, 464)
+nodes/fragment/32/node = SubResource("VisualShaderNodeVectorOp_8sqav")
+nodes/fragment/32/position = Vector2(-3264, 224)
+nodes/fragment/33/node = SubResource("VisualShaderNodeFloatParameter_j26pm")
+nodes/fragment/33/position = Vector2(-3664, 368)
+nodes/fragment/34/node = SubResource("VisualShaderNodeVectorFunc_prk7y")
+nodes/fragment/34/position = Vector2(-3024, 416)
+nodes/fragment/35/node = SubResource("VisualShaderNodeVectorOp_fqplo")
+nodes/fragment/35/position = Vector2(-2814.0552, 545.7192)
+nodes/fragment/36/node = SubResource("VisualShaderNodeInput_5rth0")
+nodes/fragment/36/position = Vector2(-2528, 128)
+nodes/fragment/37/node = SubResource("VisualShaderNodeVectorCompose_0xrtu")
+nodes/fragment/37/position = Vector2(-2048, 240)
+nodes/fragment/38/node = SubResource("VisualShaderNodeFloatOp_fxo0s")
+nodes/fragment/38/position = Vector2(-2304, 480)
+nodes/fragment/39/node = SubResource("VisualShaderNodeFloatOp_11pc2")
+nodes/fragment/39/position = Vector2(-2272, 272)
+nodes/fragment/40/node = SubResource("VisualShaderNodeFloatFunc_m2hml")
+nodes/fragment/40/position = Vector2(-1568, 144)
+nodes/fragment/41/node = SubResource("VisualShaderNodeFloatFunc_7tpd0")
+nodes/fragment/41/position = Vector2(-1552, 288)
+nodes/fragment/42/node = SubResource("VisualShaderNodeVectorCompose_0cnyl")
+nodes/fragment/42/position = Vector2(-1312, 176)
+nodes/fragment/43/node = SubResource("VisualShaderNodeVectorOp_pf7yr")
+nodes/fragment/43/position = Vector2(-3635.1218, 184.17915)
+nodes/fragment/44/node = SubResource("VisualShaderNodeVectorDistance_8sqav")
+nodes/fragment/44/position = Vector2(-928, 2016)
+nodes/fragment/45/node = SubResource("VisualShaderNodeCompare_syfce")
+nodes/fragment/45/position = Vector2(-544, 2272)
+nodes/fragment/46/node = SubResource("VisualShaderNodeSwitch_j26pm")
+nodes/fragment/46/position = Vector2(0, 2048)
+nodes/fragment/47/node = SubResource("VisualShaderNodeFloatOp_prk7y")
+nodes/fragment/47/position = Vector2(672, 1088)
+nodes/fragment/48/node = SubResource("VisualShaderNodeFloatParameter_fqplo")
+nodes/fragment/48/position = Vector2(-1024, 2368)
+nodes/fragment/50/node = SubResource("VisualShaderNodeFloatFunc_5rth0")
+nodes/fragment/50/position = Vector2(-560, 2000)
+nodes/fragment/52/node = SubResource("VisualShaderNodeFloatOp_nj22j")
+nodes/fragment/52/position = Vector2(-304, 2048)
+nodes/fragment/53/node = SubResource("VisualShaderNodeFloatParameter_0xrtu")
+nodes/fragment/53/position = Vector2(-1600, 1168)
+nodes/fragment/54/node = SubResource("VisualShaderNodeInput_fxo0s")
+nodes/fragment/54/position = Vector2(-2048, 816)
+nodes/fragment/55/node = SubResource("VisualShaderNodeFloatParameter_11pc2")
+nodes/fragment/55/position = Vector2(-2048, 928)
+nodes/fragment/56/node = SubResource("VisualShaderNodeFloatOp_m2hml")
+nodes/fragment/56/position = Vector2(-1696, 896)
+nodes/fragment/57/node = SubResource("VisualShaderNodeFloatOp_7tpd0")
+nodes/fragment/57/position = Vector2(-1265.5869, 1095.2864)
+nodes/fragment/58/node = SubResource("VisualShaderNodeFloatOp_0cnyl")
+nodes/fragment/58/position = Vector2(-1070.3844, 917.9625)
+nodes/fragment/59/node = SubResource("VisualShaderNodeFloatFunc_0xrtu")
+nodes/fragment/59/position = Vector2(-1504, 1008)
+nodes/fragment/60/node = SubResource("VisualShaderNodeFloatOp_8sqav")
+nodes/fragment/60/position = Vector2(886.28986, 1135.0552)
+nodes/fragment/61/node = SubResource("VisualShaderNodeFloatParameter_prk7y")
+nodes/fragment/61/position = Vector2(192, 1408)
+nodes/fragment/62/node = SubResource("VisualShaderNodeFloatOp_syfce")
+nodes/fragment/62/position = Vector2(615.57404, 1508.5524)
+nodes/fragment/63/node = SubResource("VisualShaderNodeColorParameter_0xrtu")
+nodes/fragment/63/position = Vector2(768, 736)
+nodes/fragment/connections = PackedInt32Array(8, 0, 7, 1, 4, 0, 8, 1, 4, 0, 9, 1, 9, 0, 6, 1, 6, 0, 10, 0, 7, 0, 10, 1, 27, 0, 28, 0, 29, 0, 6, 0, 29, 0, 7, 0, 28, 0, 29, 1, 33, 0, 32, 1, 32, 0, 34, 0, 34, 0, 35, 0, 33, 0, 35, 1, 16, 0, 18, 0, 38, 0, 37, 1, 39, 0, 37, 0, 18, 1, 40, 0, 18, 2, 41, 0, 40, 0, 42, 0, 41, 0, 42, 1, 42, 0, 27, 0, 2, 0, 43, 0, 43, 0, 32, 0, 35, 0, 27, 1, 35, 2, 38, 0, 35, 1, 39, 0, 35, 1, 39, 1, 35, 0, 44, 0, 44, 0, 45, 0, 45, 0, 46, 0, 10, 0, 47, 0, 46, 0, 47, 1, 48, 0, 45, 1, 44, 0, 50, 0, 50, 0, 52, 0, 52, 0, 46, 1, 35, 0, 18, 1, 54, 0, 56, 0, 55, 0, 56, 1, 53, 0, 57, 1, 3, 0, 58, 0, 57, 0, 58, 1, 58, 0, 9, 0, 58, 0, 8, 0, 56, 0, 59, 0, 59, 0, 57, 0, 47, 0, 60, 0, 60, 0, 0, 1, 61, 0, 62, 0, 46, 0, 62, 1, 62, 0, 60, 1, 63, 0, 0, 0)
