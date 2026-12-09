@@ -80,13 +80,13 @@ func _scan(delta : float) :
 func _attackMove(delta : float):
 	super._attackMove(delta)
 	move_and_slide()
-	if searchRay.is_colliding() :
+	if searchRay.is_colliding() && !searchRay.get_collider().is_in_group("Player") && !searchRay.get_collider().is_in_group("Minion"):
 		_endAttack()
 		
 		
 func _attack(node : Node2D):
 	super._attack(node)
-	searchRay.target_position /= 5
+	searchRay.target_position /= 2
 	velocity = searchRay.target_position.normalized() * attackSpeed
 	
 

@@ -12,10 +12,6 @@ var isFired : bool = false
 var contactDamage : int = 1
 
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -26,7 +22,7 @@ func _process(delta: float) -> void:
 	
 	lifetime -= delta
 	if lifetime < 0 :
-		queue_free()
+		_killSelf()
 		
 func _shoot(dir : Vector2, startPos : Vector2) :
 	direction = dir.normalized()
@@ -37,3 +33,6 @@ func _shoot(dir : Vector2, startPos : Vector2) :
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Player") :
 		body._updateHP(contactDamage)
+
+func _killSelf() :
+	queue_free()

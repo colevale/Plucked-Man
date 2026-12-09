@@ -16,7 +16,7 @@ shader_parameter/Color = Color(0.113725, 1, 0.117647, 1)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lsdvy"]
 size = Vector2(38, 27)
 
-[node name="Jumping Enemy" type="RigidBody2D" unique_id=1226206699]
+[node name="Jumping Enemy" type="RigidBody2D" unique_id=1226206699 groups=["Enemy"]]
 lock_rotation = true
 script = ExtResource("1_msax0")
 jumpHeight = 100.0

@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://bpnpk1b8ym2o8"]
+
+[ext_resource type="Script" uid="uid://cxmovcas2onps" path="res://Scripts/Level Objects/Searchlight.gd" id="1_2erb3"]
+[ext_resource type="Shader" uid="uid://bwnwf4ovj11kg" path="res://Shaders/Searchlight.tres" id="1_il886"]
+[ext_resource type="Texture2D" uid="uid://behig4ywdgxra" path="res://Art/Sprites/Tiles/Tile 1.png" id="2_fevnv"]
+[ext_resource type="Texture2D" uid="uid://detai3oya1hl7" path="res://Art/Sprites/Enemies/Searchlight Bases.png" id="4_2erb3"]
+[ext_resource type="PackedScene" uid="uid://bhoh73ra8c724" path="res://Scenes/Enemies/Explosion.tscn" id="5_hcmgn"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2erb3"]
+resource_local_to_scene = true
+shader = ExtResource("1_il886")
+shader_parameter/Color = Color(0.113725, 1, 0.117647, 1)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 16.0
+
+[node name="SecurityLight" type="AnimatableBody2D" unique_id=815635165 groups=["EMP"]]
+collision_layer = 8192
+collision_mask = 8192
+sync_to_physics = false
+script = ExtResource("1_2erb3")
+
+[node name="Light" type="Node2D" parent="." unique_id=98715350]
+scale = Vector2(5, 5)
+
+[node name="RayCast2D" type="RayCast2D" parent="Light" unique_id=82583175]
+target_position = Vector2(0, -15)
+
+[node name="Searchlight" type="Sprite2D" parent="Light" unique_id=1047389922]
+material = SubResource("ShaderMaterial_2erb3")
+rotation = -1.5707964
+scale = Vector2(1, 0.2)
+texture = ExtResource("2_fevnv")
+
+[node name="Eye" type="Sprite2D" parent="." unique_id=1662024134]
+position = Vector2(0, -8)
+texture = ExtResource("4_2erb3")
+hframes = 2
+vframes = 2
+
+[node name="Frame" type="Sprite2D" parent="." unique_id=561438238]
+position = Vector2(0, -8)
+texture = ExtResource("4_2erb3")
+hframes = 2
+vframes = 2
+frame = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1836073022]
+shape = SubResource("CircleShape2D_g4v7s")
+
+[node name="Explosion" parent="." unique_id=2024280254 instance=ExtResource("5_hcmgn")]
+z_index = -1
+position = Vector2(0, -3)
+animSpeed = 1.0
+whichSplosion = 2

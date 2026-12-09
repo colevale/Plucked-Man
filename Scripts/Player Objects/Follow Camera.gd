@@ -28,6 +28,9 @@ func givePlayer():
 		return null
 	return player
 
+func getRoom():
+	return room
+
 func updatePlayer(newPlayer: Node2D):
 	player = newPlayer
 

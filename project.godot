@@ -25,6 +25,7 @@ window/stretch/aspect="expand"
 Player="This class is solely to identify the player"
 Enemy="This identifies all enemy types"
 Minion="This is for identifying the players allied minions"
+EMP="This is for the EMP button for the boss"
 
 [input]
 

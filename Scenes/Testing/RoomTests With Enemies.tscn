@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://cy31bsfpf6uhl" path="res://Scenes/Level Objects/Button.tscn" id="9_g87sg"]
 [ext_resource type="PackedScene" uid="uid://bp14tv1jqivov" path="res://Scenes/Enemies/Fline Mine.tscn" id="10_f6tis"]
 [ext_resource type="PackedScene" uid="uid://cdj2whrd01lol" path="res://Scenes/Level Objects/Player Spawner.tscn" id="10_xafvx"]
+[ext_resource type="PackedScene" uid="uid://blroc2l5pdhi1" path="res://Scenes/Enemies/Enemy Spawner.tscn" id="11_jblic"]
 [ext_resource type="PackedScene" uid="uid://br5ujcjm6x6v5" path="res://Scenes/Enemies/Tankle.tscn" id="11_onw18"]
 [ext_resource type="PackedScene" uid="uid://d06ef46xjkix6" path="res://Scenes/Enemies/Grabber.tscn" id="12_lovgm"]
 [ext_resource type="PackedScene" uid="uid://c174nq0003hbp" path="res://Scenes/Enemies/Scrubot.tscn" id="13_ln2b3"]
@@ -192,6 +193,11 @@ level_scene = NodePath("..")
 camera = NodePath("../../../FollowCamera")
 spawned_obj = NodePath("../../../Player")
 
+[node name="Enemy Spawner" parent="Rooms/Room1" unique_id=1651621672 node_paths=PackedStringArray("camera") instance=ExtResource("11_jblic")]
+position = Vector2(-106, -57)
+object_to_spawn = ExtResource("10_f6tis")
+camera = NodePath("../../../FollowCamera")
+
 [node name="Room2" type="TileMapLayer" parent="Rooms" unique_id=800755901]
 tile_map_data = PackedByteArray("AAAMAP7/AgAAAAAAAAANAP7/AgAAAAAAAAANAP3/AgAAAAAAAAANAPz/AgAAAAAAAAANAPv/AgAAAAAAAAANAPr/AgAAAAAAAAANAPn/AgAAAAAAAAAOAPn/AgAAAAAAAAAPAPn/AgAAAAAAAAAQAPn/AgAAAAAAAAARAPn/AgAAAAAAAAASAPn/AgAAAAAAAAATAPn/AgAAAAAAAAAUAPn/AgAAAAAAAAAVAPn/AgAAAAAAAAAWAPn/AgAAAAAAAAAXAPn/AgAAAAAAAAAYAPn/AgAAAAAAAAAZAPn/AgAAAAAAAAAaAPn/AgAAAAAAAAAbAPn/AgAAAAAAAAAcAPn/AgAAAAAAAAAcAPr/AgAAAAAAAAAcAPv/AgAAAAAAAAAcAPz/AgAAAAAAAAAcAP3/AgAAAAAAAAAcAP7/AgAAAAAAAAAcAP//AgAAAAAAAAAcAAAAAgAAAAAAAAAcAAEAAgAAAAAAAAAMAAEAAgAAAAAAAAANAAEAAgAAAAAAAAAOAAEAAgAAAAAAAAAPAAEAAgAAAAAAAAAQAAEAAgAAAAAAAAARAAEAAgAAAAAAAAASAAEAAgAAAAAAAAATAAEAAgAAAAAAAAAUAAEAAgAAAAAAAAAVAAEAAgAAAAAAAAAWAAEAAgAAAAAAAAAWAAIAAgAAAAAAAAAWAAMAAgAAAAAAAAAWAAQAAgAAAAAAAAAWAAUAAgAAAAAAAAAXAAUAAgAAAAAAAAAYAAUAAgAAAAAAAAAZAAUAAgAAAAAAAAAaAAUAAgAAAAAAAAAbAAUAAgAAAAAAAAAcAAUAAgAAAAAAAAAcAAQAAgAAAAAAAAAcAAMAAgAAAAAAAAAcAAIAAgAAAAAAAAA=")
 tile_set = SubResource("TileSet_g4v7s")
@@ -237,7 +243,7 @@ velocityDecayMult = 0.5
 attackSpeed = 100.0
 
 [node name="Tankle" parent="." unique_id=1365352674 groups=["Enemy"] instance=ExtResource("11_onw18")]
-position = Vector2(-78, -296)
+position = Vector2(-78, -319)
 floor_block_on_wall = true
 
 [node name="Grabber" parent="." unique_id=716182831 groups=["Enemy"] instance=ExtResource("12_lovgm")]

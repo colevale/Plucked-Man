@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://br3k12g2tkrs4"]
+
+[ext_resource type="PackedScene" uid="uid://bpnpk1b8ym2o8" path="res://Scenes/Enemies/Boss/Security Light.tscn" id="1_mouh1"]
+[ext_resource type="Shader" uid="uid://bwnwf4ovj11kg" path="res://Shaders/Searchlight.tres" id="2_ioh7p"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mouh1"]
+resource_local_to_scene = true
+shader = ExtResource("2_ioh7p")
+shader_parameter/Color = Color(0.113725, 1, 0.117647, 1)
+
+[node name="SecurityLight" unique_id=815635165 instance=ExtResource("1_mouh1")]
+
+[node name="Searchlight" parent="Light" parent_id_path=PackedInt32Array(98715350) index="1" unique_id=1047389922]
+material = SubResource("ShaderMaterial_mouh1")
+
+[node name="Eye" parent="." index="1" unique_id=1662024134]
+position = Vector2(0, 0)
+frame = 1
+
+[node name="Frame" parent="." index="2" unique_id=561438238]
+position = Vector2(0, 0)
+frame = 3
+
+[node name="Explosion" parent="." index="4" unique_id=2024280254]
+position = Vector2(0, 0)
