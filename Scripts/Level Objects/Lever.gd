@@ -2,7 +2,7 @@ extends Node2D
 
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 
-@export var barrier: TileMapLayer
+@export var activate_triggers: Array[Button_Interactable]
 @export var spriteRadius: float = 16.0
 
 var clickPos: Vector2
@@ -21,15 +21,16 @@ func _physics_process(delta: float) -> void:
 func leverSwitched():
 	flipped = true
 	animated_sprite_2d.flip_h = true
-	barrier.buttonPressed()
+	for i in activate_triggers:
+		i._buttonPressed()
 
 # can change to be both minion or player
 func _on_flip_distance_body_entered(body: Node2D) -> void:
-	if body.is_in_group("Minion"):
+	if body.is_in_group("Minion") or body.is_in_group("Player"): #check if there is a way to just press a single button for player
 		print("entered")
 		inArea = true
 
 func _on_flip_distance_body_exited(body: Node2D) -> void:
-	if body.is_in_group("Minion"):
+	if body.is_in_group("Minion") or body.is_in_group("Player"):
 		print("exited")
 		inArea = false

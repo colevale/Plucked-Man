@@ -15,7 +15,7 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_57qmd"]
-radius = 61.400326
+radius = 38.013157
 
 [node name="Lever" type="Node2D" unique_id=1844499029]
 script = ExtResource("1_81bjl")
@@ -25,6 +25,7 @@ position = Vector2(0, -16)
 sprite_frames = SubResource("SpriteFrames_yf5fn")
 
 [node name="FlipDistance" type="Area2D" parent="." unique_id=1159270468]
+position = Vector2(0, -7)
 collision_mask = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FlipDistance" unique_id=1477478646]
