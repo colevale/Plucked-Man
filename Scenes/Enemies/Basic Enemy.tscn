@@ -15,7 +15,7 @@ shader_parameter/Color = Color(0.113725, 1, 0.117647, 1)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aolug"]
 size = Vector2(38, 27)
 
-[node name="BasicEnemy" type="CharacterBody2D" unique_id=272973410]
+[node name="BasicEnemy" type="CharacterBody2D" unique_id=272973410 groups=["Enemy"]]
 floor_block_on_wall = false
 script = ExtResource("1_cqxn6")
 

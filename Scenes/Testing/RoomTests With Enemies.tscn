@@ -194,8 +194,8 @@ camera = NodePath("../../../FollowCamera")
 spawned_obj = NodePath("../../../Player")
 
 [node name="Enemy Spawner" parent="Rooms/Room1" unique_id=1651621672 node_paths=PackedStringArray("camera") instance=ExtResource("11_jblic")]
-position = Vector2(112, 24)
-object_to_spawn = ExtResource("13_ln2b3")
+position = Vector2(-106, -57)
+object_to_spawn = ExtResource("10_f6tis")
 camera = NodePath("../../../FollowCamera")
 
 [node name="Room2" type="TileMapLayer" parent="Rooms" unique_id=800755901]
