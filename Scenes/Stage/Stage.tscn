@@ -710,7 +710,7 @@ sources/0 = SubResource("TileSetAtlasSource_e0cyg")
 [node name="Level" type="Node2D" unique_id=159042618]
 
 [node name="Player" parent="." unique_id=860349107 node_paths=PackedStringArray("camera") instance=ExtResource("2_jptyp")]
-position = Vector2(-414, 838)
+position = Vector2(1541, 742)
 camera = NodePath("../FollowCamera")
 
 [node name="FollowCamera" parent="." unique_id=672479724 node_paths=PackedStringArray("room", "player") instance=ExtResource("1_2s2j5")]
@@ -1800,6 +1800,8 @@ activate_triggers = [NodePath("../../Water")]
 
 [node name="Water" type="Area2D" parent="Sections/Section 1/Rooms/Room5" unique_id=766867128]
 position = Vector2(-69, 148)
+collision_layer = 9
+collision_mask = 9
 script = ExtResource("17_w025a")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Sections/Section 1/Rooms/Room5/Water" unique_id=879566728]
