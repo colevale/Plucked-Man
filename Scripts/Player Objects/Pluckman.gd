@@ -93,11 +93,9 @@ func control_commands(delta: float):
 			if not clicked:
 				if global_position.distance_to(clickPos) < spriteRadius:
 					clicked = true
-					print("pluckman selected")
 			elif clicked:
 				if global_position.distance_to(clickPos) < moveAreaRadius:
 					move = true
-					print("move to area")
 				clicked = false
 		
 		if move == true:

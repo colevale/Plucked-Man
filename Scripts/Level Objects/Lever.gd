@@ -15,7 +15,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("click") and inArea and !flipped:
 		clickPos = get_global_mouse_position()
-		if position.distance_to(clickPos) < spriteRadius:
+		if global_position.distance_to(clickPos) < spriteRadius:
 			leverSwitched()
 
 func leverSwitched():
