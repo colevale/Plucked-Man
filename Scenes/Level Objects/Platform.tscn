@@ -8,7 +8,6 @@ size = Vector2(32, 32)
 
 [node name="Platform" type="AnimatableBody2D" unique_id=470701900]
 script = ExtResource("1_nkd1t")
-button_activated = null
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=149543943]
 texture = ExtResource("1_74tnx")
