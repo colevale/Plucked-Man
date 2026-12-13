@@ -1,10 +1,11 @@
 extends Area2D
 
-# Each Button Must Be Connected to 1 Barrier
-@export var barrier: TileMapLayer
+# Each Button Can be connected to multiple triggers
+@export var activate_triggers: Array[Button_Interactable]
 
-# When Colliding with Button Remove Barrier and Sets Collision Object to be Disabled
+# When Colliding with Button Remove activate all triggers
 # If we want button pushed animation add it here
 func _on_body_entered(body: Node2D) -> void:
-	barrier.buttonPressed()
+	for i in activate_triggers:
+		i._buttonPressed()
 	$CollisionShape2D.set_deferred("disabled", true)

@@ -1,18 +1,31 @@
 [gd_scene format=4 uid="uid://wtecctfxe1q6"]
 
+[ext_resource type="PackedScene" uid="uid://kc584722235l" path="res://Scenes/Player Objects/Follow Camera.tscn" id="1_2s2j5"]
 [ext_resource type="Texture2D" uid="uid://b6fh5wf78njth" path="res://Art/Sprites/Tiles/Tile 2.png" id="1_bamgi"]
 [ext_resource type="Texture2D" uid="uid://bpek65jw7rcp3" path="res://Art/Sprites/Tiles/Tile 3.png" id="2_gtxj1"]
+[ext_resource type="PackedScene" uid="uid://cclg2aqoigr26" path="res://Scenes/Player Objects/Player.tscn" id="2_jptyp"]
 [ext_resource type="Texture2D" uid="uid://behig4ywdgxra" path="res://Art/Sprites/Tiles/Tile 1.png" id="3_sqlok"]
+[ext_resource type="PackedScene" uid="uid://cdj2whrd01lol" path="res://Scenes/Level Objects/Player Spawner.tscn" id="4_gtxj1"]
+[ext_resource type="PackedScene" uid="uid://cc7quy4p36hry" path="res://Scenes/Level Objects/Pluckman Spawner.tscn" id="6_7nmd1"]
+[ext_resource type="PackedScene" uid="uid://b5msxrojcfplj" path="res://Scenes/Level Objects/Barrier.tscn" id="8_t88q6"]
+[ext_resource type="PackedScene" uid="uid://cy31bsfpf6uhl" path="res://Scenes/Level Objects/Button.tscn" id="9_2erbf"]
+[ext_resource type="PackedScene" uid="uid://c0gb8pqjax772" path="res://Scenes/Level Objects/Platform.tscn" id="10_jptyp"]
+[ext_resource type="PackedScene" uid="uid://bp14tv1jqivov" path="res://Scenes/Enemies/Fline Mine.tscn" id="11_7nmd1"]
+[ext_resource type="PackedScene" uid="uid://c174nq0003hbp" path="res://Scenes/Enemies/Scrubot.tscn" id="11_jpob3"]
+[ext_resource type="PackedScene" uid="uid://d06ef46xjkix6" path="res://Scenes/Enemies/Grabber.tscn" id="12_2erbf"]
+[ext_resource type="PackedScene" uid="uid://br5ujcjm6x6v5" path="res://Scenes/Enemies/Tankle.tscn" id="13_jpob3"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8c4cd"]
 texture = ExtResource("1_bamgi")
 0:0/size_in_atlas = Vector2i(2, 2)
 0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gusuq"]
 texture = ExtResource("2_gtxj1")
 texture_region_size = Vector2i(32, 32)
 0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 
 [sub_resource type="TileSet" id="TileSet_g4v7s"]
 tile_size = Vector2i(32, 32)
@@ -31,6 +44,15 @@ sources/0 = SubResource("TileSetAtlasSource_l8wo6")
 
 [node name="Level" type="Node2D" unique_id=159042618]
 
+[node name="Player" parent="." unique_id=860349107 node_paths=PackedStringArray("camera") instance=ExtResource("2_jptyp")]
+position = Vector2(2396, 840)
+camera = NodePath("../FollowCamera")
+
+[node name="FollowCamera" parent="." unique_id=672479724 node_paths=PackedStringArray("room", "player") instance=ExtResource("1_2s2j5")]
+position = Vector2(2399, 827)
+room = NodePath("../Sections/Tutorial/Rooms/Room2")
+player = NodePath("../Player")
+
 [node name="Sections" type="Node" parent="." unique_id=1337151681]
 
 [node name="Main Hub" type="Node" parent="Sections" unique_id=214152316]
@@ -39,7 +61,7 @@ sources/0 = SubResource("TileSetAtlasSource_l8wo6")
 
 [node name="Room1" type="TileMapLayer" parent="Sections/Main Hub/Rooms" unique_id=406786312]
 position = Vector2(1152, 0)
-tile_map_data = PackedByteArray("AAD///r/AQAAAAAAAAAAAPr/AQAAAAAAAAABAPr/AQAAAAAAAAACAPr/AQAAAAAAAAADAPr/AQAAAAAAAAAEAPr/AQAAAAAAAAAFAPr/AQAAAAAAAAAGAPr/AQAAAAAAAAAHAPr/AQAAAAAAAAAIAPr/AQAAAAAAAAAJAPr/AQAAAAAAAAAKAPr/AQAAAAAAAAALAPr/AQAAAAAAAAAMAPr/AQAAAAAAAAANAPr/AQAAAAAAAAAOAPr/AQAAAAAAAAAPAPr/AQAAAAAAAAAQAPr/AQAAAAAAAAAQAPv/AQAAAAAAAAAQAPz/AQAAAAAAAAAQAP3/AQAAAAAAAAAQAP7/AQAAAAAAAAAQAAEAAQAAAAAAAAAPAAEAAQAAAAAAAAAOAAEAAQAAAAAAAAANAAEAAQAAAAAAAAAMAAEAAQAAAAAAAAALAAEAAQAAAAAAAAAKAAEAAQAAAAAAAAAJAAEAAQAAAAAAAAAIAAEAAQAAAAAAAAAHAAEAAQAAAAAAAAAGAAEAAQAAAAAAAAAFAAEAAQAAAAAAAAAEAAEAAQAAAAAAAAADAAEAAQAAAAAAAAACAAEAAQAAAAAAAAABAAEAAQAAAAAAAAAAAAEAAQAAAAAAAAD//wEAAQAAAAAAAAD+/wEAAQAAAAAAAAD///n/AQAAAAAAAAD///j/AQAAAAAAAAD///f/AQAAAAAAAAD///b/AQAAAAAAAAD+//b/AQAAAAAAAAD9//b/AQAAAAAAAAD8//b/AQAAAAAAAAD7//b/AQAAAAAAAAD6//b/AQAAAAAAAAD5//b/AQAAAAAAAAD4//b/AQAAAAAAAAD3//b/AQAAAAAAAAD3/wEAAQAAAAAAAAD4/wEAAQAAAAAAAAD5/wEAAQAAAAAAAAD6/wEAAQAAAAAAAAD7/wEAAQAAAAAAAAD8/wEAAQAAAAAAAAD9/wEAAQAAAAAAAAD2/wEAAQAAAAAAAAD2//7/AQAAAAAAAAD2//3/AQAAAAAAAAD2//z/AQAAAAAAAAD2//v/AQAAAAAAAAD2//j/AQAAAAAAAAD2//f/AQAAAAAAAAD2//b/AQAAAAAAAAD2////AAAAAAAAAAD2/wAAAAAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAD///r/AQAAAAAAAAAAAPr/AQAAAAAAAAABAPr/AQAAAAAAAAACAPr/AQAAAAAAAAADAPr/AQAAAAAAAAAEAPr/AQAAAAAAAAAFAPr/AQAAAAAAAAAGAPr/AQAAAAAAAAAHAPr/AQAAAAAAAAAIAPr/AQAAAAAAAAAJAPr/AQAAAAAAAAAKAPr/AQAAAAAAAAALAPr/AQAAAAAAAAAMAPr/AQAAAAAAAAANAPr/AQAAAAAAAAAOAPr/AQAAAAAAAAAPAPr/AQAAAAAAAAAQAPr/AQAAAAAAAAAQAPv/AQAAAAAAAAAQAPz/AQAAAAAAAAAQAP3/AQAAAAAAAAAQAP7/AQAAAAAAAAAQAAEAAQAAAAAAAAAPAAEAAQAAAAAAAAAOAAEAAQAAAAAAAAANAAEAAQAAAAAAAAAMAAEAAQAAAAAAAAALAAEAAQAAAAAAAAAKAAEAAQAAAAAAAAAJAAEAAQAAAAAAAAAIAAEAAQAAAAAAAAAHAAEAAQAAAAAAAAAGAAEAAQAAAAAAAAAFAAEAAQAAAAAAAAAEAAEAAQAAAAAAAAADAAEAAQAAAAAAAAACAAEAAQAAAAAAAAABAAEAAQAAAAAAAAAAAAEAAQAAAAAAAAD//wEAAQAAAAAAAAD+/wEAAQAAAAAAAAD///n/AQAAAAAAAAD///j/AQAAAAAAAAD///f/AQAAAAAAAAD///b/AQAAAAAAAAD+//b/AQAAAAAAAAD9//b/AQAAAAAAAAD8//b/AQAAAAAAAAD7//b/AQAAAAAAAAD6//b/AQAAAAAAAAD5//b/AQAAAAAAAAD4//b/AQAAAAAAAAD3//b/AQAAAAAAAAD3/wEAAQAAAAAAAAD4/wEAAQAAAAAAAAD5/wEAAQAAAAAAAAD6/wEAAQAAAAAAAAD7/wEAAQAAAAAAAAD8/wEAAQAAAAAAAAD9/wEAAQAAAAAAAAD2/wEAAQAAAAAAAAD2//7/AQAAAAAAAAD2//3/AQAAAAAAAAD2//z/AQAAAAAAAAD2//v/AQAAAAAAAAD2//j/AQAAAAAAAAD2//f/AQAAAAAAAAD2//b/AQAAAAAAAAA=")
 tile_set = SubResource("TileSet_g4v7s")
 
 [node name="Background" type="TileMapLayer" parent="Sections/Main Hub/Rooms/Room1" unique_id=841450156]
@@ -50,6 +72,13 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Main Hub/Rooms/Room1/RoomArea" unique_id=963028298]
+polygon = PackedVector2Array(-320, -160, -320, -224, -288, -224, -288, -288, -32, -288, -32, -160, 512, -160, 512, -32, 528, -32, 528, 32, -288, 32, -288, -160)
+
+[node name="Platforms" type="Node" parent="Sections/Main Hub/Rooms/Room1" unique_id=702645091]
+
+[node name="Spawners" type="Node" parent="Sections/Main Hub/Rooms/Room1" unique_id=93704608]
+
+[node name="Enemies" type="Node" parent="Sections/Main Hub/Rooms/Room1" unique_id=1993813683]
 
 [node name="Room2" type="TileMapLayer" parent="Sections/Main Hub/Rooms" unique_id=2059073086]
 position = Vector2(576, -224)
@@ -64,9 +93,16 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Main Hub/Rooms/Room2/RoomArea" unique_id=457672784]
+polygon = PackedVector2Array(224, 0, 224, 64, -352, 64, -352, 0, -96, 0, -96, -192, 96, -192, 96, 0)
+
+[node name="Platforms" type="Node" parent="Sections/Main Hub/Rooms/Room2" unique_id=1005473589]
+
+[node name="Spawners" type="Node" parent="Sections/Main Hub/Rooms/Room2" unique_id=96284150]
+
+[node name="Enemies" type="Node" parent="Sections/Main Hub/Rooms/Room2" unique_id=1810952822]
 
 [node name="Room3" type="TileMapLayer" parent="Sections/Main Hub/Rooms" unique_id=1241733015]
-tile_map_data = PackedByteArray("AAAFAPv/AQAAAAAAAAAFAPz/AQAAAAAAAAAFAP3/AQAAAAAAAAAFAP7/AQAAAAAAAAAFAAEAAQAAAAAAAAAEAAEAAQAAAAAAAAAEAAIAAQAAAAAAAAADAAIAAQAAAAAAAAACAAIAAQAAAAAAAAABAAIAAQAAAAAAAAAAAAIAAQAAAAAAAAD//wIAAQAAAAAAAAD+/wIAAQAAAAAAAAD9/wIAAQAAAAAAAAD8/wIAAQAAAAAAAAD7/wIAAQAAAAAAAAD6/wIAAQAAAAAAAAD5/wIAAQAAAAAAAAD4/wIAAQAAAAAAAAD3/wIAAQAAAAAAAAD2/wIAAQAAAAAAAAD1/wIAAQAAAAAAAAAFAPj/AQAAAAAAAAAEAPj/AQAAAAAAAAADAPj/AQAAAAAAAAACAPj/AQAAAAAAAAABAPj/AQAAAAAAAAAAAPj/AQAAAAAAAAD///j/AQAAAAAAAAD+//j/AQAAAAAAAAD9//j/AQAAAAAAAAD9//n/AQAAAAAAAAD9//r/AQAAAAAAAAD9//v/AQAAAAAAAAD8//v/AQAAAAAAAAD7//v/AQAAAAAAAAD6//v/AQAAAAAAAAD5//v/AQAAAAAAAAD4//v/AQAAAAAAAAD3//v/AQAAAAAAAAD2//v/AQAAAAAAAAD1//v/AQAAAAAAAAD0/wIAAQAAAAAAAADz/wIAAAAAAAAAAADy/wIAAAAAAAAAAADx/wIAAQAAAAAAAADw/wIAAQAAAAAAAADv/wIAAQAAAAAAAADu/wIAAQAAAAAAAADt/wIAAQAAAAAAAADs/wIAAQAAAAAAAAD0//v/AQAAAAAAAADz//v/AQAAAAAAAADy//v/AQAAAAAAAADy//r/AQAAAAAAAADy//n/AQAAAAAAAADy//j/AQAAAAAAAADy//f/AQAAAAAAAADy//b/AQAAAAAAAADr/wIAAQAAAAAAAADq/wIAAQAAAAAAAADp/wIAAQAAAAAAAADo/wIAAQAAAAAAAADo/wEAAQAAAAAAAADo/wAAAQAAAAAAAADo////AQAAAAAAAADp/wAAAQAAAAAAAADp/wEAAQAAAAAAAADq/wEAAQAAAAAAAADn//7/AQAAAAAAAADn////AQAAAAAAAADn/wAAAQAAAAAAAADn/wEAAQAAAAAAAADn/wIAAQAAAAAAAADm//3/AQAAAAAAAADm//7/AQAAAAAAAADm////AQAAAAAAAADm/wAAAQAAAAAAAADm/wEAAQAAAAAAAADm/wIAAQAAAAAAAADz//b/AQAAAAAAAADz//P/AQAAAAAAAADy//P/AQAAAAAAAADy//L/AQAAAAAAAADy//H/AQAAAAAAAADy//D/AQAAAAAAAADx//D/AQAAAAAAAADw//D/AQAAAAAAAADv//D/AQAAAAAAAADu//D/AQAAAAAAAADt//D/AQAAAAAAAADs//D/AQAAAAAAAADr//D/AQAAAAAAAADq//D/AQAAAAAAAADp//D/AQAAAAAAAADo//D/AQAAAAAAAADn//D/AQAAAAAAAADm//D/AQAAAAAAAADm//H/AQAAAAAAAADm//L/AQAAAAAAAADm//P/AQAAAAAAAADm//T/AQAAAAAAAADm//X/AQAAAAAAAADm//b/AQAAAAAAAADm//f/AQAAAAAAAADm//j/AQAAAAAAAADm//n/AQAAAAAAAADm//r/AQAAAAAAAADy//T/AAAAAAAAAADy//X/AAAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAAFAPv/AQAAAAAAAAAFAPz/AQAAAAAAAAAFAP3/AQAAAAAAAAAFAP7/AQAAAAAAAAAFAAEAAQAAAAAAAAAEAAEAAQAAAAAAAAAEAAIAAQAAAAAAAAADAAIAAQAAAAAAAAACAAIAAQAAAAAAAAABAAIAAQAAAAAAAAAAAAIAAQAAAAAAAAD//wIAAQAAAAAAAAD+/wIAAQAAAAAAAAD9/wIAAQAAAAAAAAD8/wIAAQAAAAAAAAD7/wIAAQAAAAAAAAD6/wIAAQAAAAAAAAD5/wIAAQAAAAAAAAD4/wIAAQAAAAAAAAD3/wIAAQAAAAAAAAD2/wIAAQAAAAAAAAD1/wIAAQAAAAAAAAAFAPj/AQAAAAAAAAAEAPj/AQAAAAAAAAADAPj/AQAAAAAAAAACAPj/AQAAAAAAAAABAPj/AQAAAAAAAAAAAPj/AQAAAAAAAAD///j/AQAAAAAAAAD+//j/AQAAAAAAAAD9//j/AQAAAAAAAAD9//n/AQAAAAAAAAD9//r/AQAAAAAAAAD9//v/AQAAAAAAAAD8//v/AQAAAAAAAAD7//v/AQAAAAAAAAD6//v/AQAAAAAAAAD5//v/AQAAAAAAAAD4//v/AQAAAAAAAAD3//v/AQAAAAAAAAD2//v/AQAAAAAAAAD1//v/AQAAAAAAAAD0/wIAAQAAAAAAAADz/wIAAAAAAAAAAADy/wIAAAAAAAAAAADx/wIAAQAAAAAAAADw/wIAAQAAAAAAAADv/wIAAQAAAAAAAADu/wIAAQAAAAAAAADt/wIAAQAAAAAAAADs/wIAAQAAAAAAAAD0//v/AQAAAAAAAADz//v/AQAAAAAAAADy//v/AQAAAAAAAADy//r/AQAAAAAAAADy//n/AQAAAAAAAADy//j/AQAAAAAAAADy//f/AQAAAAAAAADy//b/AQAAAAAAAADr/wIAAQAAAAAAAADq/wIAAQAAAAAAAADp/wIAAQAAAAAAAADo/wIAAQAAAAAAAADo/wEAAQAAAAAAAADo/wAAAQAAAAAAAADo////AQAAAAAAAADp/wAAAQAAAAAAAADp/wEAAQAAAAAAAADq/wEAAQAAAAAAAADn//7/AQAAAAAAAADn////AQAAAAAAAADn/wAAAQAAAAAAAADn/wEAAQAAAAAAAADn/wIAAQAAAAAAAADm//3/AQAAAAAAAADm//7/AQAAAAAAAADm////AQAAAAAAAADm/wAAAQAAAAAAAADm/wEAAQAAAAAAAADm/wIAAQAAAAAAAADz//b/AQAAAAAAAADz//P/AQAAAAAAAADy//P/AQAAAAAAAADy//L/AQAAAAAAAADy//H/AQAAAAAAAADy//D/AQAAAAAAAADx//D/AQAAAAAAAADw//D/AQAAAAAAAADv//D/AQAAAAAAAADu//D/AQAAAAAAAADt//D/AQAAAAAAAADs//D/AQAAAAAAAADr//D/AQAAAAAAAADq//D/AQAAAAAAAADp//D/AQAAAAAAAADo//D/AQAAAAAAAADn//D/AQAAAAAAAADm//D/AQAAAAAAAADm//H/AQAAAAAAAADm//L/AQAAAAAAAADm//P/AQAAAAAAAADm//T/AQAAAAAAAADm//X/AQAAAAAAAADm//b/AQAAAAAAAADm//f/AQAAAAAAAADm//j/AQAAAAAAAADm//n/AQAAAAAAAADm//r/AQAAAAAAAAA=")
 tile_set = SubResource("TileSet_g4v7s")
 
 [node name="Background" type="TileMapLayer" parent="Sections/Main Hub/Rooms/Room3" unique_id=483356966]
@@ -77,10 +113,23 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Main Hub/Rooms/Room3/RoomArea" unique_id=1853721692]
+polygon = PackedVector2Array(192, -224, 192, -160, 160, -160, 160, -33, 160, 32, 128, 32, 128, 64, -672, 64, -832, -96, -832, -160, -800, -160, -799, -480, -448, -480, -448, -384, -430, -384, -430, -320, -449, -320, -448, -128, -64, -128, -64, -224)
+
+[node name="Platforms" type="Node" parent="Sections/Main Hub/Rooms/Room3" unique_id=564519777]
+
+[node name="Spawners" type="Node" parent="Sections/Main Hub/Rooms/Room3" unique_id=864019520]
+
+[node name="Enemies" type="Node" parent="Sections/Main Hub/Rooms/Room3" unique_id=857253181]
+
+[node name="Barriers + Buttons" type="Node" parent="Sections/Main Hub/Rooms/Room3" unique_id=625236148]
+
+[node name="Barrier" parent="Sections/Main Hub/Rooms/Room3/Barriers + Buttons" unique_id=2019439973 instance=ExtResource("8_t88q6")]
+position = Vector2(-448, -352)
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAAAAP//AAAAAAAAAAA=")
 
 [node name="Room4" type="TileMapLayer" parent="Sections/Main Hub/Rooms" unique_id=206805565]
 position = Vector2(-1152, -256)
-tile_map_data = PackedByteArray("AAAJAAUAAQAAAAAAAAAIAAUAAQAAAAAAAAAHAAUAAQAAAAAAAAAGAAUAAQAAAAAAAAAFAAUAAQAAAAAAAAAEAAUAAQAAAAAAAAADAAUAAQAAAAAAAAACAAUAAQAAAAAAAAABAAUAAQAAAAAAAAAAAAUAAQAAAAAAAAD//wUAAQAAAAAAAAD+/wUAAQAAAAAAAAD9/wUAAQAAAAAAAAD8/wUAAQAAAAAAAAD7/wUAAQAAAAAAAAD6/wUAAQAAAAAAAAAJAAIAAQAAAAAAAAAIAAIAAQAAAAAAAAAHAAIAAQAAAAAAAAAHAAEAAQAAAAAAAAAHAAAAAQAAAAAAAAAHAP//AQAAAAAAAAAHAP7/AQAAAAAAAAAHAP3/AQAAAAAAAAAHAPz/AQAAAAAAAAAHAPv/AQAAAAAAAAAHAPr/AQAAAAAAAAAHAPn/AQAAAAAAAAAGAPn/AQAAAAAAAAAFAPn/AQAAAAAAAAADAPn/AAAAAAAAAAAEAPn/AAAAAAAAAAACAPn/AQAAAAAAAAABAPn/AQAAAAAAAAAAAPn/AQAAAAAAAAD///n/AQAAAAAAAAD+//n/AQAAAAAAAAD9//n/AQAAAAAAAAD8//n/AQAAAAAAAAD7//n/AQAAAAAAAAD6//n/AQAAAAAAAAD5//n/AQAAAAAAAAD4//n/AQAAAAAAAAD4//r/AQAAAAAAAAD3//r/AQAAAAAAAAD3//v/AQAAAAAAAAD2//v/AQAAAAAAAAD2//z/AQAAAAAAAAD1//z/AQAAAAAAAAD1//3/AQAAAAAAAAD0//3/AQAAAAAAAADz//7/AQAAAAAAAAD0//7/AQAAAAAAAADz////AQAAAAAAAADy////AQAAAAAAAADy/wAAAQAAAAAAAADy/wEAAQAAAAAAAADy/wIAAQAAAAAAAADy/wMAAQAAAAAAAADy/wQAAQAAAAAAAADy/wUAAQAAAAAAAADy/wYAAQAAAAAAAADy/wcAAQAAAAAAAADy/wgAAQAAAAAAAADy/wkAAQAAAAAAAAD6/wYAAQAAAAAAAAD6/wcAAQAAAAAAAAD6/wgAAQAAAAAAAAD6/wkAAQAAAAAAAAD6/woAAQAAAAAAAAD6/wsAAQAAAAAAAAD6/wwAAQAAAAAAAAD6/w0AAQAAAAAAAAD6/w4AAQAAAAAAAAD6/w8AAQAAAAAAAAD5/w8AAQAAAAAAAAD4/w8AAQAAAAAAAAD3/w8AAQAAAAAAAAD2/w8AAAAAAAAAAAD1/w8AAAAAAAAAAAD0/w8AAQAAAAAAAADz/w8AAQAAAAAAAADy/w8AAQAAAAAAAADx/w8AAQAAAAAAAADw/w8AAQAAAAAAAADv/w8AAQAAAAAAAADu/w8AAQAAAAAAAADy/woAAQAAAAAAAADy/wsAAQAAAAAAAADy/wwAAQAAAAAAAADx/wwAAQAAAAAAAADw/wwAAQAAAAAAAADv/wwAAQAAAAAAAADu/wwAAQAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAAJAAUAAQAAAAAAAAAIAAUAAQAAAAAAAAAHAAUAAQAAAAAAAAAGAAUAAQAAAAAAAAAFAAUAAQAAAAAAAAAEAAUAAQAAAAAAAAADAAUAAQAAAAAAAAACAAUAAQAAAAAAAAABAAUAAQAAAAAAAAAAAAUAAQAAAAAAAAD//wUAAQAAAAAAAAD+/wUAAQAAAAAAAAD9/wUAAQAAAAAAAAD8/wUAAQAAAAAAAAD7/wUAAQAAAAAAAAD6/wUAAQAAAAAAAAAJAAIAAQAAAAAAAAAIAAIAAQAAAAAAAAAHAAIAAQAAAAAAAAAHAAEAAQAAAAAAAAAHAAAAAQAAAAAAAAAHAP//AQAAAAAAAAAHAP7/AQAAAAAAAAAHAP3/AQAAAAAAAAAHAPz/AQAAAAAAAAAHAPv/AQAAAAAAAAAHAPr/AQAAAAAAAAAHAPn/AQAAAAAAAAAGAPn/AQAAAAAAAAAFAPn/AQAAAAAAAAACAPn/AQAAAAAAAAABAPn/AQAAAAAAAAAAAPn/AQAAAAAAAAD///n/AQAAAAAAAAD+//n/AQAAAAAAAAD9//n/AQAAAAAAAAD8//n/AQAAAAAAAAD7//n/AQAAAAAAAAD6//n/AQAAAAAAAAD5//n/AQAAAAAAAAD4//n/AQAAAAAAAAD4//r/AQAAAAAAAAD3//r/AQAAAAAAAAD3//v/AQAAAAAAAAD2//v/AQAAAAAAAAD2//z/AQAAAAAAAAD1//z/AQAAAAAAAAD1//3/AQAAAAAAAAD0//3/AQAAAAAAAADz//7/AQAAAAAAAAD0//7/AQAAAAAAAADz////AQAAAAAAAADy////AQAAAAAAAADy/wAAAQAAAAAAAADy/wEAAQAAAAAAAADy/wIAAQAAAAAAAADy/wMAAQAAAAAAAADy/wQAAQAAAAAAAADy/wUAAQAAAAAAAADy/wYAAQAAAAAAAADy/wcAAQAAAAAAAADy/wgAAQAAAAAAAADy/wkAAQAAAAAAAAD6/wYAAQAAAAAAAAD6/wcAAQAAAAAAAAD6/wgAAQAAAAAAAAD6/wkAAQAAAAAAAAD6/woAAQAAAAAAAAD6/wsAAQAAAAAAAAD6/wwAAQAAAAAAAAD6/w0AAQAAAAAAAAD6/w4AAQAAAAAAAAD6/w8AAQAAAAAAAAD5/w8AAQAAAAAAAAD4/w8AAQAAAAAAAAD3/w8AAQAAAAAAAAD0/w8AAQAAAAAAAADz/w8AAQAAAAAAAADy/w8AAQAAAAAAAADx/w8AAQAAAAAAAADw/w8AAQAAAAAAAADv/w8AAQAAAAAAAADu/w8AAQAAAAAAAADy/woAAQAAAAAAAADy/wsAAQAAAAAAAADy/wwAAQAAAAAAAADx/wwAAQAAAAAAAADw/wwAAQAAAAAAAADv/wwAAQAAAAAAAADu/wwAAQAAAAAAAAA=")
 tile_set = SubResource("TileSet_g4v7s")
 
 [node name="Background" type="TileMapLayer" parent="Sections/Main Hub/Rooms/Room4" unique_id=54385965]
@@ -91,10 +140,27 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Main Hub/Rooms/Room4/RoomArea" unique_id=812360860]
+polygon = PackedVector2Array(288, 96, 288, 160, -192, 160, -192, 480, -431, 480, -431, 416, -416, 416, -416, 0, -224, -192, 224, -192, 224, 96)
+
+[node name="Platforms" type="Node" parent="Sections/Main Hub/Rooms/Room4" unique_id=1980096657]
+
+[node name="Spawners" type="Node" parent="Sections/Main Hub/Rooms/Room4" unique_id=38770723]
+
+[node name="Enemies" type="Node" parent="Sections/Main Hub/Rooms/Room4" unique_id=2010379671]
+
+[node name="Barriers + Buttons" type="Node" parent="Sections/Main Hub/Rooms/Room4" unique_id=156171848]
+
+[node name="Barrier" parent="Sections/Main Hub/Rooms/Room4/Barriers + Buttons" unique_id=470790305 instance=ExtResource("8_t88q6")]
+position = Vector2(-1056, -448)
+tile_map_data = PackedByteArray("AAAAAP//AAAAAAAAAAABAP//AAAAAAAAAAA=")
+
+[node name="Barrier2" parent="Sections/Main Hub/Rooms/Room4/Barriers + Buttons" unique_id=319395721 instance=ExtResource("8_t88q6")]
+position = Vector2(-1504, 256)
+tile_map_data = PackedByteArray("AAAAAP//AAAAAAAAAAABAP//AAAAAAAAAAA=")
 
 [node name="Room5" type="TileMapLayer" parent="Sections/Main Hub/Rooms" unique_id=2084700821]
 position = Vector2(480, 32)
-tile_map_data = PackedByteArray("AAD3/wAAAQAAAAAAAAD3/wEAAQAAAAAAAAD4/wEAAQAAAAAAAAD5/wEAAQAAAAAAAAD6/wEAAQAAAAAAAAD7/wEAAQAAAAAAAAD8/wEAAQAAAAAAAAD9/wEAAQAAAAAAAAD+/wEAAQAAAAAAAAD//wEAAQAAAAAAAAALAAEAAQAAAAAAAAAKAAEAAQAAAAAAAAAJAAEAAQAAAAAAAAAIAAEAAQAAAAAAAAAHAAEAAQAAAAAAAAAGAAEAAQAAAAAAAAAFAAEAAQAAAAAAAAAEAAEAAQAAAAAAAAADAAEAAQAAAAAAAAACAAEAAQAAAAAAAAALAAAAAQAAAAAAAAALAP3/AQAAAAAAAAALAPz/AQAAAAAAAAALAPv/AQAAAAAAAAALAPr/AQAAAAAAAAAKAPr/AQAAAAAAAAAJAPr/AQAAAAAAAAAIAPr/AQAAAAAAAAAHAPr/AQAAAAAAAAAGAPr/AQAAAAAAAAAFAPr/AQAAAAAAAAAEAPr/AQAAAAAAAAADAPr/AQAAAAAAAAACAPr/AQAAAAAAAAABAPr/AQAAAAAAAAAAAPr/AQAAAAAAAAD///r/AQAAAAAAAAD+//r/AQAAAAAAAAD9//r/AQAAAAAAAAD8//r/AQAAAAAAAAD7//r/AQAAAAAAAAD6//r/AQAAAAAAAAD5//r/AQAAAAAAAAD4//r/AQAAAAAAAAD3//r/AQAAAAAAAAD2//r/AQAAAAAAAAD2//v/AQAAAAAAAAD2//z/AQAAAAAAAAD2//3/AQAAAAAAAAAKAAAAAQAAAAAAAAAAAAEAAAAAAAAAAAABAAEAAAAAAAAAAAALAP7/AAAAAAAAAAALAP//AAAAAAAAAAD2//7/AAAAAAAAAAD2////AAAAAAAAAAD2/wAAAQAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAD3/wAAAQAAAAAAAAD3/wEAAQAAAAAAAAD4/wEAAQAAAAAAAAD5/wEAAQAAAAAAAAD6/wEAAQAAAAAAAAD7/wEAAQAAAAAAAAD8/wEAAQAAAAAAAAD9/wEAAQAAAAAAAAD+/wEAAQAAAAAAAAD//wEAAQAAAAAAAAALAAEAAQAAAAAAAAAKAAEAAQAAAAAAAAAJAAEAAQAAAAAAAAAIAAEAAQAAAAAAAAAHAAEAAQAAAAAAAAAGAAEAAQAAAAAAAAAFAAEAAQAAAAAAAAAEAAEAAQAAAAAAAAADAAEAAQAAAAAAAAACAAEAAQAAAAAAAAALAAAAAQAAAAAAAAALAP3/AQAAAAAAAAALAPz/AQAAAAAAAAALAPv/AQAAAAAAAAALAPr/AQAAAAAAAAAKAPr/AQAAAAAAAAAJAPr/AQAAAAAAAAAIAPr/AQAAAAAAAAAHAPr/AQAAAAAAAAAGAPr/AQAAAAAAAAAFAPr/AQAAAAAAAAAEAPr/AQAAAAAAAAADAPr/AQAAAAAAAAACAPr/AQAAAAAAAAABAPr/AQAAAAAAAAAAAPr/AQAAAAAAAAD///r/AQAAAAAAAAD+//r/AQAAAAAAAAD9//r/AQAAAAAAAAD8//r/AQAAAAAAAAD7//r/AQAAAAAAAAD6//r/AQAAAAAAAAD5//r/AQAAAAAAAAD4//r/AQAAAAAAAAD3//r/AQAAAAAAAAD2//r/AQAAAAAAAAD2//v/AQAAAAAAAAD2//z/AQAAAAAAAAD2//3/AQAAAAAAAAAKAAAAAQAAAAAAAAD2/wAAAQAAAAAAAAA=")
 tile_set = SubResource("TileSet_g4v7s")
 
 [node name="Background" type="TileMapLayer" parent="Sections/Main Hub/Rooms/Room5" unique_id=1399165051]
@@ -105,6 +171,27 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Main Hub/Rooms/Room5/RoomArea" unique_id=474281342]
+polygon = PackedVector2Array(-288, -160, -288, 0, -256, 0, -256, 32, 0, 32, 0, 45, 64, 45, 64, 32, 320, 32, 320, 0, 352, 0, 352, -159)
+
+[node name="Platforms" type="Node" parent="Sections/Main Hub/Rooms/Room5" unique_id=402917141]
+
+[node name="Spawners" type="Node" parent="Sections/Main Hub/Rooms/Room5" unique_id=1820708629]
+
+[node name="Enemies" type="Node" parent="Sections/Main Hub/Rooms/Room5" unique_id=1995704946]
+
+[node name="Barriers + Buttons" type="Node" parent="Sections/Main Hub/Rooms/Room5" unique_id=138432720]
+
+[node name="Barrier" parent="Sections/Main Hub/Rooms/Room5/Barriers + Buttons" unique_id=1906818401 instance=ExtResource("8_t88q6")]
+position = Vector2(192, -32)
+tile_map_data = PackedByteArray("AAD//wAAAAAAAAAAAAD//wEAAAAAAAAAAAA=")
+
+[node name="Barrier2" parent="Sections/Main Hub/Rooms/Room5/Barriers + Buttons" unique_id=776846216 instance=ExtResource("8_t88q6")]
+position = Vector2(864, -32)
+tile_map_data = PackedByteArray("AAD//wAAAAAAAAAAAAD//wEAAAAAAAAAAAA=")
+
+[node name="Barrier3" parent="Sections/Main Hub/Rooms/Room5/Barriers + Buttons" unique_id=1799675983 instance=ExtResource("8_t88q6")]
+position = Vector2(544, 64)
+tile_map_data = PackedByteArray("AAD//wAAAAAAAAAAAAD+/wAAAAAAAAAAAAA=")
 
 [node name="Tutorial" type="Node" parent="Sections" unique_id=1937570056]
 
@@ -123,6 +210,12 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Tutorial/Rooms/Room1/RoomArea" unique_id=976238016]
+polygon = PackedVector2Array(-96, -96, 96, -96, 96, 64, -96, 64)
+
+[node name="Spawners" type="Node" parent="Sections/Tutorial/Rooms/Room1" unique_id=434113565]
+
+[node name="Pluckman Spawner" parent="Sections/Tutorial/Rooms/Room1/Spawners" unique_id=1331374000 instance=ExtResource("6_7nmd1")]
+position = Vector2(2047, 825)
 
 [node name="Room2" type="TileMapLayer" parent="Sections/Tutorial/Rooms" unique_id=1089170219]
 position = Vector2(2432, 832)
@@ -137,6 +230,34 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Tutorial/Rooms/Room2/RoomArea" unique_id=733661596]
+polygon = PackedVector2Array(-285, -32, -285, 32, 192, 32, 192, -160, -64, -160, -64, -96, -256, -96, -256, -32)
+
+[node name="Spawners" type="Node" parent="Sections/Tutorial/Rooms/Room2" unique_id=1016155184]
+
+[node name="Player Spawner" parent="Sections/Tutorial/Rooms/Room2/Spawners" unique_id=940676347 node_paths=PackedStringArray("level_scene", "camera", "spawned_obj") instance=ExtResource("4_gtxj1")]
+position = Vector2(2334, 840)
+level_scene = NodePath("../..")
+camera = NodePath("../../../../../../FollowCamera")
+spawned_obj = NodePath("../../../../../../Player")
+
+[node name="Buttons + Barriers" type="Node" parent="Sections/Tutorial/Rooms/Room2" unique_id=282315781]
+
+[node name="Barrier" parent="Sections/Tutorial/Rooms/Room2/Buttons + Barriers" unique_id=5903081 instance=ExtResource("8_t88q6")]
+position = Vector2(2432, 832)
+tile_map_data = PackedByteArray("AAD3////AAAAAAAAAAD3/wAAAAAAAAAAAAA=")
+
+[node name="Button" parent="Sections/Tutorial/Rooms/Room2/Buttons + Barriers" unique_id=783043058 node_paths=PackedStringArray("activate_triggers") instance=ExtResource("9_2erbf")]
+position = Vector2(2256, 864)
+activate_triggers = [NodePath("../Barrier")]
+
+[node name="Barrier2" parent="Sections/Tutorial/Rooms/Room2/Buttons + Barriers" unique_id=590729327 instance=ExtResource("8_t88q6")]
+position = Vector2(2432, 832)
+tile_map_data = PackedByteArray("AAAGAP//AAAAAAAAAAAGAAAAAAAAAAAAAAA=")
+
+[node name="Button2" parent="Sections/Tutorial/Rooms/Room2/Buttons + Barriers" unique_id=763423921 node_paths=PackedStringArray("activate_triggers") instance=ExtResource("9_2erbf")]
+position = Vector2(2624, 721)
+rotation = -1.5707964
+activate_triggers = [NodePath("../Barrier2")]
 
 [node name="Room3" type="TileMapLayer" parent="Sections/Tutorial/Rooms" unique_id=256438995]
 position = Vector2(2784, -64)
@@ -151,6 +272,145 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Tutorial/Rooms/Room3/RoomArea" unique_id=2065320126]
+polygon = PackedVector2Array(-157, 32, -157, 96, 32, 96, 32, 128, -128, 128, -128, 448, -157, 448, -157, 512, 32, 512, 32, 544, -128, 544, -128, 704, -64, 704, -64, 736, -128, 736, -128, 864, -157, 864, -157, 928, 192, 928, 192, 832, 128, 832, 128, 800, 192, 800, 192, 640, 128, 640, 128, 608, 192, 608, 192, 352, 32, 352, 32, 320, 221, 320, 221, 256, 192, 256, 192, -64, -128, -64, -128, 32)
+
+[node name="Platforms" type="Node" parent="Sections/Tutorial/Rooms/Room3" unique_id=337050434]
+
+[node name="Platform1" type="Node" parent="Sections/Tutorial/Rooms/Room3/Platforms" unique_id=1355228771]
+
+[node name="Platform" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform1" unique_id=470701900 instance=ExtResource("10_jptyp")]
+position = Vector2(2800, 689)
+button_activated = true
+
+[node name="Platform2" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform1" unique_id=424022127 instance=ExtResource("10_jptyp")]
+position = Vector2(2832, 689)
+button_activated = true
+
+[node name="Platform3" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform1" unique_id=1517618887 instance=ExtResource("10_jptyp")]
+position = Vector2(2864, 689)
+button_activated = true
+
+[node name="Platform2" type="Node" parent="Sections/Tutorial/Rooms/Room3/Platforms" unique_id=2046258765]
+
+[node name="Platform" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform2" unique_id=2141369080 instance=ExtResource("10_jptyp")]
+position = Vector2(2864, 592)
+button_activated = true
+
+[node name="Platform2" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform2" unique_id=1278336428 instance=ExtResource("10_jptyp")]
+position = Vector2(2896, 592)
+button_activated = true
+
+[node name="Platform3" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform2" unique_id=1193455234 instance=ExtResource("10_jptyp")]
+position = Vector2(2928, 592)
+button_activated = true
+
+[node name="Platform4" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform2" unique_id=1176116422 instance=ExtResource("10_jptyp")]
+position = Vector2(2832, 592)
+button_activated = true
+
+[node name="Platform3" type="Node" parent="Sections/Tutorial/Rooms/Room3/Platforms" unique_id=1236855778]
+
+[node name="Platform" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform3" unique_id=1229162465 instance=ExtResource("10_jptyp")]
+position = Vector2(2864, 496)
+button_activated = true
+
+[node name="Platform2" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform3" unique_id=1066103689 instance=ExtResource("10_jptyp")]
+position = Vector2(2832, 496)
+button_activated = true
+
+[node name="Platform3" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform3" unique_id=20911337 instance=ExtResource("10_jptyp")]
+position = Vector2(2800, 496)
+button_activated = true
+
+[node name="Platform4" type="Node" parent="Sections/Tutorial/Rooms/Room3/Platforms" unique_id=1673953434]
+
+[node name="Platform" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform4" unique_id=576326242 instance=ExtResource("10_jptyp")]
+position = Vector2(2799, 400)
+button_activated = true
+
+[node name="Platform2" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform4" unique_id=1645611626 instance=ExtResource("10_jptyp")]
+position = Vector2(2767, 400)
+button_activated = true
+
+[node name="Platform5" type="Node" parent="Sections/Tutorial/Rooms/Room3/Platforms" unique_id=1633426634]
+
+[node name="Platform" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform5" unique_id=1722399909 instance=ExtResource("10_jptyp")]
+position = Vector2(2800, 336)
+button_activated = true
+
+[node name="Platform2" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform5" unique_id=1396579471 instance=ExtResource("10_jptyp")]
+position = Vector2(2768, 336)
+button_activated = true
+
+[node name="Platform6" type="Node" parent="Sections/Tutorial/Rooms/Room3/Platforms" unique_id=199019736]
+
+[node name="Platform" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform6" unique_id=1032606439 instance=ExtResource("10_jptyp")]
+position = Vector2(2800, 272)
+button_activated = true
+
+[node name="Platform2" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform6" unique_id=1340251029 instance=ExtResource("10_jptyp")]
+position = Vector2(2768, 272)
+button_activated = true
+
+[node name="Platform8" type="Node" parent="Sections/Tutorial/Rooms/Room3/Platforms" unique_id=887148002]
+
+[node name="Platform" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform8" unique_id=760054476 instance=ExtResource("10_jptyp")]
+position = Vector2(2863, 208)
+button_activated = true
+
+[node name="Platform2" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform8" unique_id=1766846871 instance=ExtResource("10_jptyp")]
+position = Vector2(2831, 208)
+button_activated = true
+
+[node name="Platform9" type="Node" parent="Sections/Tutorial/Rooms/Room3/Platforms" unique_id=1723680499]
+
+[node name="Platform" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform9" unique_id=1798370499 instance=ExtResource("10_jptyp")]
+position = Vector2(2864, 145)
+button_activated = true
+
+[node name="Platform2" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform9" unique_id=1598445141 instance=ExtResource("10_jptyp")]
+position = Vector2(2832, 145)
+button_activated = true
+
+[node name="Platform10" type="Node" parent="Sections/Tutorial/Rooms/Room3/Platforms" unique_id=966695092]
+
+[node name="Platform" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform10" unique_id=2135022130 instance=ExtResource("10_jptyp")]
+position = Vector2(2863, 80)
+button_activated = true
+
+[node name="Platform2" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform10" unique_id=439067922 instance=ExtResource("10_jptyp")]
+position = Vector2(2831, 80)
+button_activated = true
+
+[node name="Platform3" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform10" unique_id=1159171939 instance=ExtResource("10_jptyp")]
+position = Vector2(2799, 80)
+button_activated = true
+
+[node name="Spawners" type="Node" parent="Sections/Tutorial/Rooms/Room3" unique_id=746694013]
+
+[node name="Enemies" type="Node" parent="Sections/Tutorial/Rooms/Room3" unique_id=393968782]
+
+[node name="Button + Barriers" type="Node" parent="Sections/Tutorial/Rooms/Room3" unique_id=423034596]
+
+[node name="Button" parent="Sections/Tutorial/Rooms/Room3/Button + Barriers" unique_id=1542643554 node_paths=PackedStringArray("activate_triggers") instance=ExtResource("9_2erbf")]
+position = Vector2(2704, 640)
+activate_triggers = [NodePath("../../Platforms/Platform1/Platform"), NodePath("../../Platforms/Platform1/Platform2"), NodePath("../../Platforms/Platform1/Platform3")]
+
+[node name="Button2" parent="Sections/Tutorial/Rooms/Room3/Button + Barriers" unique_id=296725028 node_paths=PackedStringArray("activate_triggers") instance=ExtResource("9_2erbf")]
+position = Vector2(2960, 544)
+activate_triggers = [NodePath("../../Platforms/Platform2/Platform"), NodePath("../../Platforms/Platform2/Platform2"), NodePath("../../Platforms/Platform2/Platform3"), NodePath("../../Platforms/Platform2/Platform4"), NodePath("../Barrier"), NodePath("../../Platforms/Platform3/Platform"), NodePath("../../Platforms/Platform3/Platform2"), NodePath("../../Platforms/Platform3/Platform3")]
+
+[node name="Barrier" parent="Sections/Tutorial/Rooms/Room3/Button + Barriers" unique_id=1325258009 instance=ExtResource("8_t88q6")]
+position = Vector2(2656, 384)
+tile_map_data = PackedByteArray("AAD//wAAAAAAAAAAAAD//wEAAAAAAAAAAAA=")
+
+[node name="Barrier2" parent="Sections/Tutorial/Rooms/Room3/Button + Barriers" unique_id=1559019230 instance=ExtResource("8_t88q6")]
+position = Vector2(3008, 224)
+tile_map_data = PackedByteArray("AAD/////AAAAAAAAAAD//wAAAAAAAAAAAAA=")
+
+[node name="Barrier3" parent="Sections/Tutorial/Rooms/Room3/Button + Barriers" unique_id=1724653194 instance=ExtResource("8_t88q6")]
+position = Vector2(2656, 0)
+tile_map_data = PackedByteArray("AAD/////AAAAAAAAAAD//wAAAAAAAAAAAAA=")
 
 [node name="Room4" type="TileMapLayer" parent="Sections/Tutorial/Rooms" unique_id=723948506]
 position = Vector2(2240, 0)
@@ -165,6 +425,34 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Tutorial/Rooms/Room4/RoomArea" unique_id=1238035931]
+polygon = PackedVector2Array(384, -192, 384, 32, -541, 32, -541, -32, -512, -32, -512, -64, -384, -64, -384, -192)
+
+[node name="Platforms" type="Node" parent="Sections/Tutorial/Rooms/Room4" unique_id=1864812504]
+
+[node name="Spawners" type="Node" parent="Sections/Tutorial/Rooms/Room4" unique_id=343308386]
+
+[node name="Enemies" type="Node" parent="Sections/Tutorial/Rooms/Room4" unique_id=677613145]
+
+[node name="Scrubot" parent="Sections/Tutorial/Rooms/Room4/Enemies" unique_id=118655659 instance=ExtResource("11_jpob3")]
+position = Vector2(2224, 24)
+
+[node name="Buttons + Barriers" type="Node" parent="Sections/Tutorial/Rooms/Room4" unique_id=818548367]
+
+[node name="Barrier" parent="Sections/Tutorial/Rooms/Room4/Buttons + Barriers" unique_id=799192343 instance=ExtResource("8_t88q6")]
+position = Vector2(2400, 0)
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAAAAP//AAAAAAAAAAAAAP7/AAAAAAAAAAD///7/AAAAAAAAAAD+//7/AAAAAAAAAAD9//7/AAAAAAAAAAA=")
+
+[node name="Barrier2" parent="Sections/Tutorial/Rooms/Room4/Buttons + Barriers" unique_id=1735345765 instance=ExtResource("8_t88q6")]
+position = Vector2(2112, 0)
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAD/////AAAAAAAAAAD///7/AAAAAAAAAAD7//r/AAAAAAAAAAD7//v/AAAAAAAAAAD7//z/AAAAAAAAAAD7//3/AAAAAAAAAAD7//7/AAAAAAAAAAD7////AAAAAAAAAAD7/wAAAAAAAAAAAAD9//7/AAAAAAAAAAD+//7/AAAAAAAAAAD8/wAAAAAAAAAAAAD9/wAAAAAAAAAAAAA=")
+
+[node name="Button" parent="Sections/Tutorial/Rooms/Room4/Buttons + Barriers" unique_id=994590360 node_paths=PackedStringArray("activate_triggers") instance=ExtResource("9_2erbf")]
+position = Vector2(2352, 32)
+activate_triggers = [NodePath("../Barrier")]
+
+[node name="Button2" parent="Sections/Tutorial/Rooms/Room4/Buttons + Barriers" unique_id=667618319 node_paths=PackedStringArray("activate_triggers") instance=ExtResource("9_2erbf")]
+position = Vector2(2064, 32)
+activate_triggers = [NodePath("../Barrier2")]
 
 [node name="Room5" type="TileMapLayer" parent="Sections/Tutorial/Rooms" unique_id=1747835206]
 position = Vector2(2528, 384)
@@ -179,6 +467,22 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Tutorial/Rooms/Room5/RoomArea" unique_id=77804311]
+polygon = PackedVector2Array(96, -96, 96, 64, -256, 64, -256, -96)
+
+[node name="Platforms" type="Node" parent="Sections/Tutorial/Rooms/Room5" unique_id=893929842]
+
+[node name="Spawners" type="Node" parent="Sections/Tutorial/Rooms/Room5" unique_id=167770558]
+
+[node name="Enemies" type="Node" parent="Sections/Tutorial/Rooms/Room5" unique_id=42115072]
+
+[node name="Fline Mine" parent="Sections/Tutorial/Rooms/Room5/Enemies" unique_id=2123773344 instance=ExtResource("11_7nmd1")]
+position = Vector2(2366, 373)
+
+[node name="Buttons + Barriers" type="Node" parent="Sections/Tutorial/Rooms/Room5" unique_id=123153412]
+
+[node name="Button" parent="Sections/Tutorial/Rooms/Room5/Buttons + Barriers" unique_id=1500135967 node_paths=PackedStringArray("activate_triggers") instance=ExtResource("9_2erbf")]
+position = Vector2(2320, 448)
+activate_triggers = [NodePath("../../../Room3/Platforms/Platform4/Platform"), NodePath("../../../Room3/Platforms/Platform4/Platform2"), NodePath("../../../Room3/Platforms/Platform5/Platform"), NodePath("../../../Room3/Platforms/Platform5/Platform2"), NodePath("../../../Room3/Button + Barriers/Barrier2"), NodePath("../../../Room3/Platforms/Platform6/Platform"), NodePath("../../../Room3/Platforms/Platform6/Platform2")]
 
 [node name="Room6" type="TileMapLayer" parent="Sections/Tutorial/Rooms" unique_id=1850917906]
 position = Vector2(3104, 224)
@@ -193,6 +497,26 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Tutorial/Rooms/Room6/RoomArea" unique_id=1095708543]
+polygon = PackedVector2Array(-96, -160, 192, -160, 192, -64, 384, -64, 384, 32, -96, 32)
+
+[node name="Platforms" type="Node" parent="Sections/Tutorial/Rooms/Room6" unique_id=1443101832]
+
+[node name="Spawners" type="Node" parent="Sections/Tutorial/Rooms/Room6" unique_id=393847005]
+
+[node name="Enemies" type="Node" parent="Sections/Tutorial/Rooms/Room6" unique_id=473682736]
+
+[node name="Grabber" parent="Sections/Tutorial/Rooms/Room6/Enemies" unique_id=145607248 instance=ExtResource("12_2erbf")]
+position = Vector2(3408, 159)
+turnOnMinion = true
+
+[node name="Tankle" parent="Sections/Tutorial/Rooms/Room6/Enemies" unique_id=988339790 instance=ExtResource("13_jpob3")]
+position = Vector2(3183, 248)
+
+[node name="Buttons + Barriers" type="Node" parent="Sections/Tutorial/Rooms/Room6" unique_id=1237999595]
+
+[node name="Button" parent="Sections/Tutorial/Rooms/Room6/Buttons + Barriers" unique_id=376950447 node_paths=PackedStringArray("activate_triggers") instance=ExtResource("9_2erbf")]
+position = Vector2(3440, 256)
+activate_triggers = [NodePath("../../../Room3/Platforms/Platform10/Platform"), NodePath("../../../Room3/Platforms/Platform10/Platform2"), NodePath("../../../Room3/Platforms/Platform10/Platform3"), NodePath("../../../Room3/Button + Barriers/Barrier3"), NodePath("../../../Room3/Platforms/Platform8/Platform"), NodePath("../../../Room3/Platforms/Platform8/Platform2"), NodePath("../../../Room3/Platforms/Platform9/Platform"), NodePath("../../../Room3/Platforms/Platform9/Platform2")]
 
 [node name="Section 1" type="Node" parent="Sections" unique_id=1360442082]
 
@@ -211,6 +535,19 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 1/Rooms/Room1/RoomArea" unique_id=2016304209]
+polygon = PackedVector2Array(-96, -96, 96, -96, 96, 96, 384, 97, 384, 160, -224, 160, -224, 96, -96, 96)
+
+[node name="Platforms" type="Node" parent="Sections/Section 1/Rooms/Room1" unique_id=16282707]
+
+[node name="Spawners" type="Node" parent="Sections/Section 1/Rooms/Room1" unique_id=1253698331]
+
+[node name="Enemies" type="Node" parent="Sections/Section 1/Rooms/Room1" unique_id=43134284]
+
+[node name="Barriers + Buttons" type="Node" parent="Sections/Section 1/Rooms/Room1" unique_id=1291720510]
+
+[node name="Barrier" parent="Sections/Section 1/Rooms/Room1/Barriers + Buttons" unique_id=289681657 instance=ExtResource("8_t88q6")]
+position = Vector2(384, 288)
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAA=")
 
 [node name="Room2" type="TileMapLayer" parent="Sections/Section 1/Rooms" unique_id=268790473]
 position = Vector2(1216, 192)
@@ -225,6 +562,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 1/Rooms/Room2/RoomArea" unique_id=833316796]
+polygon = PackedVector2Array(-288, 96, -288, 160, 384, 160, 384, 305, 448, 305, 448, 96, 320, 96, 320, -32, 0, -32, 0, 32, -160, 32, -160, 96)
 
 [node name="Room3" type="TileMapLayer" parent="Sections/Section 1/Rooms" unique_id=1715176550]
 position = Vector2(1632, 608)
@@ -239,6 +577,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 1/Rooms/Room3/RoomArea" unique_id=1678578008]
+polygon = PackedVector2Array(-32, -80, 32, -80, 32, 160, -128, 160, -128, 192, -64, 192, -64, 256, -256, 256, -256, 288, -64, 288, -64, 384, -704, 384, -704, 224, -576, 224, -576, 192, -704, 192, -704, -32, -576, -32, -576, -96, -352, -96, -352, -32, -128, -32, -128, 96, -32, 96)
 
 [node name="Room4" type="TileMapLayer" parent="Sections/Section 1/Rooms" unique_id=1342258715]
 position = Vector2(800, 768)
@@ -253,6 +592,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 1/Rooms/Room4/RoomArea" unique_id=1563192100]
+polygon = PackedVector2Array(-864, 96, -864, 224, 96, 224, 96, 96, -96, 96, -96, 64, 64, 64, 64, 32, 96, 32, 96, -32, -32, -32, -32, -64, 96, -64, 96, -128, -32, -128, -32, -288, -608, -288, -608, -416, -544, -416, -544, -480, -672, -480, -672, -288, -864, -288, -864, -224, -736, -224, -736, -192, -864, -192, -864, -96, -736, -96, -736, -64, -864, -64, -864, 64, -800, 64, -800, 96)
 
 [node name="Room5" type="TileMapLayer" parent="Sections/Section 1/Rooms" unique_id=343247040]
 position = Vector2(-224, 800)
@@ -267,10 +607,12 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 1/Rooms/Room5/RoomArea" unique_id=377957809]
+position = Vector2(6, 0)
+polygon = PackedVector2Array(122, 32, 122, -32, 26, -32, 26, -160, -102, -160, -102, -207, -166, -207, -166, -160, -262, -159, -262, -64, -358, -64, -358, 64, -166, 64, -166, 96, -262, 96, -262, 192, 122, 192, 122, 64, 90, 64, 90, 96, -38, 96, -38, 64, 58, 64, 58, 32)
 
 [node name="Room6" type="TileMapLayer" parent="Sections/Section 1/Rooms" unique_id=1827241080]
 position = Vector2(-352, 544)
-tile_map_data = PackedByteArray("AAD+/wEAAQAAAAAAAAD+/wAAAQAAAAAAAAD+////AQAAAAAAAAABAAEAAQAAAAAAAAABAAAAAQAAAAAAAAABAP//AQAAAAAAAAACAP//AQAAAAAAAAADAP//AQAAAAAAAAADAP7/AQAAAAAAAAADAP3/AQAAAAAAAAADAPz/AQAAAAAAAAADAPv/AQAAAAAAAAADAPr/AQAAAAAAAAACAPr/AQAAAAAAAAABAPr/AQAAAAAAAAAAAPr/AQAAAAAAAAD///r/AQAAAAAAAAD8//r/AQAAAAAAAAD7//r/AQAAAAAAAAD6//r/AQAAAAAAAAD5//r/AQAAAAAAAAD4//r/AQAAAAAAAAD3//r/AQAAAAAAAAD3//n/AQAAAAAAAAD2//n/AQAAAAAAAAD2//j/AQAAAAAAAAD1//j/AQAAAAAAAAD0//j/AQAAAAAAAADy//j/AQAAAAAAAADz//j/AQAAAAAAAADx//j/AQAAAAAAAADx//n/AQAAAAAAAADx//r/AQAAAAAAAADx//v/AQAAAAAAAADx//z/AQAAAAAAAADx//3/AQAAAAAAAADx//7/AQAAAAAAAADx////AQAAAAAAAADy////AQAAAAAAAADz////AQAAAAAAAAD0////AQAAAAAAAAD1////AQAAAAAAAAD2////AQAAAAAAAAD3////AQAAAAAAAAD4////AQAAAAAAAAD5////AQAAAAAAAAD6////AQAAAAAAAAD7////AQAAAAAAAAD8////AQAAAAAAAAD9////AQAAAAAAAAD8//n/AQAAAAAAAAD8//j/AQAAAAAAAAD8//f/AQAAAAAAAAD8//L/AQAAAAAAAAD8//P/AQAAAAAAAAD///n/AQAAAAAAAAD///j/AQAAAAAAAAD///f/AQAAAAAAAAAAAPf/AQAAAAAAAAABAPf/AQAAAAAAAAACAPf/AQAAAAAAAAACAPb/AQAAAAAAAAACAPX/AQAAAAAAAAACAPT/AQAAAAAAAAACAPP/AQAAAAAAAAABAPP/AQAAAAAAAAAAAPP/AQAAAAAAAAD///P/AQAAAAAAAAD///L/AQAAAAAAAAD8//T/AQAAAAAAAAD8//X/AQAAAAAAAAD8//b/AQAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAD+/wEAAQAAAAAAAAD+/wAAAQAAAAAAAAD+////AQAAAAAAAAABAAEAAQAAAAAAAAABAAAAAQAAAAAAAAABAP//AQAAAAAAAAACAP//AQAAAAAAAAADAP//AQAAAAAAAAADAP7/AQAAAAAAAAADAP3/AQAAAAAAAAADAPz/AQAAAAAAAAADAPv/AQAAAAAAAAADAPr/AQAAAAAAAAACAPr/AQAAAAAAAAABAPr/AQAAAAAAAAAAAPr/AQAAAAAAAAD///r/AQAAAAAAAAD8//r/AQAAAAAAAAD7//r/AQAAAAAAAAD6//r/AQAAAAAAAAD5//r/AQAAAAAAAAD4//r/AQAAAAAAAAD3//r/AQAAAAAAAAD3//n/AQAAAAAAAAD2//n/AQAAAAAAAAD2//j/AQAAAAAAAAD1//j/AQAAAAAAAAD0//j/AQAAAAAAAADy//j/AQAAAAAAAADz//j/AQAAAAAAAADx//j/AQAAAAAAAADx//n/AQAAAAAAAADx//r/AQAAAAAAAADx//v/AQAAAAAAAADx//z/AQAAAAAAAADx////AQAAAAAAAADy////AQAAAAAAAADz////AQAAAAAAAAD0////AQAAAAAAAAD1////AQAAAAAAAAD2////AQAAAAAAAAD3////AQAAAAAAAAD4////AQAAAAAAAAD5////AQAAAAAAAAD6////AQAAAAAAAAD7////AQAAAAAAAAD8////AQAAAAAAAAD9////AQAAAAAAAAD8//n/AQAAAAAAAAD8//j/AQAAAAAAAAD8//f/AQAAAAAAAAD8//L/AQAAAAAAAAD8//P/AQAAAAAAAAD///n/AQAAAAAAAAD///j/AQAAAAAAAAD///f/AQAAAAAAAAAAAPf/AQAAAAAAAAABAPf/AQAAAAAAAAACAPf/AQAAAAAAAAACAPb/AQAAAAAAAAACAPX/AQAAAAAAAAACAPT/AQAAAAAAAAACAPP/AQAAAAAAAAABAPP/AQAAAAAAAAAAAPP/AQAAAAAAAAD///P/AQAAAAAAAAD///L/AQAAAAAAAAD8//T/AQAAAAAAAAD8//X/AQAAAAAAAAD8//b/AQAAAAAAAAA=")
 tile_set = SubResource("TileSet_g4v7s")
 
 [node name="Background" type="TileMapLayer" parent="Sections/Section 1/Rooms/Room6" unique_id=910443673]
@@ -281,10 +623,11 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 1/Rooms/Room6/RoomArea" unique_id=569180646]
+polygon = PackedVector2Array(-32, 15, 32, 15, 32, -32, 96, -32, 96, -160, -32, -160, -32, -288, 64, -288, 64, -384, -32, -384, -32, -448, -96, -448, -96, -160, -288, -160, -288, -192, -320, -192, -320, -224, -448, -224, -448, -32, -32, -32)
 
 [node name="Room7" type="TileMapLayer" parent="Sections/Section 1/Rooms" unique_id=759819250]
 position = Vector2(-448, 1088)
-tile_map_data = PackedByteArray("AAD9//3/AQAAAAAAAAD8//3/AQAAAAAAAAD7//3/AQAAAAAAAAD6//3/AQAAAAAAAAD5//3/AQAAAAAAAAD4//3/AQAAAAAAAAD3//3/AQAAAAAAAAD3//7/AQAAAAAAAAD2//7/AQAAAAAAAAD2////AQAAAAAAAAD1////AQAAAAAAAAD1/wAAAQAAAAAAAAD0/wAAAQAAAAAAAAD0/wEAAQAAAAAAAAD0/wIAAQAAAAAAAAD0/wMAAQAAAAAAAAD0/wQAAQAAAAAAAAD0/wUAAQAAAAAAAAD1/wUAAQAAAAAAAAD2/wUAAQAAAAAAAAD3/wUAAQAAAAAAAAD4/wUAAQAAAAAAAAD5/wUAAQAAAAAAAAD6/wUAAQAAAAAAAAD7/wUAAQAAAAAAAAD8/wUAAQAAAAAAAAD9/wUAAQAAAAAAAAD+/wUAAQAAAAAAAAD//wUAAQAAAAAAAAAGAP3/AQAAAAAAAAAHAP3/AQAAAAAAAAAIAP3/AQAAAAAAAAABAP3/AQAAAAAAAAACAP3/AQAAAAAAAAADAP3/AQAAAAAAAAAEAP3/AQAAAAAAAAAFAP3/AQAAAAAAAAAIAP7/AQAAAAAAAAAJAP7/AQAAAAAAAAAJAP//AQAAAAAAAAAKAP//AQAAAAAAAAAAAAUAAQAAAAAAAAABAAUAAQAAAAAAAAABAAYAAQAAAAAAAAABAAcAAQAAAAAAAAABAAgAAQAAAAAAAAABAAkAAQAAAAAAAAABAAoAAQAAAAAAAAACAAoAAQAAAAAAAAADAAoAAQAAAAAAAAAEAAoAAQAAAAAAAAAFAAoAAQAAAAAAAAAGAAoAAQAAAAAAAAAHAAoAAQAAAAAAAAAIAAoAAQAAAAAAAAAJAAoAAQAAAAAAAAAKAAoAAQAAAAAAAAAKAAAAAQAAAAAAAAAKAAEAAQAAAAAAAAAKAAIAAQAAAAAAAAAKAAUAAQAAAAAAAAAKAAYAAQAAAAAAAAAKAAcAAQAAAAAAAAAKAAgAAQAAAAAAAAAKAAkAAQAAAAAAAAAIAAUAAQAAAAAAAAAJAAUAAQAAAAAAAAD+//3/AQAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAD9//3/AQAAAAAAAAD8//3/AQAAAAAAAAD7//3/AQAAAAAAAAD6//3/AQAAAAAAAAD5//3/AQAAAAAAAAD4//3/AQAAAAAAAAD3//3/AQAAAAAAAAD3//7/AQAAAAAAAAD2//7/AQAAAAAAAAD2////AQAAAAAAAAD1////AQAAAAAAAAD1/wAAAQAAAAAAAAD0/wAAAQAAAAAAAAD0/wEAAQAAAAAAAAD0/wIAAQAAAAAAAAD0/wUAAQAAAAAAAAD1/wUAAQAAAAAAAAD2/wUAAQAAAAAAAAD3/wUAAQAAAAAAAAD4/wUAAQAAAAAAAAD5/wUAAQAAAAAAAAD6/wUAAQAAAAAAAAD7/wUAAQAAAAAAAAD8/wUAAQAAAAAAAAD9/wUAAQAAAAAAAAD+/wUAAQAAAAAAAAD//wUAAQAAAAAAAAAGAP3/AQAAAAAAAAAHAP3/AQAAAAAAAAAIAP3/AQAAAAAAAAABAP3/AQAAAAAAAAACAP3/AQAAAAAAAAADAP3/AQAAAAAAAAAEAP3/AQAAAAAAAAAFAP3/AQAAAAAAAAAIAP7/AQAAAAAAAAAJAP7/AQAAAAAAAAAJAP//AQAAAAAAAAAKAP//AQAAAAAAAAAAAAUAAQAAAAAAAAABAAUAAQAAAAAAAAABAAYAAQAAAAAAAAABAAcAAQAAAAAAAAABAAgAAQAAAAAAAAABAAkAAQAAAAAAAAABAAoAAQAAAAAAAAACAAoAAQAAAAAAAAADAAoAAQAAAAAAAAAEAAoAAQAAAAAAAAAHAAoAAQAAAAAAAAAIAAoAAQAAAAAAAAAJAAoAAQAAAAAAAAAKAAoAAQAAAAAAAAAKAAAAAQAAAAAAAAAKAAEAAQAAAAAAAAAKAAIAAQAAAAAAAAAKAAUAAQAAAAAAAAAKAAYAAQAAAAAAAAAKAAcAAQAAAAAAAAAKAAgAAQAAAAAAAAAKAAkAAQAAAAAAAAAIAAUAAQAAAAAAAAAJAAUAAQAAAAAAAAD+//3/AQAAAAAAAAA=")
 tile_set = SubResource("TileSet_g4v7s")
 
 [node name="Background" type="TileMapLayer" parent="Sections/Section 1/Rooms/Room7" unique_id=1432681361]
@@ -295,6 +638,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 1/Rooms/Room7/RoomArea" unique_id=2000290893]
+polygon = PackedVector2Array(-352, 32, -256, -64, 256, -64, 320, 0, 320, 96, 352, 96, 352, 160, 256, 160, 256, 192, 320, 192, 320, 320, 64, 320, 64, 160, -352, 160)
 
 [node name="Room8" type="TileMapLayer" parent="Sections/Section 1/Rooms" unique_id=1685396189]
 position = Vector2(0, 1248)
@@ -309,10 +653,11 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 1/Rooms/Room8/RoomArea" unique_id=22660100]
+polygon = PackedVector2Array(-64, -64, -64, 0, 0, 0, 0, 32, 32, 32, 32, 64, 64, 64, 64, 96, 256, 96, 256, 128, 320, 128, 320, 96, 576, 96, 576, 0, 544, 0, 544, -96, 448, -96, 448, -160, 64, -160, 64, -64)
 
 [node name="Room9" type="TileMapLayer" parent="Sections/Section 1/Rooms" unique_id=880728399]
 position = Vector2(288, 1504)
-tile_map_data = PackedByteArray("AAD+//3/AQAAAAAAAAD+//7/AQAAAAAAAAABAP3/AQAAAAAAAAABAP7/AQAAAAAAAAACAP7/AQAAAAAAAAADAP7/AQAAAAAAAAAEAP7/AQAAAAAAAAAFAP7/AQAAAAAAAAAGAP7/AQAAAAAAAAAHAP7/AQAAAAAAAAAIAP7/AQAAAAAAAAAJAP7/AQAAAAAAAAAKAP7/AQAAAAAAAAALAP7/AQAAAAAAAAAMAP7/AQAAAAAAAAANAP7/AQAAAAAAAAAOAP7/AQAAAAAAAAAPAP7/AQAAAAAAAAAQAP7/AQAAAAAAAAARAP7/AQAAAAAAAAARAP//AQAAAAAAAAARAAAAAQAAAAAAAAARAAEAAQAAAAAAAAASAAEAAQAAAAAAAAATAAEAAQAAAAAAAAAUAAEAAQAAAAAAAAAVAAEAAQAAAAAAAAAWAAEAAQAAAAAAAAAWAAIAAQAAAAAAAAAWAAMAAQAAAAAAAAAWAAQAAQAAAAAAAAARAAUAAQAAAAAAAAASAAUAAQAAAAAAAAATAAUAAQAAAAAAAAAUAAUAAQAAAAAAAAAVAAUAAQAAAAAAAAAWAAUAAQAAAAAAAAARAAYAAQAAAAAAAAARAAcAAQAAAAAAAAARAAgAAQAAAAAAAAARAAkAAQAAAAAAAAARAAoAAQAAAAAAAAARAAsAAQAAAAAAAAARAAwAAQAAAAAAAAD+/wIAAQAAAAAAAAD//wIAAQAAAAAAAAAAAAIAAQAAAAAAAAABAAIAAQAAAAAAAAAQAAwAAQAAAAAAAAAPAAwAAQAAAAAAAAAOAAwAAQAAAAAAAAANAAwAAQAAAAAAAAAMAAwAAQAAAAAAAAALAAwAAQAAAAAAAAAKAAwAAQAAAAAAAAAJAAwAAQAAAAAAAAAIAAwAAQAAAAAAAAAHAAwAAQAAAAAAAAAGAAwAAQAAAAAAAAAFAAwAAQAAAAAAAAAEAAwAAQAAAAAAAAADAAwAAQAAAAAAAAACAAwAAQAAAAAAAAABAAwAAQAAAAAAAAAAAAwAAQAAAAAAAAD//wwAAQAAAAAAAAD+/wwAAQAAAAAAAAD9/wwAAQAAAAAAAADt//7/AQAAAAAAAADt////AQAAAAAAAADt/wAAAQAAAAAAAADt/wEAAQAAAAAAAADt/wIAAQAAAAAAAADt/wMAAQAAAAAAAADt/wQAAQAAAAAAAADt/wUAAQAAAAAAAADt/wYAAQAAAAAAAADt/wcAAQAAAAAAAADt/wgAAQAAAAAAAADt/wkAAQAAAAAAAADt/woAAQAAAAAAAADt/wsAAQAAAAAAAADt/wwAAQAAAAAAAADw//7/AQAAAAAAAADw////AQAAAAAAAADw/wAAAQAAAAAAAADw/wEAAQAAAAAAAADw/wIAAQAAAAAAAADw/wMAAQAAAAAAAADw/wQAAQAAAAAAAADx/wQAAQAAAAAAAADy/wQAAQAAAAAAAADz/wQAAQAAAAAAAAD0/wQAAQAAAAAAAAD1/wQAAQAAAAAAAAD2/wQAAQAAAAAAAAD3/wQAAQAAAAAAAAD4/wQAAQAAAAAAAAD4/wMAAQAAAAAAAAD4/wIAAQAAAAAAAAD4/wEAAQAAAAAAAAD4/wAAAQAAAAAAAAD4////AQAAAAAAAAD4//7/AQAAAAAAAAD5//7/AQAAAAAAAAD6//7/AQAAAAAAAAD7//7/AQAAAAAAAAD8//7/AQAAAAAAAAD9//7/AQAAAAAAAADw/wcAAQAAAAAAAADx/wcAAQAAAAAAAADy/wcAAQAAAAAAAADz/wcAAQAAAAAAAAD0/wcAAQAAAAAAAAD1/wcAAQAAAAAAAAD2/wcAAQAAAAAAAAD3/wcAAQAAAAAAAAD4/wcAAQAAAAAAAAD5/wcAAQAAAAAAAAD6/wcAAQAAAAAAAAD4/wgAAQAAAAAAAAD4/wkAAQAAAAAAAAD4/woAAQAAAAAAAAD4/wsAAQAAAAAAAAD4/wwAAQAAAAAAAAD5/wwAAQAAAAAAAAD6/wwAAQAAAAAAAAD7/wwAAQAAAAAAAAD8/wwAAQAAAAAAAADw/wgAAQAAAAAAAADw/wkAAQAAAAAAAADw/woAAQAAAAAAAADw/wsAAQAAAAAAAADw/wwAAQAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAD+//3/AQAAAAAAAAD+//7/AQAAAAAAAAABAP3/AQAAAAAAAAABAP7/AQAAAAAAAAACAP7/AQAAAAAAAAADAP7/AQAAAAAAAAAEAP7/AQAAAAAAAAAFAP7/AQAAAAAAAAAGAP7/AQAAAAAAAAAHAP7/AQAAAAAAAAAIAP7/AQAAAAAAAAAJAP7/AQAAAAAAAAAKAP7/AQAAAAAAAAALAP7/AQAAAAAAAAAMAP7/AQAAAAAAAAANAP7/AQAAAAAAAAAOAP7/AQAAAAAAAAAPAP7/AQAAAAAAAAAQAP7/AQAAAAAAAAARAP7/AQAAAAAAAAARAP//AQAAAAAAAAARAAAAAQAAAAAAAAARAAEAAQAAAAAAAAASAAEAAQAAAAAAAAATAAEAAQAAAAAAAAAUAAEAAQAAAAAAAAAVAAEAAQAAAAAAAAAWAAEAAQAAAAAAAAAWAAIAAQAAAAAAAAAWAAMAAQAAAAAAAAAWAAQAAQAAAAAAAAARAAUAAQAAAAAAAAASAAUAAQAAAAAAAAATAAUAAQAAAAAAAAAWAAUAAQAAAAAAAAARAAYAAQAAAAAAAAARAAcAAQAAAAAAAAARAAgAAQAAAAAAAAARAAkAAQAAAAAAAAARAAoAAQAAAAAAAAARAAsAAQAAAAAAAAARAAwAAQAAAAAAAAD+/wIAAQAAAAAAAAD//wIAAQAAAAAAAAAAAAIAAQAAAAAAAAABAAIAAQAAAAAAAAAQAAwAAQAAAAAAAAAPAAwAAQAAAAAAAAAOAAwAAQAAAAAAAAANAAwAAQAAAAAAAAAMAAwAAQAAAAAAAAALAAwAAQAAAAAAAAAKAAwAAQAAAAAAAAAJAAwAAQAAAAAAAAAIAAwAAQAAAAAAAAAHAAwAAQAAAAAAAAAGAAwAAQAAAAAAAAAFAAwAAQAAAAAAAAAEAAwAAQAAAAAAAAADAAwAAQAAAAAAAAACAAwAAQAAAAAAAAABAAwAAQAAAAAAAAAAAAwAAQAAAAAAAAD//wwAAQAAAAAAAAD+/wwAAQAAAAAAAAD9/wwAAQAAAAAAAADt//7/AQAAAAAAAADt////AQAAAAAAAADt/wAAAQAAAAAAAADt/wEAAQAAAAAAAADt/wIAAQAAAAAAAADt/wMAAQAAAAAAAADt/wQAAQAAAAAAAADt/wUAAQAAAAAAAADt/wYAAQAAAAAAAADt/wcAAQAAAAAAAADt/wgAAQAAAAAAAADt/wkAAQAAAAAAAADt/woAAQAAAAAAAADt/wsAAQAAAAAAAADt/wwAAQAAAAAAAADw//7/AQAAAAAAAADw////AQAAAAAAAADw/wAAAQAAAAAAAADw/wEAAQAAAAAAAADw/wIAAQAAAAAAAADw/wMAAQAAAAAAAADw/wQAAQAAAAAAAADx/wQAAQAAAAAAAADy/wQAAQAAAAAAAADz/wQAAQAAAAAAAAD0/wQAAQAAAAAAAAD1/wQAAQAAAAAAAAD2/wQAAQAAAAAAAAD3/wQAAQAAAAAAAAD4/wQAAQAAAAAAAAD4/wMAAQAAAAAAAAD4/wIAAQAAAAAAAAD4/wEAAQAAAAAAAAD4/wAAAQAAAAAAAAD4////AQAAAAAAAAD4//7/AQAAAAAAAAD5//7/AQAAAAAAAAD6//7/AQAAAAAAAAD7//7/AQAAAAAAAAD8//7/AQAAAAAAAAD9//7/AQAAAAAAAADw/wcAAQAAAAAAAADx/wcAAQAAAAAAAADy/wcAAQAAAAAAAADz/wcAAQAAAAAAAAD0/wcAAQAAAAAAAAD1/wcAAQAAAAAAAAD2/wcAAQAAAAAAAAD3/wcAAQAAAAAAAAD4/wcAAQAAAAAAAAD5/wcAAQAAAAAAAAD6/wcAAQAAAAAAAAD4/wgAAQAAAAAAAAD4/wkAAQAAAAAAAAD4/woAAQAAAAAAAAD4/wsAAQAAAAAAAAD4/wwAAQAAAAAAAAD5/wwAAQAAAAAAAAD6/wwAAQAAAAAAAAD7/wwAAQAAAAAAAAD8/wwAAQAAAAAAAADw/wgAAQAAAAAAAADw/wkAAQAAAAAAAADw/woAAQAAAAAAAADw/wsAAQAAAAAAAADw/wwAAQAAAAAAAAA=")
 tile_set = SubResource("TileSet_g4v7s")
 
 [node name="Background" type="TileMapLayer" parent="Sections/Section 1/Rooms/Room9" unique_id=835088113]
@@ -323,10 +668,11 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 1/Rooms/Room9/RoomArea" unique_id=1844287757]
+polygon = PackedVector2Array(-576, -64, -576, 384, -512, 384, -512, 224, -160, 224, -160, 256, -224, 256, -224, 384, 544, 384, 544, 160, 640, 160, 640, 224, 704, 224, 704, 64, 544, 64, 544, -32, 32, -32, 32, -96, -32, -96, -32, -32, -224, -32, -224, 160, -512, 160, -512, -64)
 
 [node name="Room10" type="TileMapLayer" parent="Sections/Section 1/Rooms" unique_id=376284515]
 position = Vector2(-256, 2048)
-tile_map_data = PackedByteArray("AAD+//v/AQAAAAAAAAD9//v/AQAAAAAAAAD8//v/AQAAAAAAAAD7//v/AQAAAAAAAAD7//z/AQAAAAAAAAD7//3/AQAAAAAAAAD7//7/AQAAAAAAAAD7////AQAAAAAAAAABAPv/AQAAAAAAAAACAPv/AQAAAAAAAAADAPv/AQAAAAAAAAAEAPv/AQAAAAAAAAAFAPv/AQAAAAAAAAAFAPz/AQAAAAAAAAAFAP3/AQAAAAAAAAAFAP7/AQAAAAAAAAAFAP//AQAAAAAAAAACAP7/AQAAAAAAAAADAP7/AQAAAAAAAAAEAP7/AQAAAAAAAAABAP7/AQAAAAAAAAD7/wAAAQAAAAAAAAD7/wEAAQAAAAAAAAD7/wIAAQAAAAAAAAD7/wMAAQAAAAAAAAD8/wAAAQAAAAAAAAD9/wAAAQAAAAAAAAD6/wMAAQAAAAAAAAAFAAAAAQAAAAAAAAAFAAEAAQAAAAAAAAAFAAIAAQAAAAAAAAAFAAMAAQAAAAAAAAAFAAQAAQAAAAAAAAACAAQAAQAAAAAAAAADAAQAAQAAAAAAAAAEAAQAAQAAAAAAAAACAAUAAQAAAAAAAAACAAYAAQAAAAAAAAACAAcAAQAAAAAAAAACAAgAAQAAAAAAAAACAAkAAQAAAAAAAAACAAoAAQAAAAAAAAACAAsAAQAAAAAAAAACAAwAAQAAAAAAAAACAA0AAQAAAAAAAAACAA4AAQAAAAAAAAACAA8AAQAAAAAAAAACABAAAQAAAAAAAAADABAAAQAAAAAAAAAEABAAAQAAAAAAAAAFABAAAQAAAAAAAAD6/wYAAQAAAAAAAAD7/wYAAQAAAAAAAAD7/wcAAQAAAAAAAAD7/wgAAQAAAAAAAAD7/wkAAQAAAAAAAAD7/woAAQAAAAAAAAD7/wsAAQAAAAAAAAD7/wwAAQAAAAAAAAD7/w0AAQAAAAAAAAD7/w4AAQAAAAAAAAD7/w8AAQAAAAAAAAD7/xAAAQAAAAAAAAD7/xEAAQAAAAAAAAAAAAYAAQAAAAAAAAABAAYAAQAAAAAAAAD6/xEAAQAAAAAAAAD6/xQAAQAAAAAAAAD7/xQAAQAAAAAAAAD8/xQAAQAAAAAAAAD9/xQAAQAAAAAAAAD+/xQAAQAAAAAAAAD//xQAAQAAAAAAAAAAABQAAQAAAAAAAAABABQAAQAAAAAAAAACABQAAQAAAAAAAAADABQAAQAAAAAAAAAEABQAAQAAAAAAAAAFABQAAQAAAAAAAAAFABEAAQAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAD+//v/AQAAAAAAAAD9//v/AQAAAAAAAAD8//v/AQAAAAAAAAD7//v/AQAAAAAAAAD7//z/AQAAAAAAAAD7//3/AQAAAAAAAAD7//7/AQAAAAAAAAD7////AQAAAAAAAAABAPv/AQAAAAAAAAACAPv/AQAAAAAAAAADAPv/AQAAAAAAAAAEAPv/AQAAAAAAAAAFAPv/AQAAAAAAAAAFAPz/AQAAAAAAAAAFAP3/AQAAAAAAAAAFAP7/AQAAAAAAAAAFAP//AQAAAAAAAAACAP7/AQAAAAAAAAADAP7/AQAAAAAAAAAEAP7/AQAAAAAAAAABAP7/AQAAAAAAAAD7/wAAAQAAAAAAAAD7/wEAAQAAAAAAAAD7/wIAAQAAAAAAAAD7/wMAAQAAAAAAAAD8/wAAAQAAAAAAAAD9/wAAAQAAAAAAAAAFAAAAAQAAAAAAAAAFAAEAAQAAAAAAAAAFAAIAAQAAAAAAAAAFAAMAAQAAAAAAAAAFAAQAAQAAAAAAAAACAAQAAQAAAAAAAAADAAQAAQAAAAAAAAAEAAQAAQAAAAAAAAACAAUAAQAAAAAAAAACAAYAAQAAAAAAAAACAAcAAQAAAAAAAAACAAgAAQAAAAAAAAACAAkAAQAAAAAAAAACAAoAAQAAAAAAAAACAAsAAQAAAAAAAAACAAwAAQAAAAAAAAACAA0AAQAAAAAAAAACAA4AAQAAAAAAAAACAA8AAQAAAAAAAAACABAAAQAAAAAAAAADABAAAQAAAAAAAAAEABAAAQAAAAAAAAAFABAAAQAAAAAAAAD7/wYAAQAAAAAAAAD7/wcAAQAAAAAAAAD7/wgAAQAAAAAAAAD7/wkAAQAAAAAAAAD7/woAAQAAAAAAAAD7/wsAAQAAAAAAAAD7/wwAAQAAAAAAAAD7/w0AAQAAAAAAAAD7/w4AAQAAAAAAAAD7/w8AAQAAAAAAAAD7/xAAAQAAAAAAAAD7/xEAAQAAAAAAAAAAAAYAAQAAAAAAAAABAAYAAQAAAAAAAAD6/xEAAQAAAAAAAAD6/xQAAQAAAAAAAAD7/xQAAQAAAAAAAAD8/xQAAQAAAAAAAAD9/xQAAQAAAAAAAAD+/xQAAQAAAAAAAAD//xQAAQAAAAAAAAAAABQAAQAAAAAAAAABABQAAQAAAAAAAAACABQAAQAAAAAAAAADABQAAQAAAAAAAAAEABQAAQAAAAAAAAAFABQAAQAAAAAAAAAFABEAAQAAAAAAAAD7/wQAAQAAAAAAAAD7/wUAAQAAAAAAAAA=")
 tile_set = SubResource("TileSet_g4v7s")
 
 [node name="Background" type="TileMapLayer" parent="Sections/Section 1/Rooms/Room10" unique_id=853462292]
@@ -337,6 +683,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 1/Rooms/Room10/RoomArea" unique_id=918113976]
+polygon = PackedVector2Array(-128, -128, 160, -128, 160, -64, 32, -64, 32, -32, 160, -32, 160, 128, 64, 128, 64, 192, 0, 192, 0, 224, 64, 224, 64, 544, 160, 544, 160, 576, 224, 576, 224, 641, -128, 640, -160, 640, -160, 576, -128, 576, -128, 32, -64, 32, -64, 0, -128, 0)
 
 [node name="Room11" type="TileMapLayer" parent="Sections/Section 1/Rooms" unique_id=1362748255]
 position = Vector2(-576, 2656)
@@ -351,6 +698,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 1/Rooms/Room11/RoomArea" unique_id=2014403583]
+polygon = PackedVector2Array(128, -32, 128, 32, -288, 32, -288, -96, -192, -96, -192, -128, -288, -128, -288, -192, 96, -192, 96, -32)
 
 [node name="Room12" type="TileMapLayer" parent="Sections/Section 1/Rooms" unique_id=73535599]
 position = Vector2(64, 2656)
@@ -365,6 +713,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 1/Rooms/Room12/RoomArea" unique_id=667078355]
+polygon = PackedVector2Array(-64, -32, -64, 32, 480, 32, 480, -31, 192, -32, 192, -96, 128, -96, 128, -32)
 
 [node name="Room13" type="TileMapLayer" parent="Sections/Section 1/Rooms" unique_id=390706911]
 position = Vector2(256, 2432)
@@ -379,6 +728,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 1/Rooms/Room13/RoomArea" unique_id=1919802943]
+polygon = PackedVector2Array(-64, 96, 0, 96, 0, 33, 64, 32, 64, -32, 320, -32, 320, -128, 224, -128, 224, -160, 320, -160, 320, -256, -192, -256, -192, -160, -256, -160, -256, -96, -192, -96, -192, 31, -64, 32)
 
 [node name="Room14" type="TileMapLayer" parent="Sections/Section 1/Rooms" unique_id=2082810103]
 position = Vector2(672, 2240)
@@ -393,6 +743,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 1/Rooms/Room14/RoomArea" unique_id=2044255511]
+polygon = PackedVector2Array(256, -480, 320, -480, 320, 32, -64, 32, -64, -32, 256, -32)
 
 [node name="Room15" type="TileMapLayer" parent="Sections/Section 1/Rooms" unique_id=1656881037]
 position = Vector2(544, 2624)
@@ -407,6 +758,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 1/Rooms/Room15/RoomArea" unique_id=1363681833]
+polygon = PackedVector2Array(416, 0, 416, 64, 32, 64, 32, 0, 128, 0, 128, -160, 416, -160, 416, -96, 192, -96, 192, 0)
 
 [node name="Room16" type="TileMapLayer" parent="Sections/Section 1/Rooms" unique_id=234739437]
 position = Vector2(1056, 2656)
@@ -421,6 +773,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 1/Rooms/Room16/RoomArea" unique_id=1685785098]
+polygon = PackedVector2Array(-64, -32, -64, 32, 1024, 32, 1024, -64, 864, -64, 864, -416, 128, -416, 128, -128, 32, -32)
 
 [node name="Room17" type="TileMapLayer" parent="Sections/Section 1/Rooms" unique_id=1522537329]
 position = Vector2(1696, 960)
@@ -435,6 +788,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 1/Rooms/Room17/RoomArea" unique_id=1413238849]
+polygon = PackedVector2Array(-96, -32, -96, 32, 352, 32, 352, -64, 288, -64, 288, -32)
 
 [node name="Room18" type="TileMapLayer" parent="Sections/Section 1/Rooms" unique_id=1851176351]
 position = Vector2(-928, 1216)
@@ -449,6 +803,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 1/Rooms/Room18/RoomArea" unique_id=2121754441]
+polygon = PackedVector2Array(96, -32, 96, 32, -256, 32, -256, 0, -512, 0, -512, -32, -672, -32, -672, -256, -480, -256, -480, -320, -160, -320, -160, -352, -96, -352, -32, -288, -32, -224, -160, -224, -160, -192, -32, -192, -32, -95, 32, -32)
 
 [node name="Platforms" type="Node" parent="Sections/Section 1/Rooms/Room18" unique_id=56488606]
 
@@ -469,6 +824,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 1/Rooms/Room19/RoomArea" unique_id=1486445876]
+polygon = PackedVector2Array(-352, -96, -352, -32, -160, -32, -160, 128, -256, 128, -256, 96, -352, 96, -352, 192, -128, 192, -128, 352, -64, 352, -64, 128, -96, 128, -96, -32, 0, -32, 0, 32, 128, 32, 128, -32, 64, -32, 64, -96)
 
 [node name="Platforms" type="Node" parent="Sections/Section 1/Rooms/Room19" unique_id=769890877]
 
@@ -493,6 +849,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 2/Rooms/Room1/RoomArea" unique_id=329927637]
+polygon = PackedVector2Array(352, -160, 512, -160, 512, 32, -64, 32, -64, -32, 352, -32)
 
 [node name="Platforms" type="Node" parent="Sections/Section 2/Rooms/Room1" unique_id=1898121610]
 
@@ -513,6 +870,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 2/Rooms/Room2/RoomArea" unique_id=393948905]
+polygon = PackedVector2Array(-128, 32, 128, 32, 160, 0, 160, -576, 64, -576, 64, -608, 177, -608, 177, -704, 160, -704, 160, -800, 176, -800, 176, -896, 160, -896, 160, -1056, 176, -1056, 176, -1152, 160, -1152, 160, -1216, 32, -1216, 32, -1248, 64, -1248, 64, -1280, 96, -1280, 96, -1312, 128, -1312, 128, -1344, 160, -1344, 160, -1376, 177, -1376, 177, -1472, 160, -1472, 160, -1568, 175, -1568, 175, -1632, 160, -1632, 160, -1664, 128, -1696, 96, -1696, 64, -1728, -64, -1728, -96, -1696, -128, -1696, -160, -1664, -176, -1664, -177, -1568, -160, -1568, -160, -1504, -177, -1504, -177, -1408, -160, -1408, -160, -1376, 0, -1376, 0, -1344, -160, -1344, -160, -1280, -177, -1280, -177, -1184, -64, -1184, 64, -1056, -160, -1056, -160, -896, -178, -896, -178, -800, -159, -800, -159, -704, -178, -704, -178, -608, -64, -608, -64, -576, -160, -576, -160, -448, -192, -448, -192, -160, -209, -160, -209, -64, -192, -64, -192, -32, -160, -32, -160, 0, -128, 0)
 
 [node name="Platforms" type="Node" parent="Sections/Section 2/Rooms/Room2" unique_id=2109258358]
 
@@ -533,6 +891,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 2/Rooms/Room3/RoomArea" unique_id=2131805039]
+polygon = PackedVector2Array(64, 32, -64, 32, -64, 0, -288, 0, -288, -32, -576, -32, -576, -64, -864, -64, -864, -96, -1120, -96, -1120, -128, -1312, -128, -1312, -352, -1184, -352, -1184, -384, -1312, -384, -1312, -704, -1248, -704, -1248, -736, -1312, -736, -1312, -1280, -1184, -1280, -1184, -1312, -1312, -1312, -1312, -1408, -1248, -1408, -1248, -1440, -1120, -1440, -1120, -1504, -992, -1504, -992, -1728, -1120, -1728, -1120, -1856, -1024, -1856, -1024, -1888, -928, -1888, -928, -1920, -832, -1920, -832, -1952, -736, -1952, -736, -1984, -640, -1984, -640, -2016, -544, -2016, -544, -2048, -64, -2048, -64, -1600, 32, -1600, 32, -1568, 96, -1568, 96, -1472, -64, -1472, -64, -1440, 32, -1440, 32, -1408, 96, -1408, 96, -1312, -32, -1312, -32, -1280, 96, -1280, 96, -1088, 0, -1088, 0, -1056, 96, -1056, 96, -704, 0, -704, 0, -672, 96, -672, 96, -512, -32, -512, -32, -480, 96, -480, 96, -384, 64, -384)
 
 [node name="Platforms" type="Node" parent="Sections/Section 2/Rooms/Room3" unique_id=1131102494]
 
@@ -553,6 +912,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 2/Rooms/Room4/RoomArea" unique_id=41592032]
+polygon = PackedVector2Array(-32, 160, 32, 160, 32, 96, 128, 96, 128, 0, -160, 0, -160, -32, -384, -32, -384, 0, -480, 0, -480, 32, -704, 32, -704, -32, -768, -32, -768, 224, -704, 224, -704, 192, -576, 192, -576, 160, -512, 160, -512, 128, -480, 128, -480, 96, -32, 96)
 
 [node name="Platforms" type="Node" parent="Sections/Section 2/Rooms/Room4" unique_id=1264784157]
 
@@ -573,6 +933,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 2/Rooms/Room5/RoomArea" unique_id=599123565]
+polygon = PackedVector2Array(32, 128, 32, 96, 64, 96, 64, 64, 96, 64, 96, 32, 112, 32, 112, -64, 96, -64, 96, -224, 112, -224, 112, -320, 96, -320, 96, -576, 111, -576, 111, -672, 96, -672, 96, -1152, 112, -1152, 112, -1280, 160, -1280, 160, -1312, 288, -1312, 288, -1376, 416, -1376, 416, -1536, 288, -1536, 288, -1664, 0, -1664, 0, -1632, -32, -1632, -32, -1568, 128, -1568, 128, -1408, 32, -1408, 32, -1440, -128, -1440, -128, -1472, -256, -1472, -256, -640, -271, -640, -271, -576, -256, -576, -256, -320, -272, -320, -272, -224, -256, -224, -256, -32, -273, -32, -273, 64, -256, 64, -224, 64, -224, 96, -192, 96, -192, 128)
 
 [node name="Platforms" type="Node" parent="Sections/Section 2/Rooms/Room5" unique_id=106102775]
 
@@ -593,6 +954,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 2/Rooms/Room6/RoomArea" unique_id=895282032]
+polygon = PackedVector2Array(64, 64, 64, -192, -32, -192, -32, -224, 64, -224, 64, -512, -1024, -512, -1024, -160, -928, -160, -928, -96, -736, -96, -736, -64, -960, -64, -960, -128, -1024, -128, -1024, 192, -704, 192, -704, 224, -64, 224, -64, 160, -224, 160, -224, 128, -64, 128, -64, 64)
 
 [node name="Platforms" type="Node" parent="Sections/Section 2/Rooms/Room6" unique_id=1547409694]
 
@@ -613,31 +975,13 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 2/Rooms/Room7/RoomArea" unique_id=1824953134]
+polygon = PackedVector2Array(-32, -32, -32, 64, 64, 64, 64, 32, 160, 32, 160, 0, 256, 0, 256, -32, 352, -32, 352, -128, 256, -128, 256, -160, 160, -160, 160, -192, 64, -192, 64, -224, -32, -224, -32, -128, 64, -128, 64, -96, 128, -96, 128, -64, 64, -64, 64, -32)
 
 [node name="Platforms" type="Node" parent="Sections/Section 2/Rooms/Room7" unique_id=791985151]
 
 [node name="Spawners" type="Node" parent="Sections/Section 2/Rooms/Room7" unique_id=1917866077]
 
 [node name="Enemies" type="Node" parent="Sections/Section 2/Rooms/Room7" unique_id=875988544]
-
-[node name="Room8" type="TileMapLayer" parent="Sections/Section 2/Rooms" unique_id=1802030978]
-position = Vector2(288, -1248)
-tile_set = SubResource("TileSet_g4v7s")
-
-[node name="Background" type="TileMapLayer" parent="Sections/Section 2/Rooms/Room8" unique_id=1073380623]
-tile_set = SubResource("TileSet_yf5fn")
-
-[node name="RoomArea" type="Area2D" parent="Sections/Section 2/Rooms/Room8" unique_id=1307555094]
-collision_layer = 2
-collision_mask = 0
-
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 2/Rooms/Room8/RoomArea" unique_id=1785546728]
-
-[node name="Platforms" type="Node" parent="Sections/Section 2/Rooms/Room8" unique_id=359521146]
-
-[node name="Spawners" type="Node" parent="Sections/Section 2/Rooms/Room8" unique_id=101744732]
-
-[node name="Enemies" type="Node" parent="Sections/Section 2/Rooms/Room8" unique_id=1233076124]
 
 [node name="Room9" type="TileMapLayer" parent="Sections/Section 2/Rooms" unique_id=2095640220]
 position = Vector2(320, -1664)
@@ -652,6 +996,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 2/Rooms/Room9/RoomArea" unique_id=1474367892]
+polygon = PackedVector2Array(480, -384, 480, -288, 224, -288, 224, -128, 256, -128, 256, -96, 320, -96, 320, -64, 352, -64, 352, 32, -64, 32, -64, -64, 64, -64, 64, -96, 128, -96, 128, -128, 160, -128, 160, -288, -64, -288, -64, -384, 96, -384, 96, -416, 128, -416, 128, -448, 160, -448, 160, -480, -64, -480, -64, -608, 288, -608, 288, -480, 224, -480, 224, -448, 256, -448, 256, -416, 320, -416, 320, -384)
 
 [node name="Platforms" type="Node" parent="Sections/Section 2/Rooms/Room9" unique_id=817365908]
 
@@ -672,6 +1017,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 2/Rooms/Room10/RoomArea" unique_id=1320629652]
+polygon = PackedVector2Array(64, -64, 64, 32, -224, 32, -224, -576, -160, -576, -160, -608, -96, -608, -96, -640, 32, -640, 32, -544, 64, -544, 64, -448, 32, -448, 32, -64)
 
 [node name="Platforms" type="Node" parent="Sections/Section 2/Rooms/Room10" unique_id=839026467]
 
@@ -692,6 +1038,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 2/Rooms/Room11/RoomArea" unique_id=1037505185]
+polygon = PackedVector2Array(96, 32, 96, 96, -224, 96, -224, 32, -192, 32, -192, -128, -128, -192, 0, -192, 64, -128, 64, 32)
 
 [node name="Platforms" type="Node" parent="Sections/Section 2/Rooms/Room11" unique_id=1706049571]
 
@@ -700,7 +1047,7 @@ collision_mask = 0
 [node name="Enemies" type="Node" parent="Sections/Section 2/Rooms/Room11" unique_id=1769597806]
 
 [node name="Room12" type="TileMapLayer" parent="Sections/Section 2/Rooms" unique_id=1578182966]
-position = Vector2(-2369, -1472)
+position = Vector2(-2368, -1472)
 tile_map_data = PackedByteArray("AAACAAIAAQAAAAAAAAABAAIAAQAAAAAAAAAAAAIAAQAAAAAAAAD//wIAAQAAAAAAAAD+/wIAAQAAAAAAAAD9/wIAAQAAAAAAAAD8/wIAAQAAAAAAAAD7/wIAAQAAAAAAAAD6/wIAAQAAAAAAAAD5/wIAAQAAAAAAAAD4/wIAAQAAAAAAAAD3/wIAAQAAAAAAAAD2/wIAAQAAAAAAAAD1/wIAAQAAAAAAAAD0/wIAAQAAAAAAAADz/wIAAQAAAAAAAADy/wIAAQAAAAAAAADy/wEAAQAAAAAAAADy/wAAAQAAAAAAAADy////AQAAAAAAAADy//7/AQAAAAAAAADz//7/AQAAAAAAAAD0//7/AQAAAAAAAAD1//7/AQAAAAAAAADy//3/AQAAAAAAAADy//z/AQAAAAAAAADy//v/AQAAAAAAAADy//r/AQAAAAAAAADy//n/AQAAAAAAAAD1//3/AQAAAAAAAADz//n/AQAAAAAAAAD0//n/AQAAAAAAAAD1//n/AQAAAAAAAAD2//n/AQAAAAAAAAD3//n/AQAAAAAAAAD4//n/AQAAAAAAAAD5//n/AQAAAAAAAAD6//n/AQAAAAAAAAD7//n/AQAAAAAAAAD8//n/AQAAAAAAAAD9//n/AQAAAAAAAAD+//n/AQAAAAAAAAD///n/AQAAAAAAAAAAAPn/AQAAAAAAAAABAPn/AQAAAAAAAAACAPn/AQAAAAAAAAD1//r/AQAAAAAAAAD1//v/AQAAAAAAAAD+//z/AQAAAAAAAAD///z/AQAAAAAAAAAAAPz/AQAAAAAAAAABAPz/AQAAAAAAAAACAPz/AQAAAAAAAAD4//7/AQAAAAAAAAD5//7/AQAAAAAAAAD6//7/AQAAAAAAAAACAPr/AQAAAAAAAAACAPv/AQAAAAAAAAACAP3/AQAAAAAAAAACAP7/AQAAAAAAAAACAP//AQAAAAAAAAA=")
 tile_set = SubResource("TileSet_g4v7s")
 
@@ -712,6 +1059,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 2/Rooms/Room12/RoomArea" unique_id=319022307]
+polygon = PackedVector2Array(64, -96, 64, 64, -416, 64, -416, -32, -320, -32, -320, -96, -352, -96, -352, -64, -416, -64, -416, -192, -352, -192, -352, -128, -320, -128, -320, -192, 64, -192, 64, -128, -64, -128, -64, -96)
 
 [node name="Platforms" type="Node" parent="Sections/Section 2/Rooms/Room12" unique_id=1381298450]
 
@@ -736,6 +1084,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 3/Rooms/Room1/RoomArea" unique_id=1110965715]
+polygon = PackedVector2Array(288, -192, 288, -128, 96, -128, 96, 64, -96, 64, -96, -128, -128, -128, -128, -288, 224, -288, 224, -192)
 
 [node name="Platforms" type="Node" parent="Sections/Section 3/Rooms/Room1" unique_id=322066635]
 
@@ -756,6 +1105,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 3/Rooms/Room2/RoomArea" unique_id=1754974551]
+polygon = PackedVector2Array(928, -224, 928, -160, 864, -160, 864, -128, 928, -128, 929, 96, 64, 96, -32, 0, -64, 0, -64, -64, -32, -64, -32, -128, 128, -128, 128, -160, -32, -160, -32, -288, 352, -288, 384, -256, 672, -256, 704, -224)
 
 [node name="Platforms" type="Node" parent="Sections/Section 3/Rooms/Room2" unique_id=90793143]
 
@@ -765,7 +1115,7 @@ collision_mask = 0
 
 [node name="Room3" type="TileMapLayer" parent="Sections/Section 3/Rooms" unique_id=1731667641]
 position = Vector2(1984, -608)
-tile_map_data = PackedByteArray("AAD+/wIAAQAAAAAAAAD//wIAAQAAAAAAAAAAAAIAAQAAAAAAAAABAAIAAQAAAAAAAAACAAIAAQAAAAAAAAADAAIAAQAAAAAAAAAEAAIAAQAAAAAAAAAFAAIAAQAAAAAAAAAGAAIAAQAAAAAAAAAHAAIAAQAAAAAAAAAIAAIAAQAAAAAAAAAJAAIAAQAAAAAAAAAKAAIAAQAAAAAAAAALAAIAAQAAAAAAAAAMAAIAAQAAAAAAAAANAAIAAQAAAAAAAAAOAAIAAQAAAAAAAAAPAAIAAQAAAAAAAAAQAAIAAQAAAAAAAAARAAIAAQAAAAAAAAASAAIAAQAAAAAAAAATAAIAAQAAAAAAAAAUAAIAAQAAAAAAAAAVAAIAAQAAAAAAAAAWAAIAAQAAAAAAAAAXAAIAAQAAAAAAAAAYAAIAAQAAAAAAAAAZAAIAAQAAAAAAAAAaAAIAAQAAAAAAAAAbAAIAAQAAAAAAAAAcAAIAAQAAAAAAAAAdAAIAAQAAAAAAAAAeAAIAAQAAAAAAAAAGAPf/AQAAAAAAAAAHAPf/AQAAAAAAAAAIAPf/AQAAAAAAAAAZAAEAAQAAAAAAAAAaAAEAAQAAAAAAAAAbAAEAAQAAAAAAAAAcAAEAAQAAAAAAAAAdAAEAAQAAAAAAAAAeAAEAAQAAAAAAAAAZAAAAAQAAAAAAAAAaAAAAAQAAAAAAAAAbAAAAAQAAAAAAAAAcAAAAAQAAAAAAAAAdAAAAAQAAAAAAAAAeAAAAAQAAAAAAAAAZAP//AQAAAAAAAAAaAP//AQAAAAAAAAAbAP//AQAAAAAAAAAcAP//AQAAAAAAAAAdAP//AQAAAAAAAAAeAP//AQAAAAAAAAAaAPz/AQAAAAAAAAAbAPz/AQAAAAAAAAAcAPz/AQAAAAAAAAAdAPz/AQAAAAAAAAAaAPv/AQAAAAAAAAAbAPv/AQAAAAAAAAAcAPv/AQAAAAAAAAAdAPv/AQAAAAAAAAAaAPr/AQAAAAAAAAAbAPr/AQAAAAAAAAAcAPr/AQAAAAAAAAAaAPn/AQAAAAAAAAAbAPn/AQAAAAAAAAAcAPn/AQAAAAAAAAAdAPn/AQAAAAAAAAAaAPj/AQAAAAAAAAAbAPj/AQAAAAAAAAAaAPf/AQAAAAAAAAAbAPf/AQAAAAAAAAAcAPf/AQAAAAAAAAAdAPf/AQAAAAAAAAAZAPz/AQAAAAAAAAAeAPz/AQAAAAAAAAAaAPb/AQAAAAAAAAAbAPb/AQAAAAAAAAAcAPb/AQAAAAAAAAAdAPb/AQAAAAAAAAAaAPX/AQAAAAAAAAAbAPX/AQAAAAAAAAAcAPX/AQAAAAAAAAAdAPX/AQAAAAAAAAAaAPT/AQAAAAAAAAAbAPT/AQAAAAAAAAAcAPT/AQAAAAAAAAAdAPT/AQAAAAAAAAAaAPP/AQAAAAAAAAAbAPP/AQAAAAAAAAAcAPP/AQAAAAAAAAAdAPP/AQAAAAAAAAAaAPL/AQAAAAAAAAAbAPL/AQAAAAAAAAAcAPL/AQAAAAAAAAAdAPL/AQAAAAAAAAAbAPH/AQAAAAAAAAAcAPH/AQAAAAAAAAAbAPD/AQAAAAAAAAAcAPD/AQAAAAAAAAAbAO//AQAAAAAAAAAcAO//AQAAAAAAAAAbAO7/AQAAAAAAAAAcAO7/AQAAAAAAAAAbAO3/AQAAAAAAAAAcAO3/AQAAAAAAAAAbAOz/AQAAAAAAAAAcAOz/AQAAAAAAAAAbAOv/AQAAAAAAAAAcAOv/AQAAAAAAAAAbAOr/AQAAAAAAAAAcAOr/AQAAAAAAAAAcAOn/AQAAAAAAAAAcAOj/AQAAAAAAAAAbAOj/AQAAAAAAAAAbAOn/AQAAAAAAAAAfAAIAAQAAAAAAAAAgAAIAAQAAAAAAAAAhAAIAAQAAAAAAAAAiAAIAAQAAAAAAAAAjAAIAAQAAAAAAAAAkAAIAAQAAAAAAAAAlAAIAAQAAAAAAAAAmAAIAAQAAAAAAAAAnAAIAAQAAAAAAAAAoAAIAAQAAAAAAAAApAAIAAQAAAAAAAAAqAAIAAQAAAAAAAAArAAIAAQAAAAAAAAAsAAIAAQAAAAAAAAAtAAIAAQAAAAAAAAAuAAIAAQAAAAAAAAAvAAIAAQAAAAAAAAAwAAIAAQAAAAAAAAAxAAIAAQAAAAAAAAAyAAIAAQAAAAAAAAAVAAEAAQAAAAAAAAAWAAEAAQAAAAAAAAAXAAEAAQAAAAAAAAAYAAEAAQAAAAAAAAAYAAAAAQAAAAAAAAAYAP//AQAAAAAAAAAXAAAAAQAAAAAAAAATAAEAAQAAAAAAAAAUAAEAAQAAAAAAAAASAP3/AQAAAAAAAAATAP3/AQAAAAAAAAAUAP3/AQAAAAAAAAAVAP3/AQAAAAAAAAAMAPv/AQAAAAAAAAANAPv/AQAAAAAAAAAOAPv/AQAAAAAAAAAPAPv/AQAAAAAAAAAQAPv/AQAAAAAAAAAJAPn/AQAAAAAAAAAKAPn/AQAAAAAAAAALAPn/AQAAAAAAAAAFAOT/AQAAAAAAAAAIAOT/AQAAAAAAAAAJAOT/AQAAAAAAAAAKAOT/AQAAAAAAAAANAOP/AQAAAAAAAAAOAOP/AQAAAAAAAAAPAOP/AQAAAAAAAAAUAOP/AQAAAAAAAAAVAOP/AQAAAAAAAAAWAOP/AQAAAAAAAAAAAOz/AQAAAAAAAAAAAOv/AQAAAAAAAAAAAOr/AQAAAAAAAAD5/+r/AQAAAAAAAAD6/+r/AQAAAAAAAAD7/+r/AQAAAAAAAAD8/+r/AQAAAAAAAAD9/+r/AQAAAAAAAAD+/+r/AQAAAAAAAAD//+r/AQAAAAAAAAD7/+v/AQAAAAAAAAD8/+v/AQAAAAAAAAD9/+v/AQAAAAAAAAD+/+v/AQAAAAAAAAD//+v/AQAAAAAAAAD8/+z/AQAAAAAAAAD9/+z/AQAAAAAAAAD+/+z/AQAAAAAAAAD//+z/AQAAAAAAAAAbAN//AQAAAAAAAAAcAN//AQAAAAAAAAAcAN7/AQAAAAAAAAAcAN3/AQAAAAAAAAAcANz/AQAAAAAAAAAcANv/AQAAAAAAAAAcANr/AQAAAAAAAAAcANn/AQAAAAAAAAAbANn/AQAAAAAAAAAbANr/AQAAAAAAAAAbANv/AQAAAAAAAAAbANz/AQAAAAAAAAAbAN3/AQAAAAAAAAAbAN7/AQAAAAAAAAAaANn/AQAAAAAAAAAaANj/AQAAAAAAAAAaANb/AQAAAAAAAAAaANX/AQAAAAAAAAAbANX/AQAAAAAAAAAbANb/AQAAAAAAAAAbANj/AQAAAAAAAAAcANj/AQAAAAAAAAAcANf/AQAAAAAAAAAcANb/AQAAAAAAAAAcANX/AQAAAAAAAAAdANn/AQAAAAAAAAAdANj/AQAAAAAAAAAdANf/AQAAAAAAAAAdANb/AQAAAAAAAAAdANX/AQAAAAAAAAAZANT/AQAAAAAAAAAaANT/AQAAAAAAAAAbANT/AQAAAAAAAAAcANT/AQAAAAAAAAAdANT/AQAAAAAAAAAeANT/AQAAAAAAAAAeANP/AQAAAAAAAAAeANL/AQAAAAAAAAAeANH/AQAAAAAAAAAeAND/AQAAAAAAAAAeAM//AQAAAAAAAAAdAM//AQAAAAAAAAAcAM//AQAAAAAAAAAbAM//AQAAAAAAAAAaAM//AQAAAAAAAAAZAM//AQAAAAAAAAAZAND/AQAAAAAAAAAZANH/AQAAAAAAAAAZANL/AQAAAAAAAAAZANP/AQAAAAAAAAAaANP/AQAAAAAAAAAbANP/AQAAAAAAAAAcANP/AQAAAAAAAAAdANP/AQAAAAAAAAAdANL/AQAAAAAAAAAcANL/AQAAAAAAAAAbANL/AQAAAAAAAAAaANL/AQAAAAAAAAAaANH/AQAAAAAAAAAaAND/AQAAAAAAAAAbAND/AQAAAAAAAAAbANH/AQAAAAAAAAAcANH/AQAAAAAAAAAdANH/AQAAAAAAAAAdAND/AQAAAAAAAAAcAND/AQAAAAAAAAAZAMz/AQAAAAAAAAAZAMv/AQAAAAAAAAAYAMv/AQAAAAAAAAAYAMr/AQAAAAAAAAAXAMr/AQAAAAAAAAAZAMr/AQAAAAAAAAAaAMz/AQAAAAAAAAAbAMz/AQAAAAAAAAAcAMz/AQAAAAAAAAAdAMz/AQAAAAAAAAAeAMz/AQAAAAAAAAAeAMv/AQAAAAAAAAAfAMv/AQAAAAAAAAAfAMr/AQAAAAAAAAAgAMr/AQAAAAAAAAAeAMr/AQAAAAAAAAAdAMr/AQAAAAAAAAAcAMr/AQAAAAAAAAAbAMr/AQAAAAAAAAAaAMr/AQAAAAAAAAAbAMv/AQAAAAAAAAAaAMv/AQAAAAAAAAAcAMv/AQAAAAAAAAAdAMv/AQAAAAAAAAAXAMn/AQAAAAAAAAAYAMn/AQAAAAAAAAAZAMn/AQAAAAAAAAAaAMn/AQAAAAAAAAAbAMn/AQAAAAAAAAAcAMn/AQAAAAAAAAAdAMn/AQAAAAAAAAAeAMn/AQAAAAAAAAAfAMn/AQAAAAAAAAAgAMn/AQAAAAAAAAAhAMn/AQAAAAAAAAAiAMn/AQAAAAAAAAAjAMn/AQAAAAAAAAAkAMn/AQAAAAAAAAAlAMn/AQAAAAAAAAAmAMn/AQAAAAAAAAAnAMn/AQAAAAAAAAAoAMn/AQAAAAAAAAApAMn/AQAAAAAAAAAqAMn/AQAAAAAAAAArAMn/AQAAAAAAAAAsAMn/AQAAAAAAAAAtAMn/AQAAAAAAAAAuAMn/AQAAAAAAAAAvAMn/AQAAAAAAAAAwAMn/AQAAAAAAAAAxAMn/AQAAAAAAAAAyAMn/AQAAAAAAAAAFAMn/AQAAAAAAAAAGAMn/AQAAAAAAAAAHAMn/AQAAAAAAAAAIAMn/AQAAAAAAAAAJAMn/AQAAAAAAAAAKAMn/AQAAAAAAAAALAMn/AQAAAAAAAAAMAMn/AQAAAAAAAAANAMn/AQAAAAAAAAAOAMn/AQAAAAAAAAAPAMn/AQAAAAAAAAAQAMn/AQAAAAAAAAARAMn/AQAAAAAAAAASAMn/AQAAAAAAAAATAMn/AQAAAAAAAAAUAMn/AQAAAAAAAAAVAMn/AQAAAAAAAAAWAMn/AQAAAAAAAAAfAAAAAQAAAAAAAAAfAAEAAQAAAAAAAAAgAAEAAQAAAAAAAAAhAAEAAQAAAAAAAAAiAAEAAQAAAAAAAAAjAAEAAQAAAAAAAAAkAAEAAQAAAAAAAAATAMr/AQAAAAAAAAAUAMr/AQAAAAAAAAAVAMr/AQAAAAAAAAAWAMr/AQAAAAAAAAAhAMr/AQAAAAAAAAAiAMr/AQAAAAAAAAAjAMr/AQAAAAAAAAAkAMr/AQAAAAAAAAAlAMr/AQAAAAAAAAAhAOP/AQAAAAAAAAAiAOP/AQAAAAAAAAAjAOP/AQAAAAAAAAAZAOT/AQAAAAAAAAAaAOT/AQAAAAAAAAAbAOT/AQAAAAAAAAAcAOT/AQAAAAAAAAAdAOT/AQAAAAAAAAAeAOT/AQAAAAAAAAApAOH/AQAAAAAAAAAqAOH/AQAAAAAAAAArAOH/AQAAAAAAAAAsAOH/AQAAAAAAAAAtAOH/AQAAAAAAAAAuAOH/AQAAAAAAAAAvAOH/AQAAAAAAAAAwAOH/AQAAAAAAAAAuAOn/AQAAAAAAAAAvAOn/AQAAAAAAAAAwAOn/AQAAAAAAAAAxAOn/AQAAAAAAAAAyAOn/AQAAAAAAAAAsAOn/AQAAAAAAAAAtAOn/AQAAAAAAAAAyAPD/AQAAAAAAAAAsAOz/AQAAAAAAAAAtAOz/AQAAAAAAAAAuAOz/AQAAAAAAAAApAOn/AQAAAAAAAAAqAOn/AQAAAAAAAAArAOn/AQAAAAAAAAAsAO7/AQAAAAAAAAAuAO3/AQAAAAAAAAAuAO7/AQAAAAAAAAArAOz/AQAAAAAAAAAqAO7/AQAAAAAAAAAsAO//AQAAAAAAAAAoAOn/AQAAAAAAAAAoAOr/AQAAAAAAAAAoAOv/AQAAAAAAAAAoAOz/AQAAAAAAAAAoAO3/AQAAAAAAAAAoAO7/AQAAAAAAAAAoAO//AQAAAAAAAAAoAPD/AQAAAAAAAAAoAPH/AQAAAAAAAAAoAPL/AQAAAAAAAAAoAPP/AQAAAAAAAAAoAPT/AQAAAAAAAAAoAPX/AQAAAAAAAAAqAOz/AQAAAAAAAAApAO7/AQAAAAAAAAApAPD/AQAAAAAAAAAqAPD/AQAAAAAAAAArAPD/AQAAAAAAAAAsAPD/AQAAAAAAAAAuAO//AQAAAAAAAAAuAPD/AQAAAAAAAAAuAPH/AQAAAAAAAAAuAPL/AQAAAAAAAAApAPL/AQAAAAAAAAAqAPL/AQAAAAAAAAArAPL/AQAAAAAAAAAsAPL/AQAAAAAAAAApAPH/AQAAAAAAAAAqAPH/AQAAAAAAAAAzAOn/AQAAAAAAAAAzAPD/AQAAAAAAAAAxAPP/AQAAAAAAAAAyAPP/AQAAAAAAAAAzAPP/AQAAAAAAAAAuAPP/AQAAAAAAAAAuAPT/AQAAAAAAAAApAPP/AQAAAAAAAAAqAPP/AQAAAAAAAAArAPP/AQAAAAAAAAAsAPP/AQAAAAAAAAAsAPT/AQAAAAAAAAApAPT/AQAAAAAAAAAqAPT/AQAAAAAAAAArAPT/AQAAAAAAAAApAPX/AQAAAAAAAAAqAPX/AQAAAAAAAAArAPX/AQAAAAAAAAAsAPX/AQAAAAAAAAAtAPX/AQAAAAAAAAAuAPX/AQAAAAAAAAA0APP/AQAAAAAAAAA0APD/AQAAAAAAAAAzAO3/AQAAAAAAAAA0AO3/AQAAAAAAAAAwAOz/AQAAAAAAAAAxAOz/AQAAAAAAAAA0AOn/AQAAAAAAAAAzAAIAAQAAAAAAAAA0AAIAAQAAAAAAAAAyAOj/AQAAAAAAAAAyAOf/AQAAAAAAAAAyAOb/AQAAAAAAAAAyAOX/AQAAAAAAAAAyAOT/AQAAAAAAAAAyAOP/AQAAAAAAAAAyAOL/AQAAAAAAAAAxAOL/AQAAAAAAAAAxAOP/AQAAAAAAAAAxAOH/AQAAAAAAAAAyAOH/AQAAAAAAAAAzAMn/AQAAAAAAAAAoAOj/AQAAAAAAAAApAOj/AQAAAAAAAAAqAOj/AQAAAAAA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")
+tile_map_data = PackedByteArray("AAD+/wIAAQAAAAAAAAD//wIAAQAAAAAAAAAAAAIAAQAAAAAAAAABAAIAAQAAAAAAAAACAAIAAQAAAAAAAAADAAIAAQAAAAAAAAAEAAIAAQAAAAAAAAAFAAIAAQAAAAAAAAAGAAIAAQAAAAAAAAAHAAIAAQAAAAAAAAAIAAIAAQAAAAAAAAAJAAIAAQAAAAAAAAAKAAIAAQAAAAAAAAALAAIAAQAAAAAAAAAMAAIAAQAAAAAAAAANAAIAAQAAAAAAAAAOAAIAAQAAAAAAAAAPAAIAAQAAAAAAAAAQAAIAAQAAAAAAAAARAAIAAQAAAAAAAAASAAIAAQAAAAAAAAATAAIAAQAAAAAAAAAUAAIAAQAAAAAAAAAVAAIAAQAAAAAAAAAWAAIAAQAAAAAAAAAXAAIAAQAAAAAAAAAYAAIAAQAAAAAAAAAZAAIAAQAAAAAAAAAaAAIAAQAAAAAAAAAbAAIAAQAAAAAAAAAcAAIAAQAAAAAAAAAdAAIAAQAAAAAAAAAeAAIAAQAAAAAAAAAGAPf/AQAAAAAAAAAHAPf/AQAAAAAAAAAIAPf/AQAAAAAAAAAZAAEAAQAAAAAAAAAaAAEAAQAAAAAAAAAbAAEAAQAAAAAAAAAcAAEAAQAAAAAAAAAdAAEAAQAAAAAAAAAeAAEAAQAAAAAAAAAZAAAAAQAAAAAAAAAaAAAAAQAAAAAAAAAbAAAAAQAAAAAAAAAcAAAAAQAAAAAAAAAdAAAAAQAAAAAAAAAeAAAAAQAAAAAAAAAZAP//AQAAAAAAAAAaAP//AQAAAAAAAAAbAP//AQAAAAAAAAAcAP//AQAAAAAAAAAdAP//AQAAAAAAAAAeAP//AQAAAAAAAAAaAPz/AQAAAAAAAAAbAPz/AQAAAAAAAAAcAPz/AQAAAAAAAAAdAPz/AQAAAAAAAAAaAPv/AQAAAAAAAAAbAPv/AQAAAAAAAAAcAPv/AQAAAAAAAAAdAPv/AQAAAAAAAAAaAPr/AQAAAAAAAAAbAPr/AQAAAAAAAAAcAPr/AQAAAAAAAAAaAPn/AQAAAAAAAAAbAPn/AQAAAAAAAAAcAPn/AQAAAAAAAAAdAPn/AQAAAAAAAAAaAPj/AQAAAAAAAAAbAPj/AQAAAAAAAAAaAPf/AQAAAAAAAAAbAPf/AQAAAAAAAAAcAPf/AQAAAAAAAAAdAPf/AQAAAAAAAAAZAPz/AQAAAAAAAAAeAPz/AQAAAAAAAAAaAPb/AQAAAAAAAAAbAPb/AQAAAAAAAAAcAPb/AQAAAAAAAAAdAPb/AQAAAAAAAAAaAPX/AQAAAAAAAAAbAPX/AQAAAAAAAAAcAPX/AQAAAAAAAAAdAPX/AQAAAAAAAAAaAPT/AQAAAAAAAAAbAPT/AQAAAAAAAAAcAPT/AQAAAAAAAAAdAPT/AQAAAAAAAAAaAPP/AQAAAAAAAAAbAPP/AQAAAAAAAAAcAPP/AQAAAAAAAAAdAPP/AQAAAAAAAAAaAPL/AQAAAAAAAAAbAPL/AQAAAAAAAAAcAPL/AQAAAAAAAAAdAPL/AQAAAAAAAAAbAPH/AQAAAAAAAAAcAPH/AQAAAAAAAAAbAPD/AQAAAAAAAAAcAPD/AQAAAAAAAAAbAO//AQAAAAAAAAAcAO//AQAAAAAAAAAbAO7/AQAAAAAAAAAcAO7/AQAAAAAAAAAbAO3/AQAAAAAAAAAcAO3/AQAAAAAAAAAbAOz/AQAAAAAAAAAcAOz/AQAAAAAAAAAbAOv/AQAAAAAAAAAcAOv/AQAAAAAAAAAbAOr/AQAAAAAAAAAcAOr/AQAAAAAAAAAcAOn/AQAAAAAAAAAcAOj/AQAAAAAAAAAbAOj/AQAAAAAAAAAbAOn/AQAAAAAAAAAfAAIAAQAAAAAAAAAgAAIAAQAAAAAAAAAhAAIAAQAAAAAAAAAiAAIAAQAAAAAAAAAjAAIAAQAAAAAAAAAkAAIAAQAAAAAAAAAlAAIAAQAAAAAAAAAmAAIAAQAAAAAAAAAnAAIAAQAAAAAAAAAoAAIAAQAAAAAAAAApAAIAAQAAAAAAAAAqAAIAAQAAAAAAAAArAAIAAQAAAAAAAAAsAAIAAQAAAAAAAAAtAAIAAQAAAAAAAAAuAAIAAQAAAAAAAAAvAAIAAQAAAAAAAAAwAAIAAQAAAAAAAAAxAAIAAQAAAAAAAAAyAAIAAQAAAAAAAAAVAAEAAQAAAAAAAAAWAAEAAQAAAAAAAAAXAAEAAQAAAAAAAAAYAAEAAQAAAAAAAAAYAAAAAQAAAAAAAAAYAP//AQAAAAAAAAAXAAAAAQAAAAAAAAATAAEAAQAAAAAAAAAUAAEAAQAAAAAAAAASAP3/AQAAAAAAAAATAP3/AQAAAAAAAAAUAP3/AQAAAAAAAAAVAP3/AQAAAAAAAAAMAPv/AQAAAAAAAAANAPv/AQAAAAAAAAAOAPv/AQAAAAAAAAAPAPv/AQAAAAAAAAAQAPv/AQAAAAAAAAAJAPn/AQAAAAAAAAAKAPn/AQAAAAAAAAALAPn/AQAAAAAAAAAFAOT/AQAAAAAAAAAIAOT/AQAAAAAAAAAJAOT/AQAAAAAAAAAKAOT/AQAAAAAAAAANAOP/AQAAAAAAAAAOAOP/AQAAAAAAAAAPAOP/AQAAAAAAAAAUAOP/AQAAAAAAAAAVAOP/AQAAAAAAAAAWAOP/AQAAAAAAAAAAAOz/AQAAAAAAAAAAAOv/AQAAAAAAAAAAAOr/AQAAAAAAAAD5/+r/AQAAAAAAAAD6/+r/AQAAAAAAAAD7/+r/AQAAAAAAAAD8/+r/AQAAAAAAAAD9/+r/AQAAAAAAAAD+/+r/AQAAAAAAAAD//+r/AQAAAAAAAAD7/+v/AQAAAAAAAAD8/+v/AQAAAAAAAAD9/+v/AQAAAAAAAAD+/+v/AQAAAAAAAAD//+v/AQAAAAAAAAD8/+z/AQAAAAAAAAD9/+z/AQAAAAAAAAD+/+z/AQAAAAAAAAD//+z/AQAAAAAAAAAbAN//AQAAAAAAAAAcAN//AQAAAAAAAAAcAN7/AQAAAAAAAAAcAN3/AQAAAAAAAAAcANz/AQAAAAAAAAAcANv/AQAAAAAAAAAcANr/AQAAAAAAAAAcANn/AQAAAAAAAAAbANn/AQAAAAAAAAAbANr/AQAAAAAAAAAbANv/AQAAAAAAAAAbANz/AQAAAAAAAAAbAN3/AQAAAAAAAAAbAN7/AQAAAAAAAAAaANn/AQAAAAAAAAAaANj/AQAAAAAAAAAaANb/AQAAAAAAAAAaANX/AQAAAAAAAAAbANX/AQAAAAAAAAAbANb/AQAAAAAAAAAbANj/AQAAAAAAAAAcANj/AQAAAAAAAAAcANf/AQAAAAAAAAAcANb/AQAAAAAAAAAcANX/AQAAAAAAAAAdANn/AQAAAAAAAAAdANj/AQAAAAAAAAAdANf/AQAAAAAAAAAdANb/AQAAAAAAAAAdANX/AQAAAAAAAAAZANT/AQAAAAAAAAAaANT/AQAAAAAAAAAbANT/AQAAAAAAAAAcANT/AQAAAAAAAAAdANT/AQAAAAAAAAAeANT/AQAAAAAAAAAeANP/AQAAAAAAAAAeANL/AQAAAAAAAAAeANH/AQAAAAAAAAAeAND/AQAAAAAAAAAeAM//AQAAAAAAAAAdAM//AQAAAAAAAAAcAM//AQAAAAAAAAAbAM//AQAAAAAAAAAaAM//AQAAAAAAAAAZAM//AQAAAAAAAAAZAND/AQAAAAAAAAAZANH/AQAAAAAAAAAZANL/AQAAAAAAAAAZANP/AQAAAAAAAAAaANP/AQAAAAAAAAAbANP/AQAAAAAAAAAcANP/AQAAAAAAAAAdANP/AQAAAAAAAAAdANL/AQAAAAAAAAAcANL/AQAAAAAAAAAbANL/AQAAAAAAAAAaANL/AQAAAAAAAAAaANH/AQAAAAAAAAAaAND/AQAAAAAAAAAbAND/AQAAAAAAAAAbANH/AQAAAAAAAAAcANH/AQAAAAAAAAAdANH/AQAAAAAAAAAdAND/AQAAAAAAAAAcAND/AQAAAAAAAAAZAMz/AQAAAAAAAAAZAMv/AQAAAAAAAAAYAMv/AQAAAAAAAAAYAMr/AQAAAAAAAAAXAMr/AQAAAAAAAAAZAMr/AQAAAAAAAAAaAMz/AQAAAAAAAAAbAMz/AQAAAAAAAAAcAMz/AQAAAAAAAAAdAMz/AQAAAAAAAAAeAMz/AQAAAAAAAAAeAMv/AQAAAAAAAAAfAMv/AQAAAAAAAAAfAMr/AQAAAAAAAAAgAMr/AQAAAAAAAAAeAMr/AQAAAAAAAAAdAMr/AQAAAAAAAAAcAMr/AQAAAAAAAAAbAMr/AQAAAAAAAAAaAMr/AQAAAAAAAAAbAMv/AQAAAAAAAAAaAMv/AQAAAAAAAAAcAMv/AQAAAAAAAAAdAMv/AQAAAAAAAAAXAMn/AQAAAAAAAAAYAMn/AQAAAAAAAAAZAMn/AQAAAAAAAAAaAMn/AQAAAAAAAAAbAMn/AQAAAAAAAAAcAMn/AQAAAAAAAAAdAMn/AQAAAAAAAAAeAMn/AQAAAAAAAAAfAMn/AQAAAAAAAAAgAMn/AQAAAAAAAAAhAMn/AQAAAAAAAAAiAMn/AQAAAAAAAAAjAMn/AQAAAAAAAAAkAMn/AQAAAAAAAAAlAMn/AQAAAAAAAAAmAMn/AQAAAAAAAAAnAMn/AQAAAAAAAAAoAMn/AQAAAAAAAAApAMn/AQAAAAAAAAAqAMn/AQAAAAAAAAArAMn/AQAAAAAAAAAsAMn/AQAAAAAAAAAtAMn/AQAAAAAAAAAuAMn/AQAAAAAAAAAvAMn/AQAAAAAAAAAwAMn/AQAAAAAAAAAxAMn/AQAAAAAAAAAyAMn/AQAAAAAAAAAFAMn/AQAAAAAAAAAGAMn/AQAAAAAAAAAHAMn/AQAAAAAAAAAIAMn/AQAAAAAAAAAJAMn/AQAAAAAAAAAKAMn/AQAAAAAAAAALAMn/AQAAAAAAAAAMAMn/AQAAAAAAAAANAMn/AQAAAAAAAAAOAMn/AQAAAAAAAAAPAMn/AQAAAAAAAAAQAMn/AQAAAAAAAAARAMn/AQAAAAAAAAASAMn/AQAAAAAAAAATAMn/AQAAAAAAAAAUAMn/AQAAAAAAAAAVAMn/AQAAAAAAAAAWAMn/AQAAAAAAAAAfAAAAAQAAAAAAAAAfAAEAAQAAAAAAAAAgAAEAAQAAAAAAAAAhAAEAAQAAAAAAAAAiAAEAAQAAAAAAAAAjAAEAAQAAAAAAAAAkAAEAAQAAAAAAAAATAMr/AQAAAAAAAAAUAMr/AQAAAAAAAAAVAMr/AQAAAAAAAAAWAMr/AQAAAAAAAAAhAMr/AQAAAAAAAAAiAMr/AQAAAAAAAAAjAMr/AQAAAAAAAAAkAMr/AQAAAAAAAAAlAMr/AQAAAAAAAAAhAOP/AQAAAAAAAAAiAOP/AQAAAAAAAAAjAOP/AQAAAAAAAAAZAOT/AQAAAAAAAAAaAOT/AQAAAAAAAAAbAOT/AQAAAAAAAAAcAOT/AQAAAAAAAAAdAOT/AQAAAAAAAAAeAOT/AQAAAAAAAAApAOH/AQAAAAAAAAAqAOH/AQAAAAAAAAArAOH/AQAAAAAAAAAsAOH/AQAAAAAAAAAtAOH/AQAAAAAAAAAuAOH/AQAAAAAAAAAvAOH/AQAAAAAAAAAwAOH/AQAAAAAAAAAuAOn/AQAAAAAAAAAvAOn/AQAAAAAAAAAwAOn/AQAAAAAAAAAxAOn/AQAAAAAAAAAyAOn/AQAAAAAAAAAsAOn/AQAAAAAAAAAtAOn/AQAAAAAAAAAyAPD/AQAAAAAAAAAsAOz/AQAAAAAAAAAtAOz/AQAAAAAAAAAuAOz/AQAAAAAAAAApAOn/AQAAAAAAAAAqAOn/AQAAAAAAAAArAOn/AQAAAAAAAAAsAO7/AQAAAAAAAAAuAO3/AQAAAAAAAAAuAO7/AQAAAAAAAAArAOz/AQAAAAAAAAAqAO7/AQAAAAAAAAAsAO//AQAAAAAAAAAoAOn/AQAAAAAAAAAoAOr/AQAAAAAAAAAoAOv/AQAAAAAAAAAoAOz/AQAAAAAAAAAoAO3/AQAAAAAAAAAoAO7/AQAAAAAAAAAoAO//AQAAAAAAAAAoAPD/AQAAAAAAAAAoAPH/AQAAAAAAAAAoAPL/AQAAAAAAAAAoAPP/AQAAAAAAAAAoAPT/AQAAAAAAAAAoAPX/AQAAAAAAAAAqAOz/AQAAAAAAAAApAO7/AQAAAAAAAAApAPD/AQAAAAAAAAAqAPD/AQAAAAAAAAArAPD/AQAAAAAAAAAsAPD/AQAAAAAAAAAuAO//AQAAAAAAAAAuAPD/AQAAAAAAAAAuAPH/AQAAAAAAAAAuAPL/AQAAAAAAAAApAPL/AQAAAAAAAAAqAPL/AQAAAAAAAAArAPL/AQAAAAAAAAAsAPL/AQAAAAAAAAApAPH/AQAAAAAAAAAqAPH/AQAAAAAAAAAzAOn/AQAAAAAAAAAzAPD/AQAAAAAAAAAxAPP/AQAAAAAAAAAyAPP/AQAAAAAAAAAzAPP/AQAAAAAAAAAuAPP/AQAAAAAAAAAuAPT/AQAAAAAAAAApAPP/AQAAAAAAAAAqAPP/AQAAAAAAAAArAPP/AQAAAAAAAAAsAPP/AQAAAAAAAAAsAPT/AQAAAAAAAAApAPT/AQAAAAAAAAAqAPT/AQAAAAAAAAArAPT/AQAAAAAAAAApAPX/AQAAAAAAAAAqAPX/AQAAAAAAAAArAPX/AQAAAAAAAAAsAPX/AQAAAAAAAAAtAPX/AQAAAAAAAAAuAPX/AQAAAAAAAAA0APP/AQAAAAAAAAA0APD/AQAAAAAAAAAzAO3/AQAAAAAAAAA0AO3/AQAAAAAAAAAwAOz/AQAAAAAAAAAxAOz/AQAAAAAAAAA0AOn/AQAAAAAAAAAzAAIAAQAAAAAAAAA0AAIAAQAAAAAAAAAyAOj/AQAAAAAAAAAyAOf/AQAAAAAAAAAyAOb/AQAAAAAAAAAyAOX/AQAAAAAAAAAyAOT/AQAAAAAAAAAyAOP/AQAAAAAAAAAyAOL/AQAAAAAAAAAxAOL/AQAAAAAAAAAxAOP/AQAAAAAAAAAxAOH/AQAAAAAAAAAyAOH/AQAAAAAAAAAzAMn/AQAAAAAAAAAoAOj/AQAAAAAAAAApAOj/AQAAAAAAAAAqAOj/AQAAAAAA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AAD//9z/AQAAAAAAAAD//9v/AQAAAAAAAAACAM7/AQAAAAAAAAADAM7/AQAAAAAAAAAEAM7/AQAAAAAAAAAFAM7/AQAAAAAAAAAGAM7/AQAAAAAAAAAHAM7/AQAAAAAAAAAIAM7/AQAAAAAAAAAJAM7/AQAAAAAAAAAKAM7/AQAAAAAAAAALAM7/AQAAAAAAAAACAM//AQAAAAAAAAADAM//AQAAAAAAAAAEAM//AQAAAAAAAAAFAM//AQAAAAAAAAAGAM//AQAAAAAAAAAHAM//AQAAAAAAAAAIAM//AQAAAAAAAAAJAM//AQAAAAAAAAAKAM//AQAAAAAAAAALAM//AQAAAAAAAAAMAM//AQAAAAAAAAANAM//AQAAAAAAAAAOAM//AQAAAAAAAAAPAM//AQAAAAAAAAAQAM//AQAAAAAAAAADAND/AQAAAAAAAAAEAND/AQAAAAAAAAAyAM7/AQAAAAAAAAAyAM//AQAAAAAAAAAxANH/AQAAAAAAAAAxAND/AQAAAAAAAAAxAM//AQAAAAAAAAAxAM7/AQAAAAAAAAAxAM3/AQAAAAAAAAAFAOX/AQAAAAAAAAABAOr/AQAAAAAAAAABAOv/AQAAAAAAAAABAOz/AQAAAAAAAAACAOz/AQAAAAAAAAACAOv/AQAAAAAAAAACAOr/AQAAAAAAAAADAOr/AQAAAAAAAAAEAOr/AQAAAAAAAAAEAOv/AQAAAAAAAAADAOv/AQAAAAAAAAADAOz/AQAAAAAAAAAEAOz/AQAAAAAAAAAFAOz/AQAAAAAAAAAFAOv/AQAAAAAAAAAFAOr/AQAAAAAAAAAoAOH/AQAAAAAAAAAoAOL/AQAAAAAAAAAoAOP/AQAAAAAAAAAoAOT/AQAAAAAAAAAoAOX/AQAAAAAAAAApAOX/AQAAAAAAAAApAOT/AQAAAAAAAAApAOP/AQAAAAAAAAApAOL/AQAAAAAAAAAqAOL/AQAAAAAAAAAqAOP/AQAAAAAAAAAqAOT/AQAAAAAAAAAqAOX/AQAAAAAAAAArAOX/AQAAAAAAAAArAOT/AQAAAAAAAAArAOP/AQAAAAAAAAAsAOP/AQAAAAAAAAAsAOT/AQAAAAAAAAAsAOX/AQAAAAAAAAAsAOb/AQAAAAAAAAArAOb/AQAAAAAAAAAsAOf/AQAAAAAAAAAtAOf/AQAAAAAAAAAtAOj/AQAAAAAAAAAuAOj/AQAAAAAAAAAuAOf/AQAAAAAAAAAvAOf/AQAAAAAAAAAvAOb/AQAAAAAAAAAuAOb/AQAAAAAAAAAtAOb/AQAAAAAAAAAtAOX/AQAAAAAAAAAtAOT/AQAAAAAAAAAuAOT/AQAAAAAAAAAvAOT/AQAAAAAAAAAwAOT/AQAAAAAAAAAwAOX/AQAAAAAAAAAxAOX/AQAAAAAAAAAwAOb/AQAAAAAAAAAvAOX/AQAAAAAAAAAuAOX/AQAAAAAAAAAxAOT/AQAAAAAAAAA=")
 tile_set = SubResource("TileSet_g4v7s")
 
 [node name="Background" type="TileMapLayer" parent="Sections/Section 3/Rooms/Room3" unique_id=2070855280]
@@ -776,6 +1126,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 3/Rooms/Room3/RoomArea" unique_id=761266490]
+polygon = PackedVector2Array(-64, 64, -64, -160, 192, -160, 192, -256, 288, -256, 288, -288, 192, -288, 192, -896, 160, -896, 160, -1088, 96, -1088, 96, -1280, 160, -1280, 160, -1312, 384, -1312, 384, -1344, 160, -1344, 160, -1632, 127, -1632, 127, -1728, 608, -1728, 608, -1696, 768, -1696, 768, -1664, 800, -1664, 800, -1632, 992, -1632, 992, -1664, 1024, -1664, 1024, -1696, 1216, -1696, 1216, -1728, 1664, -1728, 1664, -1632, 1568, -1632, 1568, -1056, 1600, -1056, 1600, -992, 1280, -992, 1280, -704, 1696, -704, 1696, -608, 1632, -608, 1632, -576, 1696, -576, 1696, -512, 1600, -512, 1600, -480, 1696, -480, 1696, -416, 1568, -416, 1568, -384, 1600, -384, 1600, -320, 1632, -320, 1632, -160, 1664, -160, 1664, 64, 1184, 64, 1184, 32, 1024, 32, 1024, 0, 992, 0, 992, -32, 768, -32, 768, 0, 736, 0, 736, 32, 608, 32, 608, 64)
 
 [node name="Platforms" type="Node" parent="Sections/Section 3/Rooms/Room3" unique_id=1670036759]
 
@@ -796,6 +1147,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 3/Rooms/Room4/RoomArea" unique_id=1003913235]
+polygon = PackedVector2Array(-81, -288, -81, -224, -64, -224, -64, -128, 32, -128, 32, -96, 64, -96, 64, -64, 32, -64, 32, -32, -64, -32, -64, 32, 96, 32, 96, 0, 128, 0, 128, -32, 160, -32, 160, -64, 174, -64, 174, -160, 160, -160, 160, -352, -64, -352, -64, -288)
 
 [node name="Platforms" type="Node" parent="Sections/Section 3/Rooms/Room4" unique_id=223757884]
 
@@ -816,6 +1168,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 3/Rooms/Room5/RoomArea" unique_id=1348861054]
+polygon = PackedVector2Array(-416, -192, -416, -64, -320, -64, -320, -32, -224, -32, -224, 0, -32, 0, -32, 32, 64, 32, 64, -96, -64, -96, -64, -128, -128, -128, -128, -160, -256, -160, -256, -192)
 
 [node name="Platforms" type="Node" parent="Sections/Section 3/Rooms/Room5" unique_id=1747729259]
 
@@ -836,6 +1189,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 3/Rooms/Room6/RoomArea" unique_id=309340178]
+polygon = PackedVector2Array(96, 96, -224, 96, -224, 0, -192, 0, -192, -32, -256, -32, -256, -96, -224, -96, -224, -192, -64, -192, -64, -224, -128, -224, -128, -256, -160, -256, -288, -384, -288, -448, -256, -448, -256, -512, -128, -512, -128, -480, 192, -480, 192, -448, 512, -448, 512, -416, 832, -416, 832, -256, 800, -256, 800, -224, 832, -224, 832, -160, 864, -160, 864, -96, 96, -96)
 
 [node name="Platforms" type="Node" parent="Sections/Section 3/Rooms/Room6" unique_id=251284650]
 
@@ -844,7 +1198,7 @@ collision_mask = 0
 [node name="Enemies" type="Node" parent="Sections/Section 3/Rooms/Room6" unique_id=980065009]
 
 [node name="Room7" type="TileMapLayer" parent="Sections/Section 3/Rooms" unique_id=1818519416]
-position = Vector2(704, -1311)
+position = Vector2(704, -1312)
 tile_map_data = PackedByteArray("AAD+//z/AQAAAAAAAAAJAPz/AQAAAAAAAAAJAP3/AQAAAAAAAAAJAP7/AQAAAAAAAAAJAAEAAQAAAAAAAAAIAAEAAQAAAAAAAAD//wEAAQAAAAAAAAAAAAEAAQAAAAAAAAADAAEAAQAAAAAAAAAEAAEAAQAAAAAAAAAFAAEAAQAAAAAAAAAFAA4AAQAAAAAAAAAEAA4AAQAAAAAAAAADAA4AAQAAAAAAAAACAA4AAQAAAAAAAAACAA0AAQAAAAAAAAACAAwAAQAAAAAAAAAJAAoAAQAAAAAAAAAIAAoAAQAAAAAAAAAHAAoAAQAAAAAAAAAGAAoAAQAAAAAAAAAJAAkAAQAAAAAAAAAJAAgAAQAAAAAAAAAJAAcAAQAAAAAAAAAJAAYAAQAAAAAAAAAJAAUAAQAAAAAAAAAJAAQAAQAAAAAAAAAJAAMAAQAAAAAAAAAJAAIAAQAAAAAAAAAFAAsAAQAAAAAAAAAFAAoAAQAAAAAAAAACAAsAAQAAAAAAAAACAAoAAQAAAAAAAAABAAoAAQAAAAAAAAAAAAoAAQAAAAAAAAD//woAAQAAAAAAAAD+/woAAQAAAAAAAAD+/wkAAQAAAAAAAAD+/wgAAQAAAAAAAAD+/wcAAQAAAAAAAAD+/wYAAQAAAAAAAAD+/wUAAQAAAAAAAAD+/wQAAQAAAAAAAAD+/wMAAQAAAAAAAAD+/wIAAQAAAAAAAAD///z/AQAAAAAAAAAAAPz/AQAAAAAAAAABAPz/AQAAAAAAAAACAPz/AQAAAAAAAAADAPz/AQAAAAAAAAAEAPz/AQAAAAAAAAAFAPz/AQAAAAAAAAAGAPz/AQAAAAAAAAAHAPz/AQAAAAAAAAAIAPz/AQAAAAAAAAA=")
 tile_set = SubResource("TileSet_g4v7s")
 
@@ -856,6 +1210,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 3/Rooms/Room7/RoomArea" unique_id=972269998]
+polygon = PackedVector2Array(-32, -96, -32, 32, 32, 32, 32, 64, -32, 64, -32, 320, 96, 320, 96, 448, 192, 448, 192, 384, 160, 384, 160, 320, 288, 320, 288, 64, 256, 64, 256, 32, 288, 32, 288, -96)
 
 [node name="Platforms" type="Node" parent="Sections/Section 3/Rooms/Room7" unique_id=766058833]
 
@@ -876,6 +1231,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 3/Rooms/Room8/RoomArea" unique_id=1587804958]
+polygon = PackedVector2Array(64, -32, 64, 32, -192, 32, -192, -32)
 
 [node name="Platforms" type="Node" parent="Sections/Section 3/Rooms/Room8" unique_id=566543544]
 
@@ -896,6 +1252,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 3/Rooms/Room9/RoomArea" unique_id=989785634]
+polygon = PackedVector2Array(256, -416, 448, -416, 448, -320, 768, -320, 768, -192, 640, -192, 640, -160, 768, -160, 768, 64, 480, 64, 480, 96, 192, 96, 192, 64, -64, 64, -64, -160, 64, -160, 64, -192, -64, -192, -64, -320, 256, -320)
 
 [node name="Platforms" type="Node" parent="Sections/Section 3/Rooms/Room9" unique_id=1040987716]
 
@@ -916,6 +1273,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 3/Rooms/Room10/RoomArea" unique_id=204790065]
+polygon = PackedVector2Array(352, 608, 512, 608, 512, 256, 736, 256, 736, 224, 672, 224, 672, 160, 512, 160, 512, 32, 288, 32, 224, -32, -96, -32, -96, 32, 160, 32, 160, 160, 192, 160, 256, 224, 320, 224, 320, 288, 64, 288, 64, 320, 32, 320, 32, 352.36038, 0, 352, 0, 416, 352, 416)
 
 [node name="Platforms" type="Node" parent="Sections/Section 3/Rooms/Room10" unique_id=338772645]
 
@@ -936,6 +1294,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 3/Rooms/Room11/RoomArea" unique_id=862530424]
+polygon = PackedVector2Array(1056, -224, 1152, -224, 1152, -256, 1217, -256, 1217, -352, 576, -352, 544, -320, 544, -223, 448, -128, 352, -128, 320, -96, 128, -96, 96, -64, -32, -64, -32, 32, 288, 32, 321, 0, 576, 0, 608, -32, 768, -32, 800, 0, 896, 0, 896, -160, 992, -160, 992, -192, 800, -192, 768, -160, 768, -96, 672, -96, 672, -192, 736, -192, 800, -256, 1056, -256)
 
 [node name="Platforms" type="Node" parent="Sections/Section 3/Rooms/Room11" unique_id=654467356]
 
@@ -956,6 +1315,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 3/Rooms/Room12/RoomArea" unique_id=1771833063]
+polygon = PackedVector2Array(128, 224, 128, 64, 96, 64, 32, 0, 32, -32, -64, -32, -64, 32, -96, 64, -96, 320, 0, 319, 97, 224)
 
 [node name="Platforms" type="Node" parent="Sections/Section 3/Rooms/Room12" unique_id=1744096776]
 
@@ -976,6 +1336,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 3/Rooms/Room13/RoomArea" unique_id=1814736887]
+polygon = PackedVector2Array(-64, 576, 32, 576, 32, 256, 160, 256, 160, 160, 32, 160, 32, -64, -64, -64, -64, 160, -320, 160, -320, 256, -64, 256)
 
 [node name="Platforms" type="Node" parent="Sections/Section 3/Rooms/Room13" unique_id=1616519503]
 
@@ -996,6 +1357,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 3/Rooms/Room14/RoomArea" unique_id=1434944830]
+polygon = PackedVector2Array(-224, -96, -224, 0, -64, 0, -64, -192, 0, -192, 0, -64, 32, -64, 32, 0, 96, 0, 96, -256, -192, -256, -192, -128, -128, -128, -128, -96)
 
 [node name="Platforms" type="Node" parent="Sections/Section 3/Rooms/Room14" unique_id=1968357842]
 
@@ -1016,6 +1378,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 3/Rooms/Room15/RoomArea" unique_id=929678651]
+polygon = PackedVector2Array(384, -32, 384, 32, 320, 32, 320, 64, 224, 64, 224, 32, -64, 32, -64, -64, 96, -64, 96, -32, 224, -32, 224, -288, 320, -288, 320, -32)
 
 [node name="Platforms" type="Node" parent="Sections/Section 3/Rooms/Room15" unique_id=249555763]
 
@@ -1036,6 +1399,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 3/Rooms/Room16/RoomArea" unique_id=611483918]
+polygon = PackedVector2Array(544, 32, 544, -512, 416, -512, 416, -224, 320, -224, 320, -512, 160, -512, 160, -416, 64, -416, 64, -512, -96, -512, -96, 32, 64, 32, 64, -352, 160, -352, 160, 32, 320, 32, 320, -160, 416, -160, 416, 32)
 
 [node name="Platforms" type="Node" parent="Sections/Section 3/Rooms/Room16" unique_id=1360206910]
 
@@ -1056,6 +1420,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 3/Rooms/Room17/RoomArea" unique_id=884031308]
+polygon = PackedVector2Array(32, -416, 448, -416, 448, -448, 640, -448, 640, -416, 672, -416, 672, -352, 704, -352, 704, -320, 736, -320, 736, -159, 672, -96, 384, -96, 384, -64, 448, -64, 448, 96, 256, 96, 256, 64, 128, 64, 128, 96, 64, 96, 0, 32, -64, 32, -64, -32, 32, -32, 32, -160, 128, -160, 128, -224, 320, -224, 320, -192, 544, -192, 544, -224, 576, -224, 576, -289, 544, -288, 544, -320, 64, -320, 64, -352, 32, -352)
 
 [node name="Platforms" type="Node" parent="Sections/Section 3/Rooms/Room17" unique_id=197481940]
 
@@ -1076,6 +1441,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 3/Rooms/Room18/RoomArea" unique_id=2061846152]
+polygon = PackedVector2Array(-352, -160, -352, -64, -64, -64, -64, 32, -96, 32, -96, 64, 96, 64, 96, 32, 64, 32, 64, -64, 192, -64, 192, -160)
 
 [node name="Platforms" type="Node" parent="Sections/Section 3/Rooms/Room18" unique_id=835861501]
 
@@ -1096,6 +1462,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 3/Rooms/Room19/RoomArea" unique_id=1570311744]
+polygon = PackedVector2Array(352, 128, 352, 192, -32, 192, -32, 64, -64, 64, -64, -32, 320, -32, 320, 128)
 
 [node name="Platforms" type="Node" parent="Sections/Section 3/Rooms/Room19" unique_id=465819619]
 
@@ -1116,6 +1483,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 3/Rooms/Room20/RoomArea" unique_id=52095592]
+polygon = PackedVector2Array(-96, -32, -96, 32, -64, 32, -64, 224, -32, 224, -32, 256, 64, 256, 64, 288, 480, 288, 480, 320, 608, 320, 608, 352, 736, 352, 736, 384, 896, 384, 896, 224, 672, 224, 672, 192, 576, 192, 576, 160, 416, 160, 416, 128, 448, 128, 448, 96, 576, 96, 576, 0, 512, 0, 512, -32)
 
 [node name="Platforms" type="Node" parent="Sections/Section 3/Rooms/Room20" unique_id=1888375883]
 
@@ -1140,6 +1508,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Boss Hallway/Rooms/Room1/RoomArea" unique_id=551038271]
+polygon = PackedVector2Array(192, -32, 193, 32, -799, 32, -799, -32, -736, -32, -736, -128, 0, -128, 0, -32)
 
 [node name="Platforms" type="Node" parent="Sections/Boss Hallway/Rooms/Room1" unique_id=2132594913]
 
@@ -1160,6 +1529,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Boss Hallway/Rooms/Room2/RoomArea" unique_id=876420888]
+polygon = PackedVector2Array(-32, -32, 64, -32, 64, 992, 160, 992, 160, 1152, 64, 1152, 64, 1216, -32, 1216, -32, 1152, -128, 1152, -128, 992, -32, 992)
 
 [node name="Platforms" type="Node" parent="Sections/Boss Hallway/Rooms/Room2" unique_id=1594770188]
 
@@ -1180,6 +1550,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Boss Hallway/Rooms/Room3/RoomArea" unique_id=668967683]
+polygon = PackedVector2Array(96, 32, 96, -32, 64, -32, 64, -96, -288, -96, -288, 64, -320, 64, -320, 224, -96, 224, -96, 160, 96, 160, 96, 64, 0, 64, 0, 32)
 
 [node name="Platforms" type="Node" parent="Sections/Boss Hallway/Rooms/Room3" unique_id=995704642]
 
@@ -1199,7 +1570,8 @@ tile_set = SubResource("TileSet_yf5fn")
 collision_layer = 2
 collision_mask = 0
 
-[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Boss Hallway/Rooms/Room4/RoomArea" unique_id=599718398]
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Boss Hallway/Rooms/Room4/RoomArea" unique_id=1264124779]
+polygon = PackedVector2Array(-32, -96, 32, -96, 32, -32, 128, -32, 128, 96, -160, 96, -256, 0, -1120, 0, -1120, -64, -192, -64, -192, -32, -32, -32)
 
 [node name="Platforms" type="Node" parent="Sections/Boss Hallway/Rooms/Room4" unique_id=1253799131]
 
