@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://ljpihfou0rmy" path="res://Scripts/Player Objects/Player.gd" id="1_nuuxw"]
 [ext_resource type="Texture2D" uid="uid://bce2yt2p4vqul" path="res://Art/Sprites/Placeholders/Player Placeholder.png" id="1_px1qj"]
+[ext_resource type="Texture2D" uid="uid://cfo7qcl33sya5" path="res://Art/Sprites/Player/Player.png" id="3_oj5b5"]
+[ext_resource type="AnimationNodeStateMachine" uid="uid://vywoo3bal4xt" path="res://Art/Animation/Player Movement.tres" id="4_ynp76"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
 animations = [{
@@ -20,11 +22,269 @@ animations = [{
 radius = 9.0
 height = 26.0
 
+[sub_resource type="Animation" id="Animation_t10jq"]
+resource_name = "Air Fall"
+length = 0.4
+loop_mode = 1
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [10, 11]
+}
+
+[sub_resource type="Animation" id="Animation_eydqs"]
+resource_name = "Air Neutral"
+length = 0.25
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [9]
+}
+
+[sub_resource type="Animation" id="Animation_oj5b5"]
+resource_name = "Air Rise"
+length = 0.4
+loop_mode = 1
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [7, 8]
+}
+
+[sub_resource type="Animation" id="Animation_2gl6e"]
+resource_name = "Death"
+length = 10.0
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [15, 16, 17]
+}
+
+[sub_resource type="Animation" id="Animation_mgjky"]
+resource_name = "Hurt"
+length = 0.25
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [15]
+}
+
+[sub_resource type="Animation" id="Animation_ynp76"]
+resource_name = "Idle"
+length = 1.5
+loop_mode = 1
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.75),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+
+[sub_resource type="Animation" id="Animation_tomiw"]
+resource_name = "Item"
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [20]
+}
+
+[sub_resource type="Animation" id="Animation_8gkvh"]
+resource_name = "Jump"
+length = 0.25
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [6]
+}
+
+[sub_resource type="Animation" id="Animation_lq4it"]
+resource_name = "Point"
+length = 0.4
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [18, 19]
+}
+
+[sub_resource type="Animation" id="Animation_50oc5"]
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_u81n7"]
+resource_name = "Run"
+length = 0.8
+loop_mode = 1
+step = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [2, 3, 4, 5]
+}
+
+[sub_resource type="Animation" id="Animation_ab1vd"]
+resource_name = "Throw"
+length = 0.5
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [12, 13, 14]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8gkvh"]
+_data = {
+&"Air Fall": SubResource("Animation_t10jq"),
+&"Air Neutral": SubResource("Animation_eydqs"),
+&"Air Rise": SubResource("Animation_oj5b5"),
+&"Death": SubResource("Animation_2gl6e"),
+&"Hurt": SubResource("Animation_mgjky"),
+&"Idle": SubResource("Animation_ynp76"),
+&"Item": SubResource("Animation_tomiw"),
+&"Jump": SubResource("Animation_8gkvh"),
+&"Point": SubResource("Animation_lq4it"),
+&"RESET": SubResource("Animation_50oc5"),
+&"Run": SubResource("Animation_u81n7"),
+&"Throw": SubResource("Animation_ab1vd")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_50oc5"]
+animation = &"Hurt"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_u81n7"]
+animation = &"Death"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_8gkvh"]
+blend_mode = 1
+blend_point_0/node = SubResource("AnimationNodeAnimation_50oc5")
+blend_point_0/pos = 0.1
+blend_point_0/name = &"Hurt"
+blend_point_1/node = SubResource("AnimationNodeAnimation_u81n7")
+blend_point_1/pos = 0.0
+blend_point_1/name = &"Death"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_t10jq"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ynp76"]
+animation = &"Throw"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_50oc5"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_50oc5"]
+graph_offset = Vector2(-234.22368, 195.52104)
+nodes/output/position = Vector2(688, 304)
+nodes/AnimationNodeStateMachine/node = ExtResource("4_ynp76")
+nodes/AnimationNodeStateMachine/position = Vector2(-288, 112)
+nodes/Throw/node = SubResource("AnimationNodeOneShot_50oc5")
+nodes/Throw/position = Vector2(41.82801, 201.36563)
+"nodes/Throw Anim/node" = SubResource("AnimationNodeAnimation_ynp76")
+"nodes/Throw Anim/position" = Vector2(-208, 336)
+nodes/Damage/node = SubResource("AnimationNodeOneShot_t10jq")
+nodes/Damage/position = Vector2(336, 368)
+"nodes/Damage HP/node" = SubResource("AnimationNodeBlendSpace1D_8gkvh")
+"nodes/Damage HP/position" = Vector2(80, 608)
+node_connections = [&"output", 0, &"Damage", &"Throw", 0, &"AnimationNodeStateMachine", &"Throw", 1, &"Throw Anim", &"Damage", 0, &"Throw", &"Damage", 1, &"Damage HP"]
+
 [node name="Player" type="CharacterBody2D" unique_id=860349107 groups=["Player"]]
 collision_layer = 2057
 script = ExtResource("1_nuuxw")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=64589258]
+visible = false
 position = Vector2(0, -16)
 sprite_frames = SubResource("SpriteFrames_g4v7s")
 
@@ -43,5 +303,31 @@ shape = SubResource("CapsuleShape2D_57qmd")
 
 [node name="ThrowPoint" type="Marker2D" parent="." unique_id=1768378185]
 position = Vector2(0, -36)
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1204035560]
+position = Vector2(0, -16)
+texture = ExtResource("3_oj5b5")
+hframes = 5
+vframes = 5
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1579417733]
+libraries/ = SubResource("AnimationLibrary_8gkvh")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=979459883]
+tree_root = SubResource("AnimationNodeBlendTree_50oc5")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")
+parameters/AnimationNodeStateMachine/Air/blend_position = 0.0
+parameters/AnimationNodeStateMachine/Air/observer = null
+parameters/Throw/active = false
+parameters/Throw/internal_active = false
+parameters/Throw/request = 0
+parameters/Throw/observer = null
+parameters/Damage/active = false
+parameters/Damage/internal_active = false
+parameters/Damage/request = 0
+parameters/Damage/observer = null
+"parameters/Damage HP/blend_position" = 0.0
+"parameters/Damage HP/observer" = null
 
 [connection signal="area_entered" from="RoomDetector" to="." method="_on_room_detector_area_entered"]

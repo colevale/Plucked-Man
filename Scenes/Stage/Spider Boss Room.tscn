@@ -9,8 +9,42 @@
 [ext_resource type="PackedScene" uid="uid://bktkttrso8kn6" path="res://Scenes/Testing/Boss Platform.tscn" id="7_ekr4g"]
 [ext_resource type="PackedScene" uid="uid://bpnpk1b8ym2o8" path="res://Scenes/Enemies/Boss/Security Light.tscn" id="8_3ym4c"]
 [ext_resource type="PackedScene" uid="uid://br3k12g2tkrs4" path="res://Scenes/Enemies/Boss/Security Light Floating.tscn" id="9_55i2x"]
+[ext_resource type="Texture2D" uid="uid://ogdhwpuqxqjq" path="res://Art/Sprites/Tiles/Tiles.png" id="9_btvee"]
 [ext_resource type="PackedScene" uid="uid://cbdp2p7vqff13" path="res://Scenes/Enemies/Boss/EMP Button.tscn" id="10_pmcvu"]
 [ext_resource type="PackedScene" uid="uid://dixyv8s0jl1ml" path="res://Scenes/Player Objects/Pluckman.tscn" id="11_fii5j"]
+[ext_resource type="Texture2D" uid="uid://bhr4rbl0jgkgi" path="res://Art/Sprites/Tiles/Water.png" id="12_cdxck"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xcouj"]
+texture = ExtResource("9_btvee")
+texture_region_size = Vector2i(32, 32)
+1:0/0 = 0
+2:0/0 = 0
+0:0/0 = 0
+1:1/0 = 0
+0:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+4:1/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+5:1/0 = 0
+0:2/0 = 0
+0:3/0 = 0
+1:2/0 = 0
+1:3/0 = 0
+2:2/0 = 0
+2:3/0 = 0
+3:2/0 = 0
+3:3/0 = 0
+4:2/0 = 0
+4:3/0 = 0
+5:2/0 = 0
+5:3/0 = 0
+3:4/0 = 0
+2:4/0 = 0
+1:4/0 = 0
+0:4/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4ayqm"]
 texture = ExtResource("3_7rswe")
@@ -24,11 +58,23 @@ texture = ExtResource("4_du5ts")
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0e7v7"]
+texture = ExtResource("12_cdxck")
+texture_region_size = Vector2i(32, 32)
+0:0/animation_columns = 4
+0:0/animation_frame_0/duration = 0.2
+0:0/animation_frame_1/duration = 0.2
+0:0/animation_frame_2/duration = 0.2
+0:0/animation_frame_3/duration = 0.2
+0:0/0 = 0
+
 [sub_resource type="TileSet" id="TileSet_g4v7s"]
 tile_size = Vector2i(32, 32)
 physics_layer_0/collision_layer = 1
 sources/1 = SubResource("TileSetAtlasSource_4ayqm")
 sources/2 = SubResource("TileSetAtlasSource_07b4q")
+sources/0 = SubResource("TileSetAtlasSource_xcouj")
+sources/3 = SubResource("TileSetAtlasSource_0e7v7")
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1rtl3"]
 texture = ExtResource("5_at0x6")
@@ -43,6 +89,7 @@ sources/0 = SubResource("TileSetAtlasSource_1rtl3")
 
 [node name="FollowCamera" parent="." unique_id=672479724 node_paths=PackedStringArray("room", "player") instance=ExtResource("1_of355")]
 position = Vector2(0, -100)
+zoom = Vector2(4, 4)
 room = NodePath("../Important Parts/Room1")
 player = NodePath("../Player")
 

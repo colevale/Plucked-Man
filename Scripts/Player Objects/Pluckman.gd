@@ -33,6 +33,11 @@ var clickPos: Vector2
 var clicked: bool = false
 var move: bool = false
 
+@onready var sprites : Node2D = $Sprites
+@onready var legAnimTree : AnimationTree = $Sprites/LegsAnimTree
+@onready var bodyAnimTree : AnimationTree = $Sprites/BodyAnimTree
+
+
 func _ready():
 	#Turns off physics collider and sets the target position to where it is on spawn
 	change_state(0)
@@ -53,6 +58,16 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 	
 	move_and_slide()
+	if velocity.x > 0 :
+		sprites.scale.x = 1
+	elif velocity.x < 0 :
+		sprites.scale.x = -1
+	
+	legAnimTree.set("parameters/Ground/blend_position", abs(velocity.x))
+	legAnimTree.set("parameters/Air/blend_position", velocity.y)
+	
+	bodyAnimTree.set("parameters/StateMachine/Ground/blend_position", abs(velocity.x))
+		
 
 # Save for later if we want to do draggables
 func _input(event):
@@ -113,13 +128,20 @@ func control_commands(delta: float):
 func throw(throwVelocity: Vector2) -> void:
 	velocity = throwVelocity
 	isThrown = true
+	bodyAnimTree.set("parameters/Attack/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+	
 
 func change_state(index: int):
 	pluckman_state = index
 
 func change_playerGrounded(state: bool):
 	playerGrounded = state
-	
+
+func _updateHP(dir : int):
+	super._updateHP(dir)
+	bodyAnimTree.set("parameters/Hit/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+	bodyAnimTree.set("parameters/Hit HP/blend_position", curHP)
+
 func _onDeath():
 	if player != null:
 		player.remove_pluckman(self)
