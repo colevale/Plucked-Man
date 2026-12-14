@@ -33,6 +33,11 @@ var clickPos: Vector2
 var clicked: bool = false
 var move: bool = false
 
+@onready var sprites : Node2D = $Sprites
+@onready var legAnimTree : AnimationTree = $Sprites/LegsAnimTree
+@onready var bodyAnimTree : AnimationTree = $Sprites/BodyAnimTree
+
+
 func _ready():
 	#Turns off physics collider and sets the target position to where it is on spawn
 	change_state(0)
@@ -53,6 +58,16 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 	
 	move_and_slide()
+	if velocity.x > 0 :
+		sprites.scale.x = 1
+	elif velocity.x < 0 :
+		sprites.scale.x = -1
+	
+	legAnimTree.set("parameters/Ground/blend_position", abs(velocity.x))
+	legAnimTree.set("parameters/Air/blend_position", velocity.y)
+	
+	bodyAnimTree.set("parameters/StateMachine/Ground/blend_position", abs(velocity.x))
+		
 
 # Save for later if we want to do draggables
 func _input(event):
@@ -84,7 +99,8 @@ func throwing_commands(delta: float):
 		isThrown = false # Changes throw bool
 		if velocity == Vector2.ZERO: # Sets back to idle when it stops moving // If we add a state for when it can be commanded should go here
 			change_state(3)
-			controlable = true
+			if PlayerPowerupVariables.pluckmanLeverInteraction:
+				controlable = true
 
 func control_commands(delta: float):
 	if controlable == true:
@@ -113,13 +129,20 @@ func control_commands(delta: float):
 func throw(throwVelocity: Vector2) -> void:
 	velocity = throwVelocity
 	isThrown = true
+	bodyAnimTree.set("parameters/Attack/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+	
 
 func change_state(index: int):
 	pluckman_state = index
 
 func change_playerGrounded(state: bool):
 	playerGrounded = state
-	
+
+func _updateHP(dir : int):
+	super._updateHP(dir)
+	bodyAnimTree.set("parameters/Hit/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+	bodyAnimTree.set("parameters/Hit HP/blend_position", curHP)
+
 func _onDeath():
 	if player != null:
 		player.remove_pluckman(self)
@@ -133,7 +156,7 @@ func remove_player():
 func _on_pickup_area_body_entered(body: Node2D) -> void:
 	# Checks if it's player (can probably be better than this)
 	if body.is_in_group("Player"):
-		if pluckman_state != State.FOLLOWING and body.pluckmanArray.size() < body.pluckmanAmount and player == null: # Checks if the pluckman not following and if the array is the right size (should probably change to a get variable)
+		if pluckman_state != State.FOLLOWING and body.addMorePluckman() and player == null: # Checks if the pluckman not following and if the array is the right size (should probably change to a get variable)
 			# Turns on physics collider, adds the pluckman, turns off pickup collider (a little redundant but can be changed later)
 			set_collision_layer_value(1, false)
 			player = body

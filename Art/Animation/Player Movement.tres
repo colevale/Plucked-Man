@@ -1,0 +1,64 @@
+[gd_resource type="AnimationNodeStateMachine" format=3 uid="uid://vywoo3bal4xt"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_50oc5"]
+animation = &"Air Neutral"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_u81n7"]
+animation = &"Air Fall"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8gkvh"]
+animation = &"Air Rise"
+
+[sub_resource type="AnimationNodeBlendSpace1D" id="AnimationNodeBlendSpace1D_t10jq"]
+value_label = "y_velocity"
+blend_mode = 1
+blend_point_0/node = SubResource("AnimationNodeAnimation_50oc5")
+blend_point_0/pos = 0.0
+blend_point_0/name = &"Air Neutral"
+blend_point_1/node = SubResource("AnimationNodeAnimation_u81n7")
+blend_point_1/pos = 1.0
+blend_point_1/name = &"Air Fall"
+blend_point_2/node = SubResource("AnimationNodeAnimation_8gkvh")
+blend_point_2/pos = -1.0
+blend_point_2/name = &"Air Rise"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_oj5b5"]
+animation = &"Idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ynp76"]
+animation = &"Run"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_50oc5"]
+advance_mode = 2
+advance_expression = "!velocity"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8gkvh"]
+advance_mode = 2
+advance_expression = "velocity"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_oj5b5"]
+advance_mode = 2
+advance_expression = "!velocity"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_eydqs"]
+advance_mode = 2
+advance_expression = "!is_on_floor()"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_lq4it"]
+advance_mode = 2
+advance_expression = "is_on_floor()"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ynp76"]
+advance_mode = 2
+advance_expression = "!is_on_floor()"
+
+[resource]
+states/Air/node = SubResource("AnimationNodeBlendSpace1D_t10jq")
+states/Air/position = Vector2(500.6, 82.46967)
+states/Idle/node = SubResource("AnimationNodeAnimation_oj5b5")
+states/Idle/position = Vector2(313.19998, 82.458244)
+states/Run/node = SubResource("AnimationNodeAnimation_ynp76")
+states/Run/position = Vector2(405.51996, 163.20001)
+states/Start/position = Vector2(127.19999, 100.32001)
+transitions = ["Start", "Idle", SubResource("AnimationNodeStateMachineTransition_50oc5"), "Idle", "Run", SubResource("AnimationNodeStateMachineTransition_8gkvh"), "Run", "Idle", SubResource("AnimationNodeStateMachineTransition_oj5b5"), "Idle", "Air", SubResource("AnimationNodeStateMachineTransition_eydqs"), "Air", "Idle", SubResource("AnimationNodeStateMachineTransition_lq4it"), "Run", "Air", SubResource("AnimationNodeStateMachineTransition_ynp76")]
+graph_offset = Vector2(-69, 24)

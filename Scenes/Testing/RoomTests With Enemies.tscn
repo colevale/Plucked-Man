@@ -15,6 +15,8 @@
 [ext_resource type="PackedScene" uid="uid://br5ujcjm6x6v5" path="res://Scenes/Enemies/Tankle.tscn" id="11_onw18"]
 [ext_resource type="PackedScene" uid="uid://d06ef46xjkix6" path="res://Scenes/Enemies/Grabber.tscn" id="12_lovgm"]
 [ext_resource type="PackedScene" uid="uid://c174nq0003hbp" path="res://Scenes/Enemies/Scrubot.tscn" id="13_ln2b3"]
+[ext_resource type="PackedScene" uid="uid://cuiavf76qcksy" path="res://Scenes/Level Objects/Key Card.tscn" id="16_g87sg"]
+[ext_resource type="PackedScene" uid="uid://q7yj6w6lamrn" path="res://Scenes/Level Objects/Power Up.tscn" id="17_dyub4"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_4ayqm"]
 texture = ExtResource("3_onw18")
@@ -116,7 +118,6 @@ player = NodePath("../Player")
 [node name="Player" parent="." unique_id=860349107 node_paths=PackedStringArray("camera") instance=ExtResource("2_f6tis")]
 position = Vector2(0, -100)
 camera = NodePath("../FollowCamera")
-max_jumps = 2
 
 [node name="Rooms" type="Node" parent="." unique_id=218290953]
 
@@ -181,6 +182,7 @@ position = Vector2(-16, -288)
 barrier = NodePath("../Barrier")
 
 [node name="Room1Area" type="Area2D" parent="Rooms/Room1" unique_id=1352159790]
+visible = false
 collision_layer = 2
 collision_mask = 0
 
@@ -235,24 +237,31 @@ level_scene = NodePath("..")
 camera = NodePath("../../../FollowCamera")
 spawned_obj = NodePath("../../../Player")
 
-[node name="Fline Mine" parent="." unique_id=118655659 groups=["Enemy"] instance=ExtResource("10_f6tis")]
+[node name="Fline Mine" parent="." unique_id=118655659 instance=ExtResource("10_f6tis")]
 position = Vector2(93, -103)
 floor_block_on_wall = true
 idleSpeed = 4.0
 velocityDecayMult = 0.5
 attackSpeed = 100.0
 
-[node name="Tankle" parent="." unique_id=1365352674 groups=["Enemy"] instance=ExtResource("11_onw18")]
+[node name="Tankle" parent="." unique_id=1365352674 instance=ExtResource("11_onw18")]
 position = Vector2(-78, -319)
 floor_block_on_wall = true
 
-[node name="Grabber" parent="." unique_id=716182831 groups=["Enemy"] instance=ExtResource("12_lovgm")]
+[node name="Grabber" parent="." unique_id=716182831 instance=ExtResource("12_lovgm")]
 position = Vector2(-13, -257)
 floor_block_on_wall = true
 walkSpeed = 20.0
-turnOnMinion = true
 
-[node name="Scrubot" parent="." unique_id=1591534441 groups=["Enemy"] instance=ExtResource("13_ln2b3")]
+[node name="Scrubot" parent="." unique_id=1591534441 instance=ExtResource("13_ln2b3")]
 position = Vector2(213, 24)
 walkSpeed = 50.0
 attackSpeed = 2.5
+
+[node name="KeyCard" parent="." unique_id=987449426 node_paths=PackedStringArray("barrier") instance=ExtResource("16_g87sg")]
+position = Vector2(-103, -138)
+barrier = NodePath("../Rooms/Room1/ButtonsAndBarriers/Barrier")
+
+[node name="PowerUp" parent="." unique_id=1342706122 instance=ExtResource("17_dyub4")]
+position = Vector2(-60, -149)
+amount = 2
