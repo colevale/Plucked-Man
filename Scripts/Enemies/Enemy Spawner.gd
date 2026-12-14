@@ -9,7 +9,7 @@ var spawnerRoom: TileMapLayer
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	spawnerRoom = self.get_parent()
+	spawnerRoom = self.get_parent().get_parent()
 	spawn_object()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
