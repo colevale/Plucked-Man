@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://cuiavf76qcksy"]
+
+[ext_resource type="Script" uid="uid://clui01ydyver8" path="res://Scripts/Level Objects/Key Card.gd" id="1_ei0q1"]
+[ext_resource type="Texture2D" uid="uid://64cbohspekut" path="res://Art/Sprites/Placeholders/Crate.png" id="2_x7oy0"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_h1fyv"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_x7oy0")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ac3uq"]
+size = Vector2(32, 32)
+
+[node name="KeyCard" type="Area2D" unique_id=987449426]
+collision_mask = 2048
+script = ExtResource("1_ei0q1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=292811297]
+sprite_frames = SubResource("SpriteFrames_h1fyv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2027217146]
+shape = SubResource("RectangleShape2D_ac3uq")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -84,7 +84,8 @@ func throwing_commands(delta: float):
 		isThrown = false # Changes throw bool
 		if velocity == Vector2.ZERO: # Sets back to idle when it stops moving // If we add a state for when it can be commanded should go here
 			change_state(3)
-			controlable = true
+			if PlayerPowerupVariables.pluckmanLeverInteraction:
+				controlable = true
 
 func control_commands(delta: float):
 	if controlable == true:
@@ -133,7 +134,7 @@ func remove_player():
 func _on_pickup_area_body_entered(body: Node2D) -> void:
 	# Checks if it's player (can probably be better than this)
 	if body.is_in_group("Player"):
-		if pluckman_state != State.FOLLOWING and body.pluckmanArray.size() < 3: # Checks if the pluckman not following and if the array is the right size (should probably change to a get variable)
+		if pluckman_state != State.FOLLOWING and body.addMorePluckman(): # Checks if the pluckman not following and if the array is the right size (should probably change to a get variable)
 			# Turns on physics collider, adds the pluckman, turns off pickup collider (a little redundant but can be changed later)
 			set_collision_layer_value(1, false)
 			player = body
