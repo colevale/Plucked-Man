@@ -16,7 +16,6 @@ const JUMP_VELOCITY = -400.0
 @export var curr_spawn: Marker2D
 
 #Player Variables
-@export var max_jumps: int = 1
 var jumps_used: int = 0
 
 var heldPluckman: Node2D
@@ -24,7 +23,6 @@ var holdingPluckman: bool = false
 var facingDirection: int = 1 #1 or -1 depending on direction
 
 # Pluckman Variables
-@export var pluckmanAmount: int = 3
 @export var spacing: int = 15
 @export var throw_speed: float = 400.0
 @export var throw_angle: float = -40.0
@@ -34,6 +32,7 @@ var pluckmanArray: Array[Node2D] = [] # Pluckman Node array
 var thrownPluckmen: Array[Node2D] = []
 
 var removeLock: bool = false
+var pluckmanLeverInteraction: bool
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
@@ -51,7 +50,7 @@ func _physics_process(delta: float) -> void:
 			jumps_used += 1
 			set_collision_mask_value(5, true)
 		else:
-			if jumps_used < max_jumps:
+			if jumps_used < PlayerPowerupVariables.max_jumps:
 				velocity.y = JUMP_VELOCITY
 				jumps_used += 1
 			set_collision_mask_value(5, true)
@@ -144,7 +143,7 @@ func add_pluckman(newPluckman: Node2D) -> void:
 	
 func remove_pluckman(pluckmanToRemove: Node2D) -> void:
 	removeLock = true
-	for i in range(pluckmanAmount):
+	for i in range(PlayerPowerupVariables.pluckmanAmount):
 		if pluckmanArray.size() > 0 and pluckmanToRemove == pluckmanArray[i]:
 			pluckmanArray.remove_at(i)
 			print("found pluckman")
@@ -157,7 +156,7 @@ func remove_pluckman(pluckmanToRemove: Node2D) -> void:
 
 func addMorePluckman():
 	var currentPluckmenHeld = pluckmanArray.size() + thrownPluckmen.size()
-	if currentPluckmenHeld < pluckmanAmount:
+	if currentPluckmenHeld < PlayerPowerupVariables.pluckmanAmount:
 		return true
 	else:
 		return false
