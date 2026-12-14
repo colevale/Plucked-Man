@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://bktkttrso8kn6"]
+
+[ext_resource type="Script" uid="uid://4xrnjbqg8oua" path="res://Scripts/Level Objects/Boss Platform.gd" id="1_jbbvs"]
+[ext_resource type="Texture2D" uid="uid://mkpj13kjh42s" path="res://Art/Sprites/Tiles/Floating Platforms.png" id="2_jbbvs"]
+
+[sub_resource type="Animation" id="Animation_a2ebt"]
+resource_name = "Flying Platform Thruster"
+length = 4.0
+loop_mode = 1
+step = 1.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Fire:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3, 4),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.6156863), Color(0.76862746, 0.6901961, 0.8352941, 0.78431374), Color(1, 1, 1, 0.4509804), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_tsp8f"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Fire:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dftj0"]
+_data = {
+&"Flying Platform Thruster": SubResource("Animation_a2ebt"),
+&"RESET": SubResource("Animation_tsp8f")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(128, 16)
+
+[node name="BossPlatform" type="AnimatableBody2D" unique_id=576186740]
+scale = Vector2(2, 2)
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("1_jbbvs")
+
+[node name="Sprites" type="Node2D" parent="." unique_id=1516559331]
+
+[node name="Plat 1" type="Sprite2D" parent="Sprites" unique_id=1173092152]
+position = Vector2(-48, 8)
+texture = ExtResource("2_jbbvs")
+hframes = 5
+vframes = 2
+
+[node name="Plat 2" type="Sprite2D" parent="Sprites" unique_id=361082848]
+position = Vector2(-16, 8)
+texture = ExtResource("2_jbbvs")
+hframes = 5
+vframes = 2
+frame = 1
+
+[node name="Plat 3" type="Sprite2D" parent="Sprites" unique_id=370725031]
+position = Vector2(16, 8)
+texture = ExtResource("2_jbbvs")
+hframes = 5
+vframes = 2
+frame = 3
+
+[node name="Plat 4" type="Sprite2D" parent="Sprites" unique_id=1053303547]
+position = Vector2(48, 8)
+texture = ExtResource("2_jbbvs")
+hframes = 5
+vframes = 2
+frame = 4
+
+[node name="Thruster" type="Node2D" parent="Sprites" unique_id=857879981]
+
+[node name="Base" type="Sprite2D" parent="Sprites/Thruster" unique_id=1583542287]
+position = Vector2(0, 8)
+texture = ExtResource("2_jbbvs")
+hframes = 5
+vframes = 2
+frame = 6
+
+[node name="Fire" type="Sprite2D" parent="Sprites/Thruster" unique_id=1684691420]
+position = Vector2(0, 8)
+texture = ExtResource("2_jbbvs")
+hframes = 5
+vframes = 2
+frame = 8
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Sprites/Thruster" unique_id=1548320106]
+libraries/ = SubResource("AnimationLibrary_dftj0")
+autoplay = &"Flying Platform Thruster"
+speed_scale = 2.7
+
+[node name="Collision" type="CollisionShape2D" parent="." unique_id=1242696761]
+shape = SubResource("RectangleShape2D_g4v7s")

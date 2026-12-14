@@ -11,7 +11,7 @@ var spawnerRoom: TileMapLayer
 var spawner_active = false
 
 func _ready() -> void:
-	spawnerRoom = self.get_parent()
+	spawnerRoom = self.get_parent().get_parent()
 
 func _process(delta: float) -> void:
 	if spawned_obj == null:

@@ -1,0 +1,312 @@
+[gd_scene format=3 uid="uid://ix088eq7ber1"]
+
+[ext_resource type="Script" uid="uid://cb7lj13vtl3s0" path="res://Scripts/Enemies/Spider Boss.gd" id="1_86mhd"]
+[ext_resource type="Texture2D" uid="uid://djehjuyak2onc" path="res://Art/Sprites/Placeholders/Spider Boss.png" id="1_mpsph"]
+[ext_resource type="Texture2D" uid="uid://c4wtpwch5k1sn" path="res://Art/Sprites/Enemies/Spider Boss.png" id="2_tupbm"]
+[ext_resource type="PackedScene" uid="uid://bhoh73ra8c724" path="res://Scenes/Enemies/Explosion.tscn" id="5_niyjl"]
+[ext_resource type="PackedScene" uid="uid://b7uljqv88ujio" path="res://Scenes/Enemies/Boss/Boss Leg.tscn" id="6_b3ilf"]
+
+[sub_resource type="Animation" id="Animation_bjtno"]
+resource_name = "Death"
+length = 6.0
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 6),
+"transitions": PackedFloat32Array(2.0705302, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0, 0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Parts:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.39999998, 0.6, 0.8, 1, 1.2, 1.4, 1.5999999, 1.8, 2, 2.1999998, 2.3999999, 2.6, 2.8, 3, 3.1999998, 3.3999999, 3.6, 3.7999997, 3.9999998, 4.2, 4.3999996, 4.6, 4.7999997, 5, 5.2, 5.3999996, 5.5999994, 5.8, 6, 6.2000003, 6.4, 6.6000004, 6.8, 7, 7.2),
+"transitions": PackedFloat32Array(1000000, 1000000, 1000000, 1000000, 1000000, 1000000, 1000000, 1000000, 1000000, 1000000, 1000000, 1000000, 1000000, 1000000, 1000000, 1000000, 1000000, 1000000, 1000000, 1000000, 1000000, 1000000, 1000000, 1000000, 1000000, 1000000, 1000000, 1000000, 1000000, 1000000, 1000000, 1000000, 1000000, 1000000, 1000000, 1000000, 1000000),
+"update": 0,
+"values": [Vector2(-1, 0), Vector2(1, 0), Vector2(-1, 0), Vector2(1, 0), Vector2(-1, 0), Vector2(2, 0), Vector2(-2, 0), Vector2(2, 0), Vector2(-2, 0), Vector2(2, 0), Vector2(-2, 0), Vector2(2, 0), Vector2(-2, 0), Vector2(2, 0), Vector2(-2, 0), Vector2(2, 0), Vector2(-2, 0), Vector2(2, 0), Vector2(-2, 0), Vector2(2, 0), Vector2(-2, 0), Vector2(2, 0), Vector2(-2, 0), Vector2(2, 0), Vector2(-2, 0), Vector2(2, 0), Vector2(-2, 0), Vector2(2, 0), Vector2(-2, 0), Vector2(2, 0), Vector2(-2, 0), Vector2(2, 0), Vector2(-2, 0), Vector2(2, 0), Vector2(-2, 0), Vector2(2, 0), Vector2(-2, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_tupbm"]
+resource_name = "Intro"
+length = 5.0
+step = 1.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Parts:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3, 5),
+"transitions": PackedFloat32Array(2.0705314, 0.46651652, 0.46651652, 0.46651652, 1),
+"update": 0,
+"values": [Vector2(0, 80), Vector2(0, 80), Vector2(0, 80), Vector2(0, 60), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Parts/Sprites/Cover:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3, 5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -35), Vector2(0, -8), Vector2(0, -8), Vector2(0, -8), Vector2(0, -8)]
+}
+
+[sub_resource type="Animation" id="Animation_86mhd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Parts:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Parts/Sprites/Cover:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -8)]
+}
+
+[sub_resource type="Animation" id="Animation_b3ilf"]
+resource_name = "Start"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Parts:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 80)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Parts/Sprites/Cover:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -35)]
+}
+
+[sub_resource type="Animation" id="Animation_niyjl"]
+resource_name = "Start Pos"
+step = 1.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Parts:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 66), Vector2(0, 66)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_niyjl"]
+_data = {
+&"Death": SubResource("Animation_bjtno"),
+&"Intro": SubResource("Animation_tupbm"),
+&"RESET": SubResource("Animation_86mhd"),
+&"Start": SubResource("Animation_b3ilf"),
+&"Start Pos": SubResource("Animation_niyjl")
+}
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g4v7s"]
+radius = 15.0
+height = 54.000004
+
+[node name="SpiderBoss" type="Node2D" unique_id=1449670284]
+script = ExtResource("1_86mhd")
+projectileScene = "res://Scenes/Enemies/Boss/Homing Projectile.tscn"
+
+[node name="Rays" type="Node2D" parent="." unique_id=104437]
+position = Vector2(0, -39)
+
+[node name="Right Ray" type="RayCast2D" parent="Rays" unique_id=610210059]
+target_position = Vector2(150, 0)
+
+[node name="Left Ray" type="RayCast2D" parent="Rays" unique_id=584816319]
+target_position = Vector2(-150, 0)
+
+[node name="Body Anims" type="AnimationPlayer" parent="." unique_id=628389068]
+libraries/ = SubResource("AnimationLibrary_niyjl")
+autoplay = &"Start"
+
+[node name="Parts" type="Node2D" parent="." unique_id=1186197090]
+
+[node name="Sprites" type="Node2D" parent="Parts" unique_id=1316765621]
+position = Vector2(0, -39)
+
+[node name="Cover" type="Sprite2D" parent="Parts/Sprites" unique_id=1999365997]
+position = Vector2(0, -8)
+texture = ExtResource("2_tupbm")
+vframes = 2
+
+[node name="Cover Hitbox" type="Area2D" parent="Parts/Sprites/Cover" unique_id=968310243]
+position = Vector2(0, 48)
+collision_mask = 9
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Parts/Sprites/Cover/Cover Hitbox" unique_id=349450829]
+position = Vector2(0, -65)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_g4v7s")
+
+[node name="Item" type="Sprite2D" parent="Parts/Sprites" unique_id=1746087159]
+visible = false
+texture = ExtResource("1_mpsph")
+vframes = 6
+frame = 2
+
+[node name="Body" type="Sprite2D" parent="Parts/Sprites" unique_id=1590898377]
+position = Vector2(0, -8)
+texture = ExtResource("2_tupbm")
+vframes = 2
+frame = 1
+
+[node name="Cannon 1" type="Node2D" parent="Parts/Sprites" unique_id=684198204]
+position = Vector2(-52, -20)
+
+[node name="Cannon 2" type="Node2D" parent="Parts/Sprites" unique_id=382402647]
+position = Vector2(52, -20)
+
+[node name="Legs" type="Node2D" parent="Parts" unique_id=1538444225]
+
+[node name="Boss Leg" parent="Parts/Legs" unique_id=1511280140 instance=ExtResource("6_b3ilf")]
+position = Vector2(45, -46)
+
+[node name="Bezier Grav Point" type="Node2D" parent="Parts/Legs/Boss Leg" unique_id=1863234543]
+position = Vector2(25, 15)
+
+[node name="Boss Leg2" parent="Parts/Legs" unique_id=1159944507 instance=ExtResource("6_b3ilf")]
+z_index = -1
+position = Vector2(38, -38)
+target_position = Vector2(20, 100)
+tOffset = 4.0
+
+[node name="Bezier Grav Point" type="Node2D" parent="Parts/Legs/Boss Leg2" unique_id=1088221655]
+position = Vector2(35, -5)
+
+[node name="Boss Leg3" parent="Parts/Legs" unique_id=70430044 instance=ExtResource("6_b3ilf")]
+z_index = -2
+position = Vector2(26, -35)
+target_position = Vector2(-15, 100)
+tOffset = 3.0
+
+[node name="Bezier Grav Point" type="Node2D" parent="Parts/Legs/Boss Leg3" unique_id=1735990921]
+position = Vector2(40, -3)
+
+[node name="Boss Leg4" parent="Parts/Legs" unique_id=1069176813 instance=ExtResource("6_b3ilf")]
+z_index = -2
+position = Vector2(-26, -35)
+target_position = Vector2(15, 100)
+tOffset = 2.0
+
+[node name="Bezier Grav Point" type="Node2D" parent="Parts/Legs/Boss Leg4" unique_id=694345161]
+position = Vector2(-40, -3)
+
+[node name="Boss Leg5" parent="Parts/Legs" unique_id=1579553467 instance=ExtResource("6_b3ilf")]
+z_index = -1
+position = Vector2(-38, -38)
+target_position = Vector2(-20, 100)
+tOffset = 1.0
+
+[node name="Bezier Grav Point" type="Node2D" parent="Parts/Legs/Boss Leg5" unique_id=1383271]
+position = Vector2(-35, -5)
+
+[node name="Boss Leg6" parent="Parts/Legs" unique_id=1795650466 instance=ExtResource("6_b3ilf")]
+position = Vector2(-45, -46)
+target_position = Vector2(-40, 100)
+tOffset = 5.0
+
+[node name="Bezier Grav Point" type="Node2D" parent="Parts/Legs/Boss Leg6" unique_id=1993394714]
+position = Vector2(-25, 15)
+
+[node name="Explosions" type="Node2D" parent="Parts" unique_id=2147328666]
+
+[node name="Explosion" parent="Parts/Explosions" unique_id=2024280254 instance=ExtResource("5_niyjl")]
+position = Vector2(0, -45)
+animSpeed = 4.0
+whichSplosion = 3
+numSplosions = 10
+randomPositionRange = Vector2(60, 20)
+
+[node name="Explosion2" parent="Parts/Explosions" unique_id=184916518 instance=ExtResource("5_niyjl")]
+position = Vector2(0, -45)
+animSpeed = 4.0
+whichSplosion = 3
+numSplosions = 10
+randomPositionRange = Vector2(60, 20)
+delayTime = 0.125
+
+[node name="Explosion3" parent="Parts/Explosions" unique_id=303194154 instance=ExtResource("5_niyjl")]
+position = Vector2(0, -45)
+animSpeed = 4.0
+whichSplosion = 3
+numSplosions = 10
+randomPositionRange = Vector2(60, 20)
+delayTime = 0.25
+
+[node name="Explosion4" parent="Parts/Explosions" unique_id=1256374736 instance=ExtResource("5_niyjl")]
+position = Vector2(0, -45)
+animSpeed = 4.0
+whichSplosion = 3
+numSplosions = 10
+randomPositionRange = Vector2(60, 20)
+delayTime = 0.375
+
+[node name="Hitbox" type="Area2D" parent="Parts" unique_id=1937567626]
+collision_layer = 0
+collision_mask = 6281
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Parts/Hitbox" unique_id=1299370474]
+position = Vector2(0, -45)
+build_mode = 1
+polygon = PackedVector2Array(0, -8, -48, -21, -58, -8, -36, 21, 0, 11, 36, 21, 58, -8, 48, -21)
+
+[connection signal="body_entered" from="Parts/Sprites/Cover/Cover Hitbox" to="." method="_on_cover_hitbox_body_entered"]
+[connection signal="body_entered" from="Parts/Hitbox" to="." method="_on_hitbox_body_entered"]

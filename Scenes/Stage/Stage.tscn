@@ -1,0 +1,1604 @@
+[gd_scene format=4 uid="uid://wtecctfxe1q6"]
+
+[ext_resource type="PackedScene" uid="uid://kc584722235l" path="res://Scenes/Player Objects/Follow Camera.tscn" id="1_2s2j5"]
+[ext_resource type="Texture2D" uid="uid://b6fh5wf78njth" path="res://Art/Sprites/Tiles/Tile 2.png" id="1_bamgi"]
+[ext_resource type="Texture2D" uid="uid://bpek65jw7rcp3" path="res://Art/Sprites/Tiles/Tile 3.png" id="2_gtxj1"]
+[ext_resource type="PackedScene" uid="uid://cclg2aqoigr26" path="res://Scenes/Player Objects/Player.tscn" id="2_jptyp"]
+[ext_resource type="Texture2D" uid="uid://behig4ywdgxra" path="res://Art/Sprites/Tiles/Tile 1.png" id="3_sqlok"]
+[ext_resource type="PackedScene" uid="uid://cdj2whrd01lol" path="res://Scenes/Level Objects/Player Spawner.tscn" id="4_gtxj1"]
+[ext_resource type="PackedScene" uid="uid://cc7quy4p36hry" path="res://Scenes/Level Objects/Pluckman Spawner.tscn" id="6_7nmd1"]
+[ext_resource type="PackedScene" uid="uid://b5msxrojcfplj" path="res://Scenes/Level Objects/Barrier.tscn" id="8_t88q6"]
+[ext_resource type="PackedScene" uid="uid://cy31bsfpf6uhl" path="res://Scenes/Level Objects/Button.tscn" id="9_2erbf"]
+[ext_resource type="PackedScene" uid="uid://c0gb8pqjax772" path="res://Scenes/Level Objects/Platform.tscn" id="10_jptyp"]
+[ext_resource type="PackedScene" uid="uid://bp14tv1jqivov" path="res://Scenes/Enemies/Fline Mine.tscn" id="11_7nmd1"]
+[ext_resource type="PackedScene" uid="uid://c174nq0003hbp" path="res://Scenes/Enemies/Scrubot.tscn" id="11_jpob3"]
+[ext_resource type="PackedScene" uid="uid://d06ef46xjkix6" path="res://Scenes/Enemies/Grabber.tscn" id="12_2erbf"]
+[ext_resource type="PackedScene" uid="uid://br5ujcjm6x6v5" path="res://Scenes/Enemies/Tankle.tscn" id="13_jpob3"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8c4cd"]
+texture = ExtResource("1_bamgi")
+0:0/size_in_atlas = Vector2i(2, 2)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_gusuq"]
+texture = ExtResource("2_gtxj1")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
+[sub_resource type="TileSet" id="TileSet_g4v7s"]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_8c4cd")
+sources/1 = SubResource("TileSetAtlasSource_gusuq")
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_l8wo6"]
+texture = ExtResource("3_sqlok")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_yf5fn"]
+tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetAtlasSource_l8wo6")
+
+[node name="Level" type="Node2D" unique_id=159042618]
+
+[node name="Player" parent="." unique_id=860349107 node_paths=PackedStringArray("camera") instance=ExtResource("2_jptyp")]
+position = Vector2(2396, 840)
+camera = NodePath("../FollowCamera")
+
+[node name="FollowCamera" parent="." unique_id=672479724 node_paths=PackedStringArray("room", "player") instance=ExtResource("1_2s2j5")]
+position = Vector2(2399, 827)
+room = NodePath("../Sections/Tutorial/Rooms/Room2")
+player = NodePath("../Player")
+
+[node name="Sections" type="Node" parent="." unique_id=1337151681]
+
+[node name="Main Hub" type="Node" parent="Sections" unique_id=214152316]
+
+[node name="Rooms" type="Node" parent="Sections/Main Hub" unique_id=1049253580]
+
+[node name="Room1" type="TileMapLayer" parent="Sections/Main Hub/Rooms" unique_id=406786312]
+position = Vector2(1152, 0)
+tile_map_data = PackedByteArray("AAD///r/AQAAAAAAAAAAAPr/AQAAAAAAAAABAPr/AQAAAAAAAAACAPr/AQAAAAAAAAADAPr/AQAAAAAAAAAEAPr/AQAAAAAAAAAFAPr/AQAAAAAAAAAGAPr/AQAAAAAAAAAHAPr/AQAAAAAAAAAIAPr/AQAAAAAAAAAJAPr/AQAAAAAAAAAKAPr/AQAAAAAAAAALAPr/AQAAAAAAAAAMAPr/AQAAAAAAAAANAPr/AQAAAAAAAAAOAPr/AQAAAAAAAAAPAPr/AQAAAAAAAAAQAPr/AQAAAAAAAAAQAPv/AQAAAAAAAAAQAPz/AQAAAAAAAAAQAP3/AQAAAAAAAAAQAP7/AQAAAAAAAAAQAAEAAQAAAAAAAAAPAAEAAQAAAAAAAAAOAAEAAQAAAAAAAAANAAEAAQAAAAAAAAAMAAEAAQAAAAAAAAALAAEAAQAAAAAAAAAKAAEAAQAAAAAAAAAJAAEAAQAAAAAAAAAIAAEAAQAAAAAAAAAHAAEAAQAAAAAAAAAGAAEAAQAAAAAAAAAFAAEAAQAAAAAAAAAEAAEAAQAAAAAAAAADAAEAAQAAAAAAAAACAAEAAQAAAAAAAAABAAEAAQAAAAAAAAAAAAEAAQAAAAAAAAD//wEAAQAAAAAAAAD+/wEAAQAAAAAAAAD///n/AQAAAAAAAAD///j/AQAAAAAAAAD///f/AQAAAAAAAAD///b/AQAAAAAAAAD+//b/AQAAAAAAAAD9//b/AQAAAAAAAAD8//b/AQAAAAAAAAD7//b/AQAAAAAAAAD6//b/AQAAAAAAAAD5//b/AQAAAAAAAAD4//b/AQAAAAAAAAD3//b/AQAAAAAAAAD3/wEAAQAAAAAAAAD4/wEAAQAAAAAAAAD5/wEAAQAAAAAAAAD6/wEAAQAAAAAAAAD7/wEAAQAAAAAAAAD8/wEAAQAAAAAAAAD9/wEAAQAAAAAAAAD2/wEAAQAAAAAAAAD2//7/AQAAAAAAAAD2//3/AQAAAAAAAAD2//z/AQAAAAAAAAD2//v/AQAAAAAAAAD2//j/AQAAAAAAAAD2//f/AQAAAAAAAAD2//b/AQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Main Hub/Rooms/Room1" unique_id=841450156]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Main Hub/Rooms/Room1" unique_id=2077344294]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Main Hub/Rooms/Room1/RoomArea" unique_id=963028298]
+polygon = PackedVector2Array(-320, -160, -320, -224, -288, -224, -288, -288, -32, -288, -32, -160, 512, -160, 512, -32, 528, -32, 528, 32, -288, 32, -288, -160)
+
+[node name="Platforms" type="Node" parent="Sections/Main Hub/Rooms/Room1" unique_id=702645091]
+
+[node name="Spawners" type="Node" parent="Sections/Main Hub/Rooms/Room1" unique_id=93704608]
+
+[node name="Enemies" type="Node" parent="Sections/Main Hub/Rooms/Room1" unique_id=1993813683]
+
+[node name="Room2" type="TileMapLayer" parent="Sections/Main Hub/Rooms" unique_id=2059073086]
+position = Vector2(576, -224)
+tile_map_data = PackedByteArray("AAAHAAIAAQAAAAAAAAAGAAIAAQAAAAAAAAAFAAIAAQAAAAAAAAAEAAIAAQAAAAAAAAADAAIAAQAAAAAAAAACAAIAAQAAAAAAAAABAAIAAQAAAAAAAAAAAAIAAQAAAAAAAAD//wIAAQAAAAAAAAD+/wIAAQAAAAAAAAD9/wIAAQAAAAAAAAD8/wIAAQAAAAAAAAD7/wIAAQAAAAAAAAD6/wIAAQAAAAAAAAD5/wIAAQAAAAAAAAD4/wIAAQAAAAAAAAD3/wIAAQAAAAAAAAD2/wIAAQAAAAAAAAD1/wIAAQAAAAAAAAD0/wIAAQAAAAAAAAAHAP//AQAAAAAAAAAGAP//AQAAAAAAAAAFAP//AQAAAAAAAAAEAP//AQAAAAAAAAADAP//AQAAAAAAAAADAP7/AQAAAAAAAAADAP3/AQAAAAAAAAADAPz/AQAAAAAAAAADAPv/AQAAAAAAAAADAPr/AQAAAAAAAAADAPn/AQAAAAAAAAD8////AQAAAAAAAAD8//7/AQAAAAAAAAD8//3/AQAAAAAAAAD8//z/AQAAAAAAAAD8//v/AQAAAAAAAAD8//r/AQAAAAAAAAD8//n/AQAAAAAAAAD0////AQAAAAAAAAD1////AQAAAAAAAAD2////AQAAAAAAAAD3////AQAAAAAAAAD4////AQAAAAAAAAD5////AQAAAAAAAAD6////AQAAAAAAAAD7////AQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Main Hub/Rooms/Room2" unique_id=977348835]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Main Hub/Rooms/Room2" unique_id=785199986]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Main Hub/Rooms/Room2/RoomArea" unique_id=457672784]
+polygon = PackedVector2Array(224, 0, 224, 64, -352, 64, -352, 0, -96, 0, -96, -192, 96, -192, 96, 0)
+
+[node name="Platforms" type="Node" parent="Sections/Main Hub/Rooms/Room2" unique_id=1005473589]
+
+[node name="Spawners" type="Node" parent="Sections/Main Hub/Rooms/Room2" unique_id=96284150]
+
+[node name="Enemies" type="Node" parent="Sections/Main Hub/Rooms/Room2" unique_id=1810952822]
+
+[node name="Room3" type="TileMapLayer" parent="Sections/Main Hub/Rooms" unique_id=1241733015]
+tile_map_data = PackedByteArray("AAAFAPv/AQAAAAAAAAAFAPz/AQAAAAAAAAAFAP3/AQAAAAAAAAAFAP7/AQAAAAAAAAAFAAEAAQAAAAAAAAAEAAEAAQAAAAAAAAAEAAIAAQAAAAAAAAADAAIAAQAAAAAAAAACAAIAAQAAAAAAAAABAAIAAQAAAAAAAAAAAAIAAQAAAAAAAAD//wIAAQAAAAAAAAD+/wIAAQAAAAAAAAD9/wIAAQAAAAAAAAD8/wIAAQAAAAAAAAD7/wIAAQAAAAAAAAD6/wIAAQAAAAAAAAD5/wIAAQAAAAAAAAD4/wIAAQAAAAAAAAD3/wIAAQAAAAAAAAD2/wIAAQAAAAAAAAD1/wIAAQAAAAAAAAAFAPj/AQAAAAAAAAAEAPj/AQAAAAAAAAADAPj/AQAAAAAAAAACAPj/AQAAAAAAAAABAPj/AQAAAAAAAAAAAPj/AQAAAAAAAAD///j/AQAAAAAAAAD+//j/AQAAAAAAAAD9//j/AQAAAAAAAAD9//n/AQAAAAAAAAD9//r/AQAAAAAAAAD9//v/AQAAAAAAAAD8//v/AQAAAAAAAAD7//v/AQAAAAAAAAD6//v/AQAAAAAAAAD5//v/AQAAAAAAAAD4//v/AQAAAAAAAAD3//v/AQAAAAAAAAD2//v/AQAAAAAAAAD1//v/AQAAAAAAAAD0/wIAAQAAAAAAAADz/wIAAAAAAAAAAADy/wIAAAAAAAAAAADx/wIAAQAAAAAAAADw/wIAAQAAAAAAAADv/wIAAQAAAAAAAADu/wIAAQAAAAAAAADt/wIAAQAAAAAAAADs/wIAAQAAAAAAAAD0//v/AQAAAAAAAADz//v/AQAAAAAAAADy//v/AQAAAAAAAADy//r/AQAAAAAAAADy//n/AQAAAAAAAADy//j/AQAAAAAAAADy//f/AQAAAAAAAADy//b/AQAAAAAAAADr/wIAAQAAAAAAAADq/wIAAQAAAAAAAADp/wIAAQAAAAAAAADo/wIAAQAAAAAAAADo/wEAAQAAAAAAAADo/wAAAQAAAAAAAADo////AQAAAAAAAADp/wAAAQAAAAAAAADp/wEAAQAAAAAAAADq/wEAAQAAAAAAAADn//7/AQAAAAAAAADn////AQAAAAAAAADn/wAAAQAAAAAAAADn/wEAAQAAAAAAAADn/wIAAQAAAAAAAADm//3/AQAAAAAAAADm//7/AQAAAAAAAADm////AQAAAAAAAADm/wAAAQAAAAAAAADm/wEAAQAAAAAAAADm/wIAAQAAAAAAAADz//b/AQAAAAAAAADz//P/AQAAAAAAAADy//P/AQAAAAAAAADy//L/AQAAAAAAAADy//H/AQAAAAAAAADy//D/AQAAAAAAAADx//D/AQAAAAAAAADw//D/AQAAAAAAAADv//D/AQAAAAAAAADu//D/AQAAAAAAAADt//D/AQAAAAAAAADs//D/AQAAAAAAAADr//D/AQAAAAAAAADq//D/AQAAAAAAAADp//D/AQAAAAAAAADo//D/AQAAAAAAAADn//D/AQAAAAAAAADm//D/AQAAAAAAAADm//H/AQAAAAAAAADm//L/AQAAAAAAAADm//P/AQAAAAAAAADm//T/AQAAAAAAAADm//X/AQAAAAAAAADm//b/AQAAAAAAAADm//f/AQAAAAAAAADm//j/AQAAAAAAAADm//n/AQAAAAAAAADm//r/AQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Main Hub/Rooms/Room3" unique_id=483356966]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Main Hub/Rooms/Room3" unique_id=1556373933]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Main Hub/Rooms/Room3/RoomArea" unique_id=1853721692]
+polygon = PackedVector2Array(192, -224, 192, -160, 160, -160, 160, -33, 160, 32, 128, 32, 128, 64, -672, 64, -832, -96, -832, -160, -800, -160, -799, -480, -448, -480, -448, -384, -430, -384, -430, -320, -449, -320, -448, -128, -64, -128, -64, -224)
+
+[node name="Platforms" type="Node" parent="Sections/Main Hub/Rooms/Room3" unique_id=564519777]
+
+[node name="Spawners" type="Node" parent="Sections/Main Hub/Rooms/Room3" unique_id=864019520]
+
+[node name="Enemies" type="Node" parent="Sections/Main Hub/Rooms/Room3" unique_id=857253181]
+
+[node name="Barriers + Buttons" type="Node" parent="Sections/Main Hub/Rooms/Room3" unique_id=625236148]
+
+[node name="Barrier" parent="Sections/Main Hub/Rooms/Room3/Barriers + Buttons" unique_id=2019439973 instance=ExtResource("8_t88q6")]
+position = Vector2(-448, -352)
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAAAAP//AAAAAAAAAAA=")
+
+[node name="Room4" type="TileMapLayer" parent="Sections/Main Hub/Rooms" unique_id=206805565]
+position = Vector2(-1152, -256)
+tile_map_data = PackedByteArray("AAAJAAUAAQAAAAAAAAAIAAUAAQAAAAAAAAAHAAUAAQAAAAAAAAAGAAUAAQAAAAAAAAAFAAUAAQAAAAAAAAAEAAUAAQAAAAAAAAADAAUAAQAAAAAAAAACAAUAAQAAAAAAAAABAAUAAQAAAAAAAAAAAAUAAQAAAAAAAAD//wUAAQAAAAAAAAD+/wUAAQAAAAAAAAD9/wUAAQAAAAAAAAD8/wUAAQAAAAAAAAD7/wUAAQAAAAAAAAD6/wUAAQAAAAAAAAAJAAIAAQAAAAAAAAAIAAIAAQAAAAAAAAAHAAIAAQAAAAAAAAAHAAEAAQAAAAAAAAAHAAAAAQAAAAAAAAAHAP//AQAAAAAAAAAHAP7/AQAAAAAAAAAHAP3/AQAAAAAAAAAHAPz/AQAAAAAAAAAHAPv/AQAAAAAAAAAHAPr/AQAAAAAAAAAHAPn/AQAAAAAAAAAGAPn/AQAAAAAAAAAFAPn/AQAAAAAAAAACAPn/AQAAAAAAAAABAPn/AQAAAAAAAAAAAPn/AQAAAAAAAAD///n/AQAAAAAAAAD+//n/AQAAAAAAAAD9//n/AQAAAAAAAAD8//n/AQAAAAAAAAD7//n/AQAAAAAAAAD6//n/AQAAAAAAAAD5//n/AQAAAAAAAAD4//n/AQAAAAAAAAD4//r/AQAAAAAAAAD3//r/AQAAAAAAAAD3//v/AQAAAAAAAAD2//v/AQAAAAAAAAD2//z/AQAAAAAAAAD1//z/AQAAAAAAAAD1//3/AQAAAAAAAAD0//3/AQAAAAAAAADz//7/AQAAAAAAAAD0//7/AQAAAAAAAADz////AQAAAAAAAADy////AQAAAAAAAADy/wAAAQAAAAAAAADy/wEAAQAAAAAAAADy/wIAAQAAAAAAAADy/wMAAQAAAAAAAADy/wQAAQAAAAAAAADy/wUAAQAAAAAAAADy/wYAAQAAAAAAAADy/wcAAQAAAAAAAADy/wgAAQAAAAAAAADy/wkAAQAAAAAAAAD6/wYAAQAAAAAAAAD6/wcAAQAAAAAAAAD6/wgAAQAAAAAAAAD6/wkAAQAAAAAAAAD6/woAAQAAAAAAAAD6/wsAAQAAAAAAAAD6/wwAAQAAAAAAAAD6/w0AAQAAAAAAAAD6/w4AAQAAAAAAAAD6/w8AAQAAAAAAAAD5/w8AAQAAAAAAAAD4/w8AAQAAAAAAAAD3/w8AAQAAAAAAAAD0/w8AAQAAAAAAAADz/w8AAQAAAAAAAADy/w8AAQAAAAAAAADx/w8AAQAAAAAAAADw/w8AAQAAAAAAAADv/w8AAQAAAAAAAADu/w8AAQAAAAAAAADy/woAAQAAAAAAAADy/wsAAQAAAAAAAADy/wwAAQAAAAAAAADx/wwAAQAAAAAAAADw/wwAAQAAAAAAAADv/wwAAQAAAAAAAADu/wwAAQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Main Hub/Rooms/Room4" unique_id=54385965]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Main Hub/Rooms/Room4" unique_id=1195404537]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Main Hub/Rooms/Room4/RoomArea" unique_id=812360860]
+polygon = PackedVector2Array(288, 96, 288, 160, -192, 160, -192, 480, -431, 480, -431, 416, -416, 416, -416, 0, -224, -192, 224, -192, 224, 96)
+
+[node name="Platforms" type="Node" parent="Sections/Main Hub/Rooms/Room4" unique_id=1980096657]
+
+[node name="Spawners" type="Node" parent="Sections/Main Hub/Rooms/Room4" unique_id=38770723]
+
+[node name="Enemies" type="Node" parent="Sections/Main Hub/Rooms/Room4" unique_id=2010379671]
+
+[node name="Barriers + Buttons" type="Node" parent="Sections/Main Hub/Rooms/Room4" unique_id=156171848]
+
+[node name="Barrier" parent="Sections/Main Hub/Rooms/Room4/Barriers + Buttons" unique_id=470790305 instance=ExtResource("8_t88q6")]
+position = Vector2(-1056, -448)
+tile_map_data = PackedByteArray("AAAAAP//AAAAAAAAAAABAP//AAAAAAAAAAA=")
+
+[node name="Barrier2" parent="Sections/Main Hub/Rooms/Room4/Barriers + Buttons" unique_id=319395721 instance=ExtResource("8_t88q6")]
+position = Vector2(-1504, 256)
+tile_map_data = PackedByteArray("AAAAAP//AAAAAAAAAAABAP//AAAAAAAAAAA=")
+
+[node name="Room5" type="TileMapLayer" parent="Sections/Main Hub/Rooms" unique_id=2084700821]
+position = Vector2(480, 32)
+tile_map_data = PackedByteArray("AAD3/wAAAQAAAAAAAAD3/wEAAQAAAAAAAAD4/wEAAQAAAAAAAAD5/wEAAQAAAAAAAAD6/wEAAQAAAAAAAAD7/wEAAQAAAAAAAAD8/wEAAQAAAAAAAAD9/wEAAQAAAAAAAAD+/wEAAQAAAAAAAAD//wEAAQAAAAAAAAALAAEAAQAAAAAAAAAKAAEAAQAAAAAAAAAJAAEAAQAAAAAAAAAIAAEAAQAAAAAAAAAHAAEAAQAAAAAAAAAGAAEAAQAAAAAAAAAFAAEAAQAAAAAAAAAEAAEAAQAAAAAAAAADAAEAAQAAAAAAAAACAAEAAQAAAAAAAAALAAAAAQAAAAAAAAALAP3/AQAAAAAAAAALAPz/AQAAAAAAAAALAPv/AQAAAAAAAAALAPr/AQAAAAAAAAAKAPr/AQAAAAAAAAAJAPr/AQAAAAAAAAAIAPr/AQAAAAAAAAAHAPr/AQAAAAAAAAAGAPr/AQAAAAAAAAAFAPr/AQAAAAAAAAAEAPr/AQAAAAAAAAADAPr/AQAAAAAAAAACAPr/AQAAAAAAAAABAPr/AQAAAAAAAAAAAPr/AQAAAAAAAAD///r/AQAAAAAAAAD+//r/AQAAAAAAAAD9//r/AQAAAAAAAAD8//r/AQAAAAAAAAD7//r/AQAAAAAAAAD6//r/AQAAAAAAAAD5//r/AQAAAAAAAAD4//r/AQAAAAAAAAD3//r/AQAAAAAAAAD2//r/AQAAAAAAAAD2//v/AQAAAAAAAAD2//z/AQAAAAAAAAD2//3/AQAAAAAAAAAKAAAAAQAAAAAAAAD2/wAAAQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Main Hub/Rooms/Room5" unique_id=1399165051]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Main Hub/Rooms/Room5" unique_id=1930592873]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Main Hub/Rooms/Room5/RoomArea" unique_id=474281342]
+polygon = PackedVector2Array(-288, -160, -288, 0, -256, 0, -256, 32, 0, 32, 0, 45, 64, 45, 64, 32, 320, 32, 320, 0, 352, 0, 352, -159)
+
+[node name="Platforms" type="Node" parent="Sections/Main Hub/Rooms/Room5" unique_id=402917141]
+
+[node name="Spawners" type="Node" parent="Sections/Main Hub/Rooms/Room5" unique_id=1820708629]
+
+[node name="Enemies" type="Node" parent="Sections/Main Hub/Rooms/Room5" unique_id=1995704946]
+
+[node name="Barriers + Buttons" type="Node" parent="Sections/Main Hub/Rooms/Room5" unique_id=138432720]
+
+[node name="Barrier" parent="Sections/Main Hub/Rooms/Room5/Barriers + Buttons" unique_id=1906818401 instance=ExtResource("8_t88q6")]
+position = Vector2(192, -32)
+tile_map_data = PackedByteArray("AAD//wAAAAAAAAAAAAD//wEAAAAAAAAAAAA=")
+
+[node name="Barrier2" parent="Sections/Main Hub/Rooms/Room5/Barriers + Buttons" unique_id=776846216 instance=ExtResource("8_t88q6")]
+position = Vector2(864, -32)
+tile_map_data = PackedByteArray("AAD//wAAAAAAAAAAAAD//wEAAAAAAAAAAAA=")
+
+[node name="Barrier3" parent="Sections/Main Hub/Rooms/Room5/Barriers + Buttons" unique_id=1799675983 instance=ExtResource("8_t88q6")]
+position = Vector2(544, 64)
+tile_map_data = PackedByteArray("AAD//wAAAAAAAAAAAAD+/wAAAAAAAAAAAAA=")
+
+[node name="Tutorial" type="Node" parent="Sections" unique_id=1937570056]
+
+[node name="Rooms" type="Node" parent="Sections/Tutorial" unique_id=350895963]
+
+[node name="Room1" type="TileMapLayer" parent="Sections/Tutorial/Rooms" unique_id=963185508]
+position = Vector2(2048, 800)
+tile_map_data = PackedByteArray("AAADAP//AQAAAAAAAAADAP7/AQAAAAAAAAADAP3/AQAAAAAAAAADAPz/AQAAAAAAAAACAPz/AQAAAAAAAAABAPz/AQAAAAAAAAAAAPz/AQAAAAAAAAD///z/AQAAAAAAAAD+//z/AQAAAAAAAAD9//z/AQAAAAAAAAD8//z/AQAAAAAAAAD8//3/AQAAAAAAAAD8//7/AQAAAAAAAAD8////AQAAAAAAAAD8/wAAAQAAAAAAAAD8/wEAAQAAAAAAAAD8/wIAAQAAAAAAAAD9/wIAAQAAAAAAAAD+/wIAAQAAAAAAAAD//wIAAQAAAAAAAAAAAAIAAQAAAAAAAAABAAIAAQAAAAAAAAACAAIAAQAAAAAAAAADAAIAAQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Tutorial/Rooms/Room1" unique_id=1736112244]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Tutorial/Rooms/Room1" unique_id=466863454]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Tutorial/Rooms/Room1/RoomArea" unique_id=976238016]
+polygon = PackedVector2Array(-96, -96, 96, -96, 96, 64, -96, 64)
+
+[node name="Spawners" type="Node" parent="Sections/Tutorial/Rooms/Room1" unique_id=434113565]
+
+[node name="Pluckman Spawner" parent="Sections/Tutorial/Rooms/Room1/Spawners" unique_id=1331374000 instance=ExtResource("6_7nmd1")]
+position = Vector2(2047, 825)
+
+[node name="Room2" type="TileMapLayer" parent="Sections/Tutorial/Rooms" unique_id=1089170219]
+position = Vector2(2432, 832)
+tile_map_data = PackedByteArray("AAAGAAEAAQAAAAAAAAAFAAEAAQAAAAAAAAAEAAEAAQAAAAAAAAADAAEAAQAAAAAAAAACAAEAAQAAAAAAAAABAAEAAQAAAAAAAAAAAAEAAQAAAAAAAAD//wEAAQAAAAAAAAD+/wEAAQAAAAAAAAD9/wEAAQAAAAAAAAAGAP7/AQAAAAAAAAAGAP3/AQAAAAAAAAAGAPz/AQAAAAAAAAAGAPr/AQAAAAAAAAAGAPv/AQAAAAAAAAAFAPr/AQAAAAAAAAAEAPr/AQAAAAAAAAADAPr/AQAAAAAAAAACAPr/AQAAAAAAAAABAPr/AQAAAAAAAAAAAPr/AQAAAAAAAAD///r/AQAAAAAAAAD+//r/AQAAAAAAAAD9//r/AQAAAAAAAAD9//v/AQAAAAAAAAD9//z/AQAAAAAAAAD8//z/AQAAAAAAAAD7//z/AQAAAAAAAAD6//z/AQAAAAAAAAD5//z/AQAAAAAAAAD4//z/AQAAAAAAAAD3//z/AQAAAAAAAAD3/wEAAQAAAAAAAAD4/wEAAQAAAAAAAAD5/wEAAQAAAAAAAAD6/wEAAQAAAAAAAAD7/wEAAQAAAAAAAAD8/wEAAQAAAAAAAAD3//7/AQAAAAAAAAD3//3/AQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Tutorial/Rooms/Room2" unique_id=1985724040]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Tutorial/Rooms/Room2" unique_id=202978538]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Tutorial/Rooms/Room2/RoomArea" unique_id=733661596]
+polygon = PackedVector2Array(-285, -32, -285, 32, 192, 32, 192, -160, -64, -160, -64, -96, -256, -96, -256, -32)
+
+[node name="Spawners" type="Node" parent="Sections/Tutorial/Rooms/Room2" unique_id=1016155184]
+
+[node name="Player Spawner" parent="Sections/Tutorial/Rooms/Room2/Spawners" unique_id=940676347 node_paths=PackedStringArray("level_scene", "camera", "spawned_obj") instance=ExtResource("4_gtxj1")]
+position = Vector2(2334, 840)
+level_scene = NodePath("../..")
+camera = NodePath("../../../../../../FollowCamera")
+spawned_obj = NodePath("../../../../../../Player")
+
+[node name="Buttons + Barriers" type="Node" parent="Sections/Tutorial/Rooms/Room2" unique_id=282315781]
+
+[node name="Barrier" parent="Sections/Tutorial/Rooms/Room2/Buttons + Barriers" unique_id=5903081 instance=ExtResource("8_t88q6")]
+position = Vector2(2432, 832)
+tile_map_data = PackedByteArray("AAD3////AAAAAAAAAAD3/wAAAAAAAAAAAAA=")
+
+[node name="Button" parent="Sections/Tutorial/Rooms/Room2/Buttons + Barriers" unique_id=783043058 node_paths=PackedStringArray("activate_triggers") instance=ExtResource("9_2erbf")]
+position = Vector2(2256, 864)
+activate_triggers = [NodePath("../Barrier")]
+
+[node name="Barrier2" parent="Sections/Tutorial/Rooms/Room2/Buttons + Barriers" unique_id=590729327 instance=ExtResource("8_t88q6")]
+position = Vector2(2432, 832)
+tile_map_data = PackedByteArray("AAAGAP//AAAAAAAAAAAGAAAAAAAAAAAAAAA=")
+
+[node name="Button2" parent="Sections/Tutorial/Rooms/Room2/Buttons + Barriers" unique_id=763423921 node_paths=PackedStringArray("activate_triggers") instance=ExtResource("9_2erbf")]
+position = Vector2(2624, 721)
+rotation = -1.5707964
+activate_triggers = [NodePath("../Barrier2")]
+
+[node name="Room3" type="TileMapLayer" parent="Sections/Tutorial/Rooms" unique_id=256438995]
+position = Vector2(2784, -64)
+tile_map_data = PackedByteArray("AAD7/wAAAQAAAAAAAAD7////AQAAAAAAAAD7//7/AQAAAAAAAAD7//3/AQAAAAAAAAD8//3/AQAAAAAAAAD9//3/AQAAAAAAAAD+//3/AQAAAAAAAAD///3/AQAAAAAAAAAAAP3/AQAAAAAAAAABAP3/AQAAAAAAAAACAP3/AQAAAAAAAAADAP3/AQAAAAAAAAAEAP3/AQAAAAAAAAAFAP3/AQAAAAAAAAAGAP3/AQAAAAAAAAAGAP7/AQAAAAAAAAAGAP//AQAAAAAAAAAGAAAAAQAAAAAAAAAGAAEAAQAAAAAAAAAGAAIAAQAAAAAAAAAGAAMAAQAAAAAAAAAGAAQAAQAAAAAAAAAGAAUAAQAAAAAAAAAGAAYAAQAAAAAAAAAGAAcAAQAAAAAAAAAGAAoAAQAAAAAAAAAGAAsAAQAAAAAAAAAGAAwAAQAAAAAAAAAGAA0AAQAAAAAAAAAGAA4AAQAAAAAAAAAGAA8AAQAAAAAAAAAGABAAAQAAAAAAAAAGABEAAQAAAAAAAAAGABIAAQAAAAAAAAAGABMAAQAAAAAAAAAGABQAAQAAAAAAAAAGABUAAQAAAAAAAAAGABYAAQAAAAAAAAAGABcAAQAAAAAAAAAGABgAAQAAAAAAAAD7/wMAAQAAAAAAAAD7/wQAAQAAAAAAAAD7/wUAAQAAAAAAAAD7/wYAAQAAAAAAAAD7/wcAAQAAAAAAAAD7/wgAAQAAAAAAAAD7/wkAAQAAAAAAAAD7/woAAQAAAAAAAAD7/wsAAQAAAAAAAAD7/wwAAQAAAAAAAAD7/w0AAQAAAAAAAAD7/xAAAQAAAAAAAAD7/xEAAQAAAAAAAAD7/xIAAQAAAAAAAAD8/xAAAQAAAAAAAAD9/xAAAQAAAAAAAAD+/xAAAQAAAAAAAAD//xAAAQAAAAAAAAACAAoAAQAAAAAAAAADAAoAAQAAAAAAAAAEAAoAAQAAAAAAAAAFAAoAAQAAAAAAAAABAAoAAQAAAAAAAAAAABAAAQAAAAAAAAD8/wMAAQAAAAAAAAD9/wMAAQAAAAAAAAD+/wMAAQAAAAAAAAD//wMAAQAAAAAAAAAAAAMAAQAAAAAAAAD7/xMAAQAAAAAAAAD7/xQAAQAAAAAAAAD7/xUAAQAAAAAAAAD7/xYAAQAAAAAAAAD7/xcAAQAAAAAAAAD7/xgAAQAAAAAAAAAGABkAAQAAAAAAAAAGABoAAQAAAAAAAAAGABsAAQAAAAAAAAAGABwAAQAAAAAAAAAGAB0AAQAAAAAAAAAFAB0AAQAAAAAAAAAEAB0AAQAAAAAAAAADAB0AAQAAAAAAAAACAB0AAQAAAAAAAAABAB0AAQAAAAAAAAAAAB0AAQAAAAAAAAD//x0AAQAAAAAAAAD+/x0AAQAAAAAAAAD9/x0AAQAAAAAAAAD8/x0AAQAAAAAAAAD7/x0AAQAAAAAAAAD7/xoAAQAAAAAAAAD7/xkAAQAAAAAAAAD+/xsAAQAAAAAAAAD//xsAAQAAAAAAAAABABoAAQAAAAAAAAACABoAAQAAAAAAAAAEABkAAQAAAAAAAAAFABkAAQAAAAAAAAD8/xYAAQAAAAAAAAD9/xYAAQAAAAAAAAAEABMAAQAAAAAAAAAFABMAAQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Tutorial/Rooms/Room3" unique_id=2044374234]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Tutorial/Rooms/Room3" unique_id=565580050]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Tutorial/Rooms/Room3/RoomArea" unique_id=2065320126]
+polygon = PackedVector2Array(-157, 32, -157, 96, 32, 96, 32, 128, -128, 128, -128, 448, -157, 448, -157, 512, 32, 512, 32, 544, -128, 544, -128, 704, -64, 704, -64, 736, -128, 736, -128, 864, -157, 864, -157, 928, 192, 928, 192, 832, 128, 832, 128, 800, 192, 800, 192, 640, 128, 640, 128, 608, 192, 608, 192, 352, 32, 352, 32, 320, 221, 320, 221, 256, 192, 256, 192, -64, -128, -64, -128, 32)
+
+[node name="Platforms" type="Node" parent="Sections/Tutorial/Rooms/Room3" unique_id=337050434]
+
+[node name="Platform1" type="Node" parent="Sections/Tutorial/Rooms/Room3/Platforms" unique_id=1355228771]
+
+[node name="Platform" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform1" unique_id=470701900 instance=ExtResource("10_jptyp")]
+position = Vector2(2800, 689)
+button_activated = true
+
+[node name="Platform2" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform1" unique_id=424022127 instance=ExtResource("10_jptyp")]
+position = Vector2(2832, 689)
+button_activated = true
+
+[node name="Platform3" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform1" unique_id=1517618887 instance=ExtResource("10_jptyp")]
+position = Vector2(2864, 689)
+button_activated = true
+
+[node name="Platform2" type="Node" parent="Sections/Tutorial/Rooms/Room3/Platforms" unique_id=2046258765]
+
+[node name="Platform" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform2" unique_id=2141369080 instance=ExtResource("10_jptyp")]
+position = Vector2(2864, 592)
+button_activated = true
+
+[node name="Platform2" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform2" unique_id=1278336428 instance=ExtResource("10_jptyp")]
+position = Vector2(2896, 592)
+button_activated = true
+
+[node name="Platform3" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform2" unique_id=1193455234 instance=ExtResource("10_jptyp")]
+position = Vector2(2928, 592)
+button_activated = true
+
+[node name="Platform4" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform2" unique_id=1176116422 instance=ExtResource("10_jptyp")]
+position = Vector2(2832, 592)
+button_activated = true
+
+[node name="Platform3" type="Node" parent="Sections/Tutorial/Rooms/Room3/Platforms" unique_id=1236855778]
+
+[node name="Platform" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform3" unique_id=1229162465 instance=ExtResource("10_jptyp")]
+position = Vector2(2864, 496)
+button_activated = true
+
+[node name="Platform2" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform3" unique_id=1066103689 instance=ExtResource("10_jptyp")]
+position = Vector2(2832, 496)
+button_activated = true
+
+[node name="Platform3" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform3" unique_id=20911337 instance=ExtResource("10_jptyp")]
+position = Vector2(2800, 496)
+button_activated = true
+
+[node name="Platform4" type="Node" parent="Sections/Tutorial/Rooms/Room3/Platforms" unique_id=1673953434]
+
+[node name="Platform" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform4" unique_id=576326242 instance=ExtResource("10_jptyp")]
+position = Vector2(2799, 400)
+button_activated = true
+
+[node name="Platform2" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform4" unique_id=1645611626 instance=ExtResource("10_jptyp")]
+position = Vector2(2767, 400)
+button_activated = true
+
+[node name="Platform5" type="Node" parent="Sections/Tutorial/Rooms/Room3/Platforms" unique_id=1633426634]
+
+[node name="Platform" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform5" unique_id=1722399909 instance=ExtResource("10_jptyp")]
+position = Vector2(2800, 336)
+button_activated = true
+
+[node name="Platform2" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform5" unique_id=1396579471 instance=ExtResource("10_jptyp")]
+position = Vector2(2768, 336)
+button_activated = true
+
+[node name="Platform6" type="Node" parent="Sections/Tutorial/Rooms/Room3/Platforms" unique_id=199019736]
+
+[node name="Platform" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform6" unique_id=1032606439 instance=ExtResource("10_jptyp")]
+position = Vector2(2800, 272)
+button_activated = true
+
+[node name="Platform2" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform6" unique_id=1340251029 instance=ExtResource("10_jptyp")]
+position = Vector2(2768, 272)
+button_activated = true
+
+[node name="Platform8" type="Node" parent="Sections/Tutorial/Rooms/Room3/Platforms" unique_id=887148002]
+
+[node name="Platform" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform8" unique_id=760054476 instance=ExtResource("10_jptyp")]
+position = Vector2(2863, 208)
+button_activated = true
+
+[node name="Platform2" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform8" unique_id=1766846871 instance=ExtResource("10_jptyp")]
+position = Vector2(2831, 208)
+button_activated = true
+
+[node name="Platform9" type="Node" parent="Sections/Tutorial/Rooms/Room3/Platforms" unique_id=1723680499]
+
+[node name="Platform" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform9" unique_id=1798370499 instance=ExtResource("10_jptyp")]
+position = Vector2(2864, 145)
+button_activated = true
+
+[node name="Platform2" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform9" unique_id=1598445141 instance=ExtResource("10_jptyp")]
+position = Vector2(2832, 145)
+button_activated = true
+
+[node name="Platform10" type="Node" parent="Sections/Tutorial/Rooms/Room3/Platforms" unique_id=966695092]
+
+[node name="Platform" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform10" unique_id=2135022130 instance=ExtResource("10_jptyp")]
+position = Vector2(2863, 80)
+button_activated = true
+
+[node name="Platform2" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform10" unique_id=439067922 instance=ExtResource("10_jptyp")]
+position = Vector2(2831, 80)
+button_activated = true
+
+[node name="Platform3" parent="Sections/Tutorial/Rooms/Room3/Platforms/Platform10" unique_id=1159171939 instance=ExtResource("10_jptyp")]
+position = Vector2(2799, 80)
+button_activated = true
+
+[node name="Spawners" type="Node" parent="Sections/Tutorial/Rooms/Room3" unique_id=746694013]
+
+[node name="Enemies" type="Node" parent="Sections/Tutorial/Rooms/Room3" unique_id=393968782]
+
+[node name="Button + Barriers" type="Node" parent="Sections/Tutorial/Rooms/Room3" unique_id=423034596]
+
+[node name="Button" parent="Sections/Tutorial/Rooms/Room3/Button + Barriers" unique_id=1542643554 node_paths=PackedStringArray("activate_triggers") instance=ExtResource("9_2erbf")]
+position = Vector2(2704, 640)
+activate_triggers = [NodePath("../../Platforms/Platform1/Platform"), NodePath("../../Platforms/Platform1/Platform2"), NodePath("../../Platforms/Platform1/Platform3")]
+
+[node name="Button2" parent="Sections/Tutorial/Rooms/Room3/Button + Barriers" unique_id=296725028 node_paths=PackedStringArray("activate_triggers") instance=ExtResource("9_2erbf")]
+position = Vector2(2960, 544)
+activate_triggers = [NodePath("../../Platforms/Platform2/Platform"), NodePath("../../Platforms/Platform2/Platform2"), NodePath("../../Platforms/Platform2/Platform3"), NodePath("../../Platforms/Platform2/Platform4"), NodePath("../Barrier"), NodePath("../../Platforms/Platform3/Platform"), NodePath("../../Platforms/Platform3/Platform2"), NodePath("../../Platforms/Platform3/Platform3")]
+
+[node name="Barrier" parent="Sections/Tutorial/Rooms/Room3/Button + Barriers" unique_id=1325258009 instance=ExtResource("8_t88q6")]
+position = Vector2(2656, 384)
+tile_map_data = PackedByteArray("AAD//wAAAAAAAAAAAAD//wEAAAAAAAAAAAA=")
+
+[node name="Barrier2" parent="Sections/Tutorial/Rooms/Room3/Button + Barriers" unique_id=1559019230 instance=ExtResource("8_t88q6")]
+position = Vector2(3008, 224)
+tile_map_data = PackedByteArray("AAD/////AAAAAAAAAAD//wAAAAAAAAAAAAA=")
+
+[node name="Barrier3" parent="Sections/Tutorial/Rooms/Room3/Button + Barriers" unique_id=1724653194 instance=ExtResource("8_t88q6")]
+position = Vector2(2656, 0)
+tile_map_data = PackedByteArray("AAD/////AAAAAAAAAAD//wAAAAAAAAAAAAA=")
+
+[node name="Room4" type="TileMapLayer" parent="Sections/Tutorial/Rooms" unique_id=723948506]
+position = Vector2(2240, 0)
+tile_map_data = PackedByteArray("AADv/wEAAQAAAAAAAADw/wEAAQAAAAAAAADx/wEAAQAAAAAAAADy/wEAAQAAAAAAAADz/wEAAQAAAAAAAAD0/wEAAQAAAAAAAAD1/wEAAQAAAAAAAAD2/wEAAQAAAAAAAAD3/wEAAQAAAAAAAAD4/wEAAQAAAAAAAAD5/wEAAQAAAAAAAAD6/wEAAQAAAAAAAAD7/wEAAQAAAAAAAAD8/wEAAQAAAAAAAAD9/wEAAQAAAAAAAAD+/wEAAQAAAAAAAAD//wEAAQAAAAAAAAAAAAEAAQAAAAAAAAABAAEAAQAAAAAAAAACAAEAAQAAAAAAAAADAAEAAQAAAAAAAAAEAAEAAQAAAAAAAAAFAAEAAQAAAAAAAAAGAAEAAQAAAAAAAAAHAAEAAQAAAAAAAAAIAAEAAQAAAAAAAADv//3/AQAAAAAAAADw//3/AQAAAAAAAADv//7/AQAAAAAAAADx//3/AQAAAAAAAADy//3/AQAAAAAAAADz//3/AQAAAAAAAADz//z/AQAAAAAAAADz//v/AQAAAAAAAADz//r/AQAAAAAAAADz//n/AQAAAAAAAAD0//n/AQAAAAAAAAD1//n/AQAAAAAAAAD2//n/AQAAAAAAAAD3//n/AQAAAAAAAAD4//n/AQAAAAAAAAD5//n/AQAAAAAAAAD6//n/AQAAAAAAAAD7//n/AQAAAAAAAAD8//n/AQAAAAAAAAD9//n/AQAAAAAAAAD+//n/AQAAAAAAAAD///n/AQAAAAAAAAAAAPn/AQAAAAAAAAABAPn/AQAAAAAAAAACAPn/AQAAAAAAAAADAPn/AQAAAAAAAAAEAPn/AQAAAAAAAAAFAPn/AQAAAAAAAAAGAPn/AQAAAAAAAAAHAPn/AQAAAAAAAAAIAPn/AQAAAAAAAAAJAPn/AQAAAAAAAAAKAPn/AQAAAAAAAAALAPn/AQAAAAAAAAAMAPn/AQAAAAAAAAAMAPr/AQAAAAAAAAAMAPv/AQAAAAAAAAAMAPz/AQAAAAAAAAAMAP3/AQAAAAAAAAAJAAEAAQAAAAAAAAAKAAEAAQAAAAAAAAALAAEAAQAAAAAAAAAMAAEAAQAAAAAAAAAMAP7/AQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Tutorial/Rooms/Room4" unique_id=769768419]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Tutorial/Rooms/Room4" unique_id=463337178]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Tutorial/Rooms/Room4/RoomArea" unique_id=1238035931]
+polygon = PackedVector2Array(384, -192, 384, 32, -541, 32, -541, -32, -512, -32, -512, -64, -384, -64, -384, -192)
+
+[node name="Platforms" type="Node" parent="Sections/Tutorial/Rooms/Room4" unique_id=1864812504]
+
+[node name="Spawners" type="Node" parent="Sections/Tutorial/Rooms/Room4" unique_id=343308386]
+
+[node name="Enemies" type="Node" parent="Sections/Tutorial/Rooms/Room4" unique_id=677613145]
+
+[node name="Scrubot" parent="Sections/Tutorial/Rooms/Room4/Enemies" unique_id=118655659 instance=ExtResource("11_jpob3")]
+position = Vector2(2224, 24)
+
+[node name="Buttons + Barriers" type="Node" parent="Sections/Tutorial/Rooms/Room4" unique_id=818548367]
+
+[node name="Barrier" parent="Sections/Tutorial/Rooms/Room4/Buttons + Barriers" unique_id=799192343 instance=ExtResource("8_t88q6")]
+position = Vector2(2400, 0)
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAAAAP//AAAAAAAAAAAAAP7/AAAAAAAAAAD///7/AAAAAAAAAAD+//7/AAAAAAAAAAD9//7/AAAAAAAAAAA=")
+
+[node name="Barrier2" parent="Sections/Tutorial/Rooms/Room4/Buttons + Barriers" unique_id=1735345765 instance=ExtResource("8_t88q6")]
+position = Vector2(2112, 0)
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAD/////AAAAAAAAAAD///7/AAAAAAAAAAD7//r/AAAAAAAAAAD7//v/AAAAAAAAAAD7//z/AAAAAAAAAAD7//3/AAAAAAAAAAD7//7/AAAAAAAAAAD7////AAAAAAAAAAD7/wAAAAAAAAAAAAD9//7/AAAAAAAAAAD+//7/AAAAAAAAAAD8/wAAAAAAAAAAAAD9/wAAAAAAAAAAAAA=")
+
+[node name="Button" parent="Sections/Tutorial/Rooms/Room4/Buttons + Barriers" unique_id=994590360 node_paths=PackedStringArray("activate_triggers") instance=ExtResource("9_2erbf")]
+position = Vector2(2352, 32)
+activate_triggers = [NodePath("../Barrier")]
+
+[node name="Button2" parent="Sections/Tutorial/Rooms/Room4/Buttons + Barriers" unique_id=667618319 node_paths=PackedStringArray("activate_triggers") instance=ExtResource("9_2erbf")]
+position = Vector2(2064, 32)
+activate_triggers = [NodePath("../Barrier2")]
+
+[node name="Room5" type="TileMapLayer" parent="Sections/Tutorial/Rooms" unique_id=1747835206]
+position = Vector2(2528, 384)
+tile_map_data = PackedByteArray("AAADAAIAAQAAAAAAAAACAAIAAQAAAAAAAAABAAIAAQAAAAAAAAAAAAIAAQAAAAAAAAD//wIAAQAAAAAAAAD+/wIAAQAAAAAAAAD9/wIAAQAAAAAAAAD8/wIAAQAAAAAAAAD7/wIAAQAAAAAAAAD6/wIAAQAAAAAAAAD5/wIAAQAAAAAAAAD4/wIAAQAAAAAAAAD3/wIAAQAAAAAAAAD3/wEAAQAAAAAAAAD3/wAAAQAAAAAAAAD3////AQAAAAAAAAD3//7/AQAAAAAAAAD3//3/AQAAAAAAAAD3//z/AQAAAAAAAAD4//z/AQAAAAAAAAD5//z/AQAAAAAAAAD6//z/AQAAAAAAAAD7//z/AQAAAAAAAAD8//z/AQAAAAAAAAD9//z/AQAAAAAAAAD+//z/AQAAAAAAAAD///z/AQAAAAAAAAAAAPz/AQAAAAAAAAABAPz/AQAAAAAAAAACAPz/AQAAAAAAAAADAPz/AQAAAAAAAAADAP3/AQAAAAAAAAADAP7/AQAAAAAAAAADAP//AQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Tutorial/Rooms/Room5" unique_id=478425599]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Tutorial/Rooms/Room5" unique_id=1802618473]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Tutorial/Rooms/Room5/RoomArea" unique_id=77804311]
+polygon = PackedVector2Array(96, -96, 96, 64, -256, 64, -256, -96)
+
+[node name="Platforms" type="Node" parent="Sections/Tutorial/Rooms/Room5" unique_id=893929842]
+
+[node name="Spawners" type="Node" parent="Sections/Tutorial/Rooms/Room5" unique_id=167770558]
+
+[node name="Enemies" type="Node" parent="Sections/Tutorial/Rooms/Room5" unique_id=42115072]
+
+[node name="Fline Mine" parent="Sections/Tutorial/Rooms/Room5/Enemies" unique_id=2123773344 instance=ExtResource("11_7nmd1")]
+position = Vector2(2366, 373)
+
+[node name="Buttons + Barriers" type="Node" parent="Sections/Tutorial/Rooms/Room5" unique_id=123153412]
+
+[node name="Button" parent="Sections/Tutorial/Rooms/Room5/Buttons + Barriers" unique_id=1500135967 node_paths=PackedStringArray("activate_triggers") instance=ExtResource("9_2erbf")]
+position = Vector2(2320, 448)
+activate_triggers = [NodePath("../../../Room3/Platforms/Platform4/Platform"), NodePath("../../../Room3/Platforms/Platform4/Platform2"), NodePath("../../../Room3/Platforms/Platform5/Platform"), NodePath("../../../Room3/Platforms/Platform5/Platform2"), NodePath("../../../Room3/Button + Barriers/Barrier2"), NodePath("../../../Room3/Platforms/Platform6/Platform"), NodePath("../../../Room3/Platforms/Platform6/Platform2")]
+
+[node name="Room6" type="TileMapLayer" parent="Sections/Tutorial/Rooms" unique_id=1850917906]
+position = Vector2(3104, 224)
+tile_map_data = PackedByteArray("AAD8/wEAAQAAAAAAAAD9/wEAAQAAAAAAAAD+/wEAAQAAAAAAAAD//wEAAQAAAAAAAAAAAAEAAQAAAAAAAAABAAEAAQAAAAAAAAACAAEAAQAAAAAAAAADAAEAAQAAAAAAAAAEAAEAAQAAAAAAAAAFAAEAAQAAAAAAAAAGAAEAAQAAAAAAAAAHAAEAAQAAAAAAAAAIAAEAAQAAAAAAAAAGAP3/AQAAAAAAAAAGAPz/AQAAAAAAAAAGAPv/AQAAAAAAAAAGAPr/AQAAAAAAAAAFAPr/AQAAAAAAAAAEAPr/AQAAAAAAAAADAPr/AQAAAAAAAAACAPr/AQAAAAAAAAABAPr/AQAAAAAAAAAAAPr/AQAAAAAAAAD///r/AQAAAAAAAAD+//r/AQAAAAAAAAD9//r/AQAAAAAAAAD8//r/AQAAAAAAAAD8//v/AQAAAAAAAAD8//z/AQAAAAAAAAD8//3/AQAAAAAAAAD8//7/AQAAAAAAAAAJAAEAAQAAAAAAAAAKAAEAAQAAAAAAAAALAAEAAQAAAAAAAAAMAAEAAQAAAAAAAAAMAAAAAQAAAAAAAAAMAP//AQAAAAAAAAAMAP7/AQAAAAAAAAAMAP3/AQAAAAAAAAALAP3/AQAAAAAAAAAKAP3/AQAAAAAAAAAJAP3/AQAAAAAAAAAIAP3/AQAAAAAAAAAHAP3/AQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Tutorial/Rooms/Room6" unique_id=604809260]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Tutorial/Rooms/Room6" unique_id=2088096368]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Tutorial/Rooms/Room6/RoomArea" unique_id=1095708543]
+polygon = PackedVector2Array(-96, -160, 192, -160, 192, -64, 384, -64, 384, 32, -96, 32)
+
+[node name="Platforms" type="Node" parent="Sections/Tutorial/Rooms/Room6" unique_id=1443101832]
+
+[node name="Spawners" type="Node" parent="Sections/Tutorial/Rooms/Room6" unique_id=393847005]
+
+[node name="Enemies" type="Node" parent="Sections/Tutorial/Rooms/Room6" unique_id=473682736]
+
+[node name="Grabber" parent="Sections/Tutorial/Rooms/Room6/Enemies" unique_id=145607248 instance=ExtResource("12_2erbf")]
+position = Vector2(3408, 159)
+turnOnMinion = true
+
+[node name="Tankle" parent="Sections/Tutorial/Rooms/Room6/Enemies" unique_id=988339790 instance=ExtResource("13_jpob3")]
+position = Vector2(3183, 248)
+
+[node name="Buttons + Barriers" type="Node" parent="Sections/Tutorial/Rooms/Room6" unique_id=1237999595]
+
+[node name="Button" parent="Sections/Tutorial/Rooms/Room6/Buttons + Barriers" unique_id=376950447 node_paths=PackedStringArray("activate_triggers") instance=ExtResource("9_2erbf")]
+position = Vector2(3440, 256)
+activate_triggers = [NodePath("../../../Room3/Platforms/Platform10/Platform"), NodePath("../../../Room3/Platforms/Platform10/Platform2"), NodePath("../../../Room3/Platforms/Platform10/Platform3"), NodePath("../../../Room3/Button + Barriers/Barrier3"), NodePath("../../../Room3/Platforms/Platform8/Platform"), NodePath("../../../Room3/Platforms/Platform8/Platform2"), NodePath("../../../Room3/Platforms/Platform9/Platform"), NodePath("../../../Room3/Platforms/Platform9/Platform2")]
+
+[node name="Section 1" type="Node" parent="Sections" unique_id=1360442082]
+
+[node name="Rooms" type="Node" parent="Sections/Section 1" unique_id=466466348]
+
+[node name="Room1" type="TileMapLayer" parent="Sections/Section 1/Rooms" unique_id=1331055144]
+position = Vector2(512, 192)
+tile_map_data = PackedByteArray("AAD8//z/AQAAAAAAAAD9//z/AQAAAAAAAAD+//z/AQAAAAAAAAABAPz/AQAAAAAAAAACAPz/AQAAAAAAAAADAPz/AQAAAAAAAAADAP3/AQAAAAAAAAADAP7/AQAAAAAAAAADAP//AQAAAAAAAAADAAAAAQAAAAAAAAADAAEAAQAAAAAAAAADAAIAAQAAAAAAAAD8//3/AQAAAAAAAAD8//7/AQAAAAAAAAD8////AQAAAAAAAAD8/wAAAQAAAAAAAAD8/wEAAQAAAAAAAAD8/wIAAQAAAAAAAAD8/wUAAQAAAAAAAAD9/wUAAQAAAAAAAAD+/wUAAQAAAAAAAAD//wUAAQAAAAAAAAAAAAUAAQAAAAAAAAABAAUAAQAAAAAAAAACAAUAAQAAAAAAAAADAAUAAQAAAAAAAAD3/wIAAQAAAAAAAAD4/wIAAQAAAAAAAAD5/wIAAQAAAAAAAAD6/wIAAQAAAAAAAAD7/wIAAQAAAAAAAAD3/wUAAQAAAAAAAAD4/wUAAQAAAAAAAAD5/wUAAQAAAAAAAAD6/wUAAQAAAAAAAAD7/wUAAQAAAAAAAAAEAAIAAQAAAAAAAAAFAAIAAQAAAAAAAAAGAAIAAQAAAAAAAAAHAAIAAQAAAAAAAAAIAAIAAQAAAAAAAAAJAAIAAQAAAAAAAAAKAAIAAQAAAAAAAAALAAIAAQAAAAAAAAAMAAIAAQAAAAAAAAAEAAUAAQAAAAAAAAAFAAUAAQAAAAAAAAAGAAUAAQAAAAAAAAAHAAUAAQAAAAAAAAAIAAUAAQAAAAAAAAAJAAUAAQAAAAAAAAAKAAUAAQAAAAAAAAALAAUAAQAAAAAAAAAMAAUAAQAAAAAAAAD2/wIAAQAAAAAAAAD1/wIAAQAAAAAAAAD0/wIAAQAAAAAAAADz/wIAAQAAAAAAAADz/wMAAQAAAAAAAADz/wQAAQAAAAAAAADz/wUAAQAAAAAAAADz/wYAAQAAAAAAAADz/wcAAQAAAAAAAAD2/wUAAQAAAAAAAAD2/wYAAQAAAAAAAAD2/wcAAQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Section 1/Rooms/Room1" unique_id=808162551]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Section 1/Rooms/Room1" unique_id=572978376]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 1/Rooms/Room1/RoomArea" unique_id=2016304209]
+polygon = PackedVector2Array(-96, -96, 96, -96, 96, 96, 384, 97, 384, 160, -224, 160, -224, 96, -96, 96)
+
+[node name="Platforms" type="Node" parent="Sections/Section 1/Rooms/Room1" unique_id=16282707]
+
+[node name="Spawners" type="Node" parent="Sections/Section 1/Rooms/Room1" unique_id=1253698331]
+
+[node name="Enemies" type="Node" parent="Sections/Section 1/Rooms/Room1" unique_id=43134284]
+
+[node name="Barriers + Buttons" type="Node" parent="Sections/Section 1/Rooms/Room1" unique_id=1291720510]
+
+[node name="Barrier" parent="Sections/Section 1/Rooms/Room1/Barriers + Buttons" unique_id=289681657 instance=ExtResource("8_t88q6")]
+position = Vector2(384, 288)
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAA=")
+
+[node name="Room2" type="TileMapLayer" parent="Sections/Section 1/Rooms" unique_id=268790473]
+position = Vector2(1216, 192)
+tile_map_data = PackedByteArray("AAD8/wUAAQAAAAAAAAD9/wUAAQAAAAAAAAD+/wUAAQAAAAAAAAD//wUAAQAAAAAAAAAAAAUAAQAAAAAAAAABAAUAAQAAAAAAAAACAAUAAQAAAAAAAAADAAUAAQAAAAAAAAD3/wUAAQAAAAAAAAD4/wUAAQAAAAAAAAD5/wUAAQAAAAAAAAD6/wUAAQAAAAAAAAD7/wUAAQAAAAAAAAAEAAUAAQAAAAAAAAAFAAUAAQAAAAAAAAAGAAUAAQAAAAAAAAAHAAUAAQAAAAAAAAAIAAUAAQAAAAAAAAAJAAUAAQAAAAAAAAAKAAUAAQAAAAAAAAAFAP7/AQAAAAAAAAAGAP7/AQAAAAAAAAAHAP7/AQAAAAAAAAAIAP7/AQAAAAAAAAAJAP7/AQAAAAAAAAAKAP7/AQAAAAAAAAD3/wIAAQAAAAAAAAD4/wIAAQAAAAAAAAD5/wIAAQAAAAAAAAD6/wIAAQAAAAAAAAD6/wEAAQAAAAAAAAD6/wAAAQAAAAAAAAD7/wAAAQAAAAAAAAD8/wAAAQAAAAAAAAD9/wAAAQAAAAAAAAD+/wAAAQAAAAAAAAD//wAAAQAAAAAAAAD/////AQAAAAAAAAD///7/AQAAAAAAAAAAAP7/AQAAAAAAAAABAP7/AQAAAAAAAAACAP7/AQAAAAAAAAADAP7/AQAAAAAAAAAEAP7/AQAAAAAAAAAKAP//AQAAAAAAAAAKAAAAAQAAAAAAAAAKAAEAAQAAAAAAAAAKAAIAAQAAAAAAAAALAAIAAQAAAAAAAAALAAUAAQAAAAAAAAAMAAIAAQAAAAAAAAANAAIAAQAAAAAAAAAOAAIAAQAAAAAAAAAOAAMAAQAAAAAAAAAOAAQAAQAAAAAAAAAOAAUAAQAAAAAAAAAOAAYAAQAAAAAAAAAOAAcAAQAAAAAAAAAOAAgAAQAAAAAAAAAOAAkAAQAAAAAAAAALAAYAAQAAAAAAAAALAAcAAQAAAAAAAAALAAgAAQAAAAAAAAALAAkAAQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Section 1/Rooms/Room2" unique_id=1433186553]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Section 1/Rooms/Room2" unique_id=1618872573]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 1/Rooms/Room2/RoomArea" unique_id=833316796]
+polygon = PackedVector2Array(-288, 96, -288, 160, 384, 160, 384, 305, 448, 305, 448, 96, 320, 96, 320, -32, 0, -32, 0, 32, -160, 32, -160, 96)
+
+[node name="Room3" type="TileMapLayer" parent="Sections/Section 1/Rooms" unique_id=1715176550]
+position = Vector2(1632, 608)
+tile_map_data = PackedByteArray("AAABAP3/AQAAAAAAAAABAP7/AQAAAAAAAAABAP//AQAAAAAAAAABAAAAAQAAAAAAAAABAAEAAQAAAAAAAAABAAIAAQAAAAAAAAABAAMAAQAAAAAAAAABAAQAAQAAAAAAAAABAAUAAQAAAAAAAAAAAAUAAQAAAAAAAAD//wUAAQAAAAAAAAD+/wUAAQAAAAAAAAD+//3/AQAAAAAAAAD+//7/AQAAAAAAAAD+////AQAAAAAAAAD+/wAAAQAAAAAAAAD+/wEAAQAAAAAAAAD+/wIAAQAAAAAAAAD+/wYAAQAAAAAAAAD+/wcAAQAAAAAAAAD+/wgAAQAAAAAAAAD+/wkAAQAAAAAAAAD+/woAAQAAAAAAAAD+/wsAAQAAAAAAAAD+/wwAAQAAAAAAAAD9/wwAAQAAAAAAAAD8/wwAAQAAAAAAAAD7/wwAAQAAAAAAAAD6/wwAAQAAAAAAAAD5/wwAAQAAAAAAAAD4/wwAAQAAAAAAAAD3/wwAAQAAAAAAAAD2/wwAAQAAAAAAAAD1/wwAAQAAAAAAAAD0/wwAAQAAAAAAAADz/wwAAQAAAAAAAADy/wwAAQAAAAAAAADx/wwAAQAAAAAAAADw/wwAAQAAAAAAAADv/wwAAQAAAAAAAADu/wwAAQAAAAAAAADt/wwAAQAAAAAAAADs/wwAAQAAAAAAAADr/wwAAQAAAAAAAADq/wwAAQAAAAAAAADp/wwAAQAAAAAAAADp/wkAAQAAAAAAAADp/wgAAQAAAAAAAADp/wcAAQAAAAAAAADp/wYAAQAAAAAAAADq/wYAAQAAAAAAAADr/wYAAQAAAAAAAADs/wYAAQAAAAAAAADt/wYAAQAAAAAAAAD9/wIAAQAAAAAAAAD8/wIAAQAAAAAAAAD8/wUAAQAAAAAAAAD9/wUAAQAAAAAAAAD8/wEAAQAAAAAAAAD8/wAAAQAAAAAAAAD8////AQAAAAAAAAD8//7/AQAAAAAAAAD7//7/AQAAAAAAAAD6//7/AQAAAAAAAAD5//7/AQAAAAAAAAD4//7/AQAAAAAAAAD3//7/AQAAAAAAAAD2//7/AQAAAAAAAAD1//7/AQAAAAAAAAD1//3/AQAAAAAAAAD1//z/AQAAAAAAAAD0//z/AQAAAAAAAADz//z/AQAAAAAAAADy//z/AQAAAAAAAADx//z/AQAAAAAAAADw//z/AQAAAAAAAADv//z/AQAAAAAAAADu//z/AQAAAAAAAADt//z/AQAAAAAAAADt//3/AQAAAAAAAADt//7/AQAAAAAAAADs//7/AQAAAAAAAADr//7/AQAAAAAAAADq//7/AQAAAAAAAADp//7/AQAAAAAAAADp////AQAAAAAAAADp/wAAAQAAAAAAAADp/wEAAQAAAAAAAADp/wIAAQAAAAAAAADp/wMAAQAAAAAAAAD4/wgAAQAAAAAAAAD5/wgAAQAAAAAAAAD6/wgAAQAAAAAAAAD7/wgAAQAAAAAAAAD8/wgAAQAAAAAAAAD9/wgAAQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Section 1/Rooms/Room3" unique_id=1499719697]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Section 1/Rooms/Room3" unique_id=1663108449]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 1/Rooms/Room3/RoomArea" unique_id=1678578008]
+polygon = PackedVector2Array(-32, -80, 32, -80, 32, 160, -128, 160, -128, 192, -64, 192, -64, 256, -256, 256, -256, 288, -64, 288, -64, 384, -704, 384, -704, 224, -576, 224, -576, 192, -704, 192, -704, -32, -576, -32, -576, -96, -352, -96, -352, -32, -128, -32, -128, 96, -32, 96)
+
+[node name="Room4" type="TileMapLayer" parent="Sections/Section 1/Rooms" unique_id=1342258715]
+position = Vector2(800, 768)
+tile_map_data = PackedByteArray("AAACAAEAAQAAAAAAAAACAAcAAQAAAAAAAAABAAcAAQAAAAAAAAAAAAcAAQAAAAAAAAD//wcAAQAAAAAAAAACAAIAAQAAAAAAAAABAAIAAQAAAAAAAAAAAAIAAQAAAAAAAAD//wIAAQAAAAAAAAD+/wIAAQAAAAAAAAD9/wIAAQAAAAAAAAACAP7/AQAAAAAAAAABAP7/AQAAAAAAAAAAAP7/AQAAAAAAAAACAPv/AQAAAAAAAAABAPv/AQAAAAAAAAAAAPv/AQAAAAAAAAD///v/AQAAAAAAAAD///r/AQAAAAAAAAD///n/AQAAAAAAAAD///j/AQAAAAAAAAD///f/AQAAAAAAAAD///b/AQAAAAAAAAD+//b/AQAAAAAAAAD9//b/AQAAAAAAAAD8//b/AQAAAAAAAAD7//b/AQAAAAAAAAD6//b/AQAAAAAAAAD5//b/AQAAAAAAAAD4//b/AQAAAAAAAAD3//b/AQAAAAAAAAD2//b/AQAAAAAAAAD1//b/AQAAAAAAAAD0//b/AQAAAAAAAADz//b/AQAAAAAAAADy//b/AQAAAAAAAADx//b/AQAAAAAAAADw//b/AQAAAAAAAADv//b/AQAAAAAAAADu//b/AQAAAAAAAADt//b/AQAAAAAAAADk//b/AQAAAAAAAADl//b/AQAAAAAAAADm//b/AQAAAAAAAADn//b/AQAAAAAAAADo//b/AQAAAAAAAADp//b/AQAAAAAAAADq//b/AQAAAAAAAADz//r/AQAAAAAAAADz//v/AQAAAAAAAADz//z/AQAAAAAAAADz//3/AQAAAAAAAADz//7/AQAAAAAAAADz////AQAAAAAAAADz/wIAAQAAAAAAAAD0/wIAAQAAAAAAAAD3/wAAAQAAAAAAAAD4/wAAAQAAAAAAAAD5/wAAAQAAAAAAAAD6/wAAAQAAAAAAAAD7/wAAAQAAAAAAAAD0//r/AQAAAAAAAAD1//r/AQAAAAAAAAD2//r/AQAAAAAAAAD3//r/AQAAAAAAAAD4//r/AQAAAAAAAAD///7/AQAAAAAAAAD1/wIAAQAAAAAAAADx/wIAAQAAAAAAAADy/wIAAQAAAAAAAADr//v/AQAAAAAAAADs//v/AQAAAAAAAADq//v/AQAAAAAAAADt//v/AQAAAAAAAADl//n/AQAAAAAAAADm//n/AQAAAAAAAADn//n/AQAAAAAAAADo//n/AQAAAAAAAADx//r/AQAAAAAAAADy//r/AQAAAAAAAADk//f/AQAAAAAAAADk//j/AQAAAAAAAADk//n/AQAAAAAAAADk//r/AQAAAAAAAADk//v/AQAAAAAAAADk//z/AQAAAAAAAADk//3/AQAAAAAAAADk//7/AQAAAAAAAADk////AQAAAAAAAADi/wIAAQAAAAAAAADj/wIAAQAAAAAAAADk/wIAAQAAAAAAAADl/wIAAQAAAAAAAADm/wIAAQAAAAAAAAD+/wcAAQAAAAAAAAD9/wcAAQAAAAAAAAD8/wcAAQAAAAAAAAD7/wcAAQAAAAAAAAD6/wcAAQAAAAAAAAD5/wcAAQAAAAAAAAD4/wcAAQAAAAAAAAD3/wcAAQAAAAAAAAD2/wcAAQAAAAAAAAD1/wcAAQAAAAAAAAD0/wcAAQAAAAAAAADz/wcAAQAAAAAAAADy/wcAAQAAAAAAAADx/wcAAQAAAAAAAADw/wcAAQAAAAAAAADv/wcAAQAAAAAAAADu/wcAAQAAAAAAAADt/wcAAQAAAAAAAADs/wcAAQAAAAAAAADr/wcAAQAAAAAAAADq/wcAAQAAAAAAAADp/wcAAQAAAAAAAADo/wcAAQAAAAAAAADn/wcAAQAAAAAAAADm/wcAAQAAAAAAAADl/wcAAQAAAAAAAADk/wcAAQAAAAAAAADk/wQAAQAAAAAAAADk/wMAAQAAAAAAAADz/wMAAQAAAAAAAADz/wQAAQAAAAAAAADl//3/AQAAAAAAAADm//3/AQAAAAAAAADn//3/AQAAAAAAAADo//3/AQAAAAAAAADx//7/AQAAAAAAAADy//7/AQAAAAAAAADw//7/AQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Section 1/Rooms/Room4" unique_id=2017851586]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Section 1/Rooms/Room4" unique_id=1170479082]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 1/Rooms/Room4/RoomArea" unique_id=1563192100]
+polygon = PackedVector2Array(-864, 96, -864, 224, 96, 224, 96, 96, -96, 96, -96, 64, 64, 64, 64, 32, 96, 32, 96, -32, -32, -32, -32, -64, 96, -64, 96, -128, -32, -128, -32, -288, -608, -288, -608, -416, -544, -416, -544, -480, -672, -480, -672, -288, -864, -288, -864, -224, -736, -224, -736, -192, -864, -192, -864, -96, -736, -96, -736, -64, -864, -64, -864, 64, -800, 64, -800, 96)
+
+[node name="Room5" type="TileMapLayer" parent="Sections/Section 1/Rooms" unique_id=343247040]
+position = Vector2(-224, 800)
+tile_map_data = PackedByteArray("AAADAP7/AQAAAAAAAAACAP7/AQAAAAAAAAABAP7/AQAAAAAAAAABAP3/AQAAAAAAAAABAPz/AQAAAAAAAAABAPv/AQAAAAAAAAABAPr/AQAAAAAAAAAAAPr/AQAAAAAAAAD///r/AQAAAAAAAAD+//r/AQAAAAAAAAD9//r/AQAAAAAAAAD6//r/AQAAAAAAAAD//wIAAQAAAAAAAAAAAAIAAQAAAAAAAAABAAIAAQAAAAAAAAACAAIAAQAAAAAAAAD3/wIAAQAAAAAAAAD4/wIAAQAAAAAAAAD5/wIAAQAAAAAAAAD6/wIAAQAAAAAAAAADAAYAAQAAAAAAAAACAAYAAQAAAAAAAAABAAYAAQAAAAAAAAAAAAYAAQAAAAAAAAD//wYAAQAAAAAAAAD+/wYAAQAAAAAAAAD9/wYAAQAAAAAAAAD8/wYAAQAAAAAAAAD7/wYAAQAAAAAAAAD6/wYAAQAAAAAAAAD3/wMAAQAAAAAAAAD3/wQAAQAAAAAAAAD3/wUAAQAAAAAAAAD3/wYAAQAAAAAAAAD2/wIAAQAAAAAAAAD1/wIAAQAAAAAAAAD0/wIAAQAAAAAAAAD0/wEAAQAAAAAAAAD0/wAAAQAAAAAAAAD0////AQAAAAAAAAD0//7/AQAAAAAAAAD0//3/AQAAAAAAAAD1//3/AQAAAAAAAAD2//3/AQAAAAAAAAD3//3/AQAAAAAAAAD3//r/AQAAAAAAAAD3//v/AQAAAAAAAAD3//z/AQAAAAAAAAD4//r/AQAAAAAAAAD5//r/AQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Section 1/Rooms/Room5" unique_id=1316257531]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Section 1/Rooms/Room5" unique_id=571285186]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 1/Rooms/Room5/RoomArea" unique_id=377957809]
+position = Vector2(6, 0)
+polygon = PackedVector2Array(122, 32, 122, -32, 26, -32, 26, -160, -102, -160, -102, -207, -166, -207, -166, -160, -262, -159, -262, -64, -358, -64, -358, 64, -166, 64, -166, 96, -262, 96, -262, 192, 122, 192, 122, 64, 90, 64, 90, 96, -38, 96, -38, 64, 58, 64, 58, 32)
+
+[node name="Room6" type="TileMapLayer" parent="Sections/Section 1/Rooms" unique_id=1827241080]
+position = Vector2(-352, 544)
+tile_map_data = PackedByteArray("AAD+/wEAAQAAAAAAAAD+/wAAAQAAAAAAAAD+////AQAAAAAAAAABAAEAAQAAAAAAAAABAAAAAQAAAAAAAAABAP//AQAAAAAAAAACAP//AQAAAAAAAAADAP//AQAAAAAAAAADAP7/AQAAAAAAAAADAP3/AQAAAAAAAAADAPz/AQAAAAAAAAADAPv/AQAAAAAAAAADAPr/AQAAAAAAAAACAPr/AQAAAAAAAAABAPr/AQAAAAAAAAAAAPr/AQAAAAAAAAD///r/AQAAAAAAAAD8//r/AQAAAAAAAAD7//r/AQAAAAAAAAD6//r/AQAAAAAAAAD5//r/AQAAAAAAAAD4//r/AQAAAAAAAAD3//r/AQAAAAAAAAD3//n/AQAAAAAAAAD2//n/AQAAAAAAAAD2//j/AQAAAAAAAAD1//j/AQAAAAAAAAD0//j/AQAAAAAAAADy//j/AQAAAAAAAADz//j/AQAAAAAAAADx//j/AQAAAAAAAADx//n/AQAAAAAAAADx//r/AQAAAAAAAADx//v/AQAAAAAAAADx//z/AQAAAAAAAADx////AQAAAAAAAADy////AQAAAAAAAADz////AQAAAAAAAAD0////AQAAAAAAAAD1////AQAAAAAAAAD2////AQAAAAAAAAD3////AQAAAAAAAAD4////AQAAAAAAAAD5////AQAAAAAAAAD6////AQAAAAAAAAD7////AQAAAAAAAAD8////AQAAAAAAAAD9////AQAAAAAAAAD8//n/AQAAAAAAAAD8//j/AQAAAAAAAAD8//f/AQAAAAAAAAD8//L/AQAAAAAAAAD8//P/AQAAAAAAAAD///n/AQAAAAAAAAD///j/AQAAAAAAAAD///f/AQAAAAAAAAAAAPf/AQAAAAAAAAABAPf/AQAAAAAAAAACAPf/AQAAAAAAAAACAPb/AQAAAAAAAAACAPX/AQAAAAAAAAACAPT/AQAAAAAAAAACAPP/AQAAAAAAAAABAPP/AQAAAAAAAAAAAPP/AQAAAAAAAAD///P/AQAAAAAAAAD///L/AQAAAAAAAAD8//T/AQAAAAAAAAD8//X/AQAAAAAAAAD8//b/AQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Section 1/Rooms/Room6" unique_id=910443673]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Section 1/Rooms/Room6" unique_id=369126987]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 1/Rooms/Room6/RoomArea" unique_id=569180646]
+polygon = PackedVector2Array(-32, 15, 32, 15, 32, -32, 96, -32, 96, -160, -32, -160, -32, -288, 64, -288, 64, -384, -32, -384, -32, -448, -96, -448, -96, -160, -288, -160, -288, -192, -320, -192, -320, -224, -448, -224, -448, -32, -32, -32)
+
+[node name="Room7" type="TileMapLayer" parent="Sections/Section 1/Rooms" unique_id=759819250]
+position = Vector2(-448, 1088)
+tile_map_data = PackedByteArray("AAD9//3/AQAAAAAAAAD8//3/AQAAAAAAAAD7//3/AQAAAAAAAAD6//3/AQAAAAAAAAD5//3/AQAAAAAAAAD4//3/AQAAAAAAAAD3//3/AQAAAAAAAAD3//7/AQAAAAAAAAD2//7/AQAAAAAAAAD2////AQAAAAAAAAD1////AQAAAAAAAAD1/wAAAQAAAAAAAAD0/wAAAQAAAAAAAAD0/wEAAQAAAAAAAAD0/wIAAQAAAAAAAAD0/wUAAQAAAAAAAAD1/wUAAQAAAAAAAAD2/wUAAQAAAAAAAAD3/wUAAQAAAAAAAAD4/wUAAQAAAAAAAAD5/wUAAQAAAAAAAAD6/wUAAQAAAAAAAAD7/wUAAQAAAAAAAAD8/wUAAQAAAAAAAAD9/wUAAQAAAAAAAAD+/wUAAQAAAAAAAAD//wUAAQAAAAAAAAAGAP3/AQAAAAAAAAAHAP3/AQAAAAAAAAAIAP3/AQAAAAAAAAABAP3/AQAAAAAAAAACAP3/AQAAAAAAAAADAP3/AQAAAAAAAAAEAP3/AQAAAAAAAAAFAP3/AQAAAAAAAAAIAP7/AQAAAAAAAAAJAP7/AQAAAAAAAAAJAP//AQAAAAAAAAAKAP//AQAAAAAAAAAAAAUAAQAAAAAAAAABAAUAAQAAAAAAAAABAAYAAQAAAAAAAAABAAcAAQAAAAAAAAABAAgAAQAAAAAAAAABAAkAAQAAAAAAAAABAAoAAQAAAAAAAAACAAoAAQAAAAAAAAADAAoAAQAAAAAAAAAEAAoAAQAAAAAAAAAHAAoAAQAAAAAAAAAIAAoAAQAAAAAAAAAJAAoAAQAAAAAAAAAKAAoAAQAAAAAAAAAKAAAAAQAAAAAAAAAKAAEAAQAAAAAAAAAKAAIAAQAAAAAAAAAKAAUAAQAAAAAAAAAKAAYAAQAAAAAAAAAKAAcAAQAAAAAAAAAKAAgAAQAAAAAAAAAKAAkAAQAAAAAAAAAIAAUAAQAAAAAAAAAJAAUAAQAAAAAAAAD+//3/AQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Section 1/Rooms/Room7" unique_id=1432681361]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Section 1/Rooms/Room7" unique_id=509648769]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 1/Rooms/Room7/RoomArea" unique_id=2000290893]
+polygon = PackedVector2Array(-352, 32, -256, -64, 256, -64, 320, 0, 320, 96, 352, 96, 352, 160, 256, 160, 256, 192, 320, 192, 320, 320, 64, 320, 64, 160, -352, 160)
+
+[node name="Room8" type="TileMapLayer" parent="Sections/Section 1/Rooms" unique_id=1685396189]
+position = Vector2(0, 1248)
+tile_map_data = PackedByteArray("AAD8//3/AQAAAAAAAAD9//3/AQAAAAAAAAD+//3/AQAAAAAAAAD///3/AQAAAAAAAAAAAP3/AQAAAAAAAAABAP3/AQAAAAAAAAABAPz/AQAAAAAAAAABAPv/AQAAAAAAAAABAPr/AQAAAAAAAAACAPr/AQAAAAAAAAADAPr/AQAAAAAAAAAEAPr/AQAAAAAAAAAFAPr/AQAAAAAAAAAGAPr/AQAAAAAAAAAHAPr/AQAAAAAAAAAIAPr/AQAAAAAAAAAJAPr/AQAAAAAAAAAKAPr/AQAAAAAAAAALAPr/AQAAAAAAAAAMAPr/AQAAAAAAAAANAPr/AQAAAAAAAAAOAPr/AQAAAAAAAAAOAPv/AQAAAAAAAAAOAPz/AQAAAAAAAAAPAPz/AQAAAAAAAAAQAPz/AQAAAAAAAAARAPz/AQAAAAAAAAARAP3/AQAAAAAAAAARAP7/AQAAAAAAAAARAP//AQAAAAAAAAASAP//AQAAAAAAAAASAAAAAQAAAAAAAAASAAEAAQAAAAAAAAD9/wAAAQAAAAAAAAD+/wAAAQAAAAAAAAD//wAAAQAAAAAAAAD//wEAAQAAAAAAAAD//wIAAQAAAAAAAAD//wMAAQAAAAAAAAAAAAMAAQAAAAAAAAABAAMAAQAAAAAAAAACAAMAAQAAAAAAAAADAAMAAQAAAAAAAAAEAAMAAQAAAAAAAAAFAAMAAQAAAAAAAAAGAAMAAQAAAAAAAAAHAAMAAQAAAAAAAAAKAAMAAQAAAAAAAAALAAMAAQAAAAAAAAAMAAMAAQAAAAAAAAANAAMAAQAAAAAAAAAOAAMAAQAAAAAAAAAPAAMAAQAAAAAAAAAQAAMAAQAAAAAAAAARAAMAAQAAAAAAAAASAAMAAQAAAAAAAAASAAIAAQAAAAAAAAAAAAEAAQAAAAAAAAAAAAIAAQAAAAAAAAABAAIAAQAAAAAAAAAHAAQAAQAAAAAAAAAKAAQAAQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Section 1/Rooms/Room8" unique_id=640968225]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Section 1/Rooms/Room8" unique_id=836787604]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 1/Rooms/Room8/RoomArea" unique_id=22660100]
+polygon = PackedVector2Array(-64, -64, -64, 0, 0, 0, 0, 32, 32, 32, 32, 64, 64, 64, 64, 96, 256, 96, 256, 128, 320, 128, 320, 96, 576, 96, 576, 0, 544, 0, 544, -96, 448, -96, 448, -160, 64, -160, 64, -64)
+
+[node name="Room9" type="TileMapLayer" parent="Sections/Section 1/Rooms" unique_id=880728399]
+position = Vector2(288, 1504)
+tile_map_data = PackedByteArray("AAD+//3/AQAAAAAAAAD+//7/AQAAAAAAAAABAP3/AQAAAAAAAAABAP7/AQAAAAAAAAACAP7/AQAAAAAAAAADAP7/AQAAAAAAAAAEAP7/AQAAAAAAAAAFAP7/AQAAAAAAAAAGAP7/AQAAAAAAAAAHAP7/AQAAAAAAAAAIAP7/AQAAAAAAAAAJAP7/AQAAAAAAAAAKAP7/AQAAAAAAAAALAP7/AQAAAAAAAAAMAP7/AQAAAAAAAAANAP7/AQAAAAAAAAAOAP7/AQAAAAAAAAAPAP7/AQAAAAAAAAAQAP7/AQAAAAAAAAARAP7/AQAAAAAAAAARAP//AQAAAAAAAAARAAAAAQAAAAAAAAARAAEAAQAAAAAAAAASAAEAAQAAAAAAAAATAAEAAQAAAAAAAAAUAAEAAQAAAAAAAAAVAAEAAQAAAAAAAAAWAAEAAQAAAAAAAAAWAAIAAQAAAAAAAAAWAAMAAQAAAAAAAAAWAAQAAQAAAAAAAAARAAUAAQAAAAAAAAASAAUAAQAAAAAAAAATAAUAAQAAAAAAAAAWAAUAAQAAAAAAAAARAAYAAQAAAAAAAAARAAcAAQAAAAAAAAARAAgAAQAAAAAAAAARAAkAAQAAAAAAAAARAAoAAQAAAAAAAAARAAsAAQAAAAAAAAARAAwAAQAAAAAAAAD+/wIAAQAAAAAAAAD//wIAAQAAAAAAAAAAAAIAAQAAAAAAAAABAAIAAQAAAAAAAAAQAAwAAQAAAAAAAAAPAAwAAQAAAAAAAAAOAAwAAQAAAAAAAAANAAwAAQAAAAAAAAAMAAwAAQAAAAAAAAALAAwAAQAAAAAAAAAKAAwAAQAAAAAAAAAJAAwAAQAAAAAAAAAIAAwAAQAAAAAAAAAHAAwAAQAAAAAAAAAGAAwAAQAAAAAAAAAFAAwAAQAAAAAAAAAEAAwAAQAAAAAAAAADAAwAAQAAAAAAAAACAAwAAQAAAAAAAAABAAwAAQAAAAAAAAAAAAwAAQAAAAAAAAD//wwAAQAAAAAAAAD+/wwAAQAAAAAAAAD9/wwAAQAAAAAAAADt//7/AQAAAAAAAADt////AQAAAAAAAADt/wAAAQAAAAAAAADt/wEAAQAAAAAAAADt/wIAAQAAAAAAAADt/wMAAQAAAAAAAADt/wQAAQAAAAAAAADt/wUAAQAAAAAAAADt/wYAAQAAAAAAAADt/wcAAQAAAAAAAADt/wgAAQAAAAAAAADt/wkAAQAAAAAAAADt/woAAQAAAAAAAADt/wsAAQAAAAAAAADt/wwAAQAAAAAAAADw//7/AQAAAAAAAADw////AQAAAAAAAADw/wAAAQAAAAAAAADw/wEAAQAAAAAAAADw/wIAAQAAAAAAAADw/wMAAQAAAAAAAADw/wQAAQAAAAAAAADx/wQAAQAAAAAAAADy/wQAAQAAAAAAAADz/wQAAQAAAAAAAAD0/wQAAQAAAAAAAAD1/wQAAQAAAAAAAAD2/wQAAQAAAAAAAAD3/wQAAQAAAAAAAAD4/wQAAQAAAAAAAAD4/wMAAQAAAAAAAAD4/wIAAQAAAAAAAAD4/wEAAQAAAAAAAAD4/wAAAQAAAAAAAAD4////AQAAAAAAAAD4//7/AQAAAAAAAAD5//7/AQAAAAAAAAD6//7/AQAAAAAAAAD7//7/AQAAAAAAAAD8//7/AQAAAAAAAAD9//7/AQAAAAAAAADw/wcAAQAAAAAAAADx/wcAAQAAAAAAAADy/wcAAQAAAAAAAADz/wcAAQAAAAAAAAD0/wcAAQAAAAAAAAD1/wcAAQAAAAAAAAD2/wcAAQAAAAAAAAD3/wcAAQAAAAAAAAD4/wcAAQAAAAAAAAD5/wcAAQAAAAAAAAD6/wcAAQAAAAAAAAD4/wgAAQAAAAAAAAD4/wkAAQAAAAAAAAD4/woAAQAAAAAAAAD4/wsAAQAAAAAAAAD4/wwAAQAAAAAAAAD5/wwAAQAAAAAAAAD6/wwAAQAAAAAAAAD7/wwAAQAAAAAAAAD8/wwAAQAAAAAAAADw/wgAAQAAAAAAAADw/wkAAQAAAAAAAADw/woAAQAAAAAAAADw/wsAAQAAAAAAAADw/wwAAQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Section 1/Rooms/Room9" unique_id=835088113]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Section 1/Rooms/Room9" unique_id=491104554]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 1/Rooms/Room9/RoomArea" unique_id=1844287757]
+polygon = PackedVector2Array(-576, -64, -576, 384, -512, 384, -512, 224, -160, 224, -160, 256, -224, 256, -224, 384, 544, 384, 544, 160, 640, 160, 640, 224, 704, 224, 704, 64, 544, 64, 544, -32, 32, -32, 32, -96, -32, -96, -32, -32, -224, -32, -224, 160, -512, 160, -512, -64)
+
+[node name="Room10" type="TileMapLayer" parent="Sections/Section 1/Rooms" unique_id=376284515]
+position = Vector2(-256, 2048)
+tile_map_data = PackedByteArray("AAD+//v/AQAAAAAAAAD9//v/AQAAAAAAAAD8//v/AQAAAAAAAAD7//v/AQAAAAAAAAD7//z/AQAAAAAAAAD7//3/AQAAAAAAAAD7//7/AQAAAAAAAAD7////AQAAAAAAAAABAPv/AQAAAAAAAAACAPv/AQAAAAAAAAADAPv/AQAAAAAAAAAEAPv/AQAAAAAAAAAFAPv/AQAAAAAAAAAFAPz/AQAAAAAAAAAFAP3/AQAAAAAAAAAFAP7/AQAAAAAAAAAFAP//AQAAAAAAAAACAP7/AQAAAAAAAAADAP7/AQAAAAAAAAAEAP7/AQAAAAAAAAABAP7/AQAAAAAAAAD7/wAAAQAAAAAAAAD7/wEAAQAAAAAAAAD7/wIAAQAAAAAAAAD7/wMAAQAAAAAAAAD8/wAAAQAAAAAAAAD9/wAAAQAAAAAAAAAFAAAAAQAAAAAAAAAFAAEAAQAAAAAAAAAFAAIAAQAAAAAAAAAFAAMAAQAAAAAAAAAFAAQAAQAAAAAAAAACAAQAAQAAAAAAAAADAAQAAQAAAAAAAAAEAAQAAQAAAAAAAAACAAUAAQAAAAAAAAACAAYAAQAAAAAAAAACAAcAAQAAAAAAAAACAAgAAQAAAAAAAAACAAkAAQAAAAAAAAACAAoAAQAAAAAAAAACAAsAAQAAAAAAAAACAAwAAQAAAAAAAAACAA0AAQAAAAAAAAACAA4AAQAAAAAAAAACAA8AAQAAAAAAAAACABAAAQAAAAAAAAADABAAAQAAAAAAAAAEABAAAQAAAAAAAAAFABAAAQAAAAAAAAD7/wYAAQAAAAAAAAD7/wcAAQAAAAAAAAD7/wgAAQAAAAAAAAD7/wkAAQAAAAAAAAD7/woAAQAAAAAAAAD7/wsAAQAAAAAAAAD7/wwAAQAAAAAAAAD7/w0AAQAAAAAAAAD7/w4AAQAAAAAAAAD7/w8AAQAAAAAAAAD7/xAAAQAAAAAAAAD7/xEAAQAAAAAAAAAAAAYAAQAAAAAAAAABAAYAAQAAAAAAAAD6/xEAAQAAAAAAAAD6/xQAAQAAAAAAAAD7/xQAAQAAAAAAAAD8/xQAAQAAAAAAAAD9/xQAAQAAAAAAAAD+/xQAAQAAAAAAAAD//xQAAQAAAAAAAAAAABQAAQAAAAAAAAABABQAAQAAAAAAAAACABQAAQAAAAAAAAADABQAAQAAAAAAAAAEABQAAQAAAAAAAAAFABQAAQAAAAAAAAAFABEAAQAAAAAAAAD7/wQAAQAAAAAAAAD7/wUAAQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Section 1/Rooms/Room10" unique_id=853462292]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Section 1/Rooms/Room10" unique_id=1842297856]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 1/Rooms/Room10/RoomArea" unique_id=918113976]
+polygon = PackedVector2Array(-128, -128, 160, -128, 160, -64, 32, -64, 32, -32, 160, -32, 160, 128, 64, 128, 64, 192, 0, 192, 0, 224, 64, 224, 64, 544, 160, 544, 160, 576, 224, 576, 224, 641, -128, 640, -160, 640, -160, 576, -128, 576, -128, 32, -64, 32, -64, 0, -128, 0)
+
+[node name="Room11" type="TileMapLayer" parent="Sections/Section 1/Rooms" unique_id=1362748255]
+position = Vector2(-576, 2656)
+tile_map_data = PackedByteArray("AAADAP7/AQAAAAAAAAADAAEAAQAAAAAAAAACAAEAAQAAAAAAAAABAAEAAQAAAAAAAAAAAAEAAQAAAAAAAAD//wEAAQAAAAAAAAD+/wEAAQAAAAAAAAD9/wEAAQAAAAAAAAD8/wEAAQAAAAAAAAD7/wEAAQAAAAAAAAADAP3/AQAAAAAAAAADAPz/AQAAAAAAAAADAPv/AQAAAAAAAAADAPr/AQAAAAAAAAADAPn/AQAAAAAAAAACAPn/AQAAAAAAAAABAPn/AQAAAAAAAAAAAPn/AQAAAAAAAAD///n/AQAAAAAAAAD+//n/AQAAAAAAAAD9//n/AQAAAAAAAAD8//n/AQAAAAAAAAD7//n/AQAAAAAAAAD6//n/AQAAAAAAAAD5//n/AQAAAAAAAAD2/wEAAQAAAAAAAAD3/wEAAQAAAAAAAAD4/wEAAQAAAAAAAAD5/wEAAQAAAAAAAAD6/wEAAQAAAAAAAAD2//n/AQAAAAAAAAD2//r/AQAAAAAAAAD2//v/AQAAAAAAAAD2//z/AQAAAAAAAAD2//3/AQAAAAAAAAD2//7/AQAAAAAAAAD2////AQAAAAAAAAD2/wAAAQAAAAAAAAD3//n/AQAAAAAAAAD4//n/AQAAAAAAAAD3//z/AQAAAAAAAAD4//z/AQAAAAAAAAD5//z/AQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Section 1/Rooms/Room11" unique_id=2012463581]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Section 1/Rooms/Room11" unique_id=1297904152]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 1/Rooms/Room11/RoomArea" unique_id=2014403583]
+polygon = PackedVector2Array(128, -32, 128, 32, -288, 32, -288, -96, -192, -96, -192, -128, -288, -128, -288, -192, 96, -192, 96, -32)
+
+[node name="Room12" type="TileMapLayer" parent="Sections/Section 1/Rooms" unique_id=73535599]
+position = Vector2(64, 2656)
+tile_map_data = PackedByteArray("AAD8//7/AQAAAAAAAAD9//7/AQAAAAAAAAD+//7/AQAAAAAAAAD///7/AQAAAAAAAAAAAP7/AQAAAAAAAAABAP7/AQAAAAAAAAACAP7/AQAAAAAAAAADAP7/AQAAAAAAAAADAP3/AQAAAAAAAAADAPz/AQAAAAAAAAAGAPz/AQAAAAAAAAAGAP3/AQAAAAAAAAAGAP7/AQAAAAAAAAAHAP7/AQAAAAAAAAAIAP7/AQAAAAAAAAAJAP7/AQAAAAAAAAAKAP7/AQAAAAAAAAALAP7/AQAAAAAAAAAMAP7/AQAAAAAAAAANAP7/AQAAAAAAAAD8/wEAAQAAAAAAAAD9/wEAAQAAAAAAAAD+/wEAAQAAAAAAAAD//wEAAQAAAAAAAAAAAAEAAQAAAAAAAAABAAEAAQAAAAAAAAACAAEAAQAAAAAAAAADAAEAAQAAAAAAAAAEAAEAAQAAAAAAAAAFAAEAAQAAAAAAAAAGAAEAAQAAAAAAAAAHAAEAAQAAAAAAAAAIAAEAAQAAAAAAAAAJAAEAAQAAAAAAAAAKAAEAAQAAAAAAAAALAAEAAQAAAAAAAAAMAAEAAQAAAAAAAAANAAEAAQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Section 1/Rooms/Room12" unique_id=447165632]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Section 1/Rooms/Room12" unique_id=70919364]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 1/Rooms/Room12/RoomArea" unique_id=667078355]
+polygon = PackedVector2Array(-64, -32, -64, 32, 480, 32, 480, -31, 192, -32, 192, -96, 128, -96, 128, -32)
+
+[node name="Room13" type="TileMapLayer" parent="Sections/Section 1/Rooms" unique_id=390706911]
+position = Vector2(256, 2432)
+tile_map_data = PackedByteArray("AAAAAAIAAQAAAAAAAAAAAAEAAQAAAAAAAAD9/wIAAQAAAAAAAAD9/wEAAQAAAAAAAAD8/wEAAQAAAAAAAAD7/wEAAQAAAAAAAAD6/wEAAQAAAAAAAAD5/wEAAQAAAAAAAAD5/wAAAQAAAAAAAAD5////AQAAAAAAAAD5//7/AQAAAAAAAAD5//3/AQAAAAAAAAD4//3/AQAAAAAAAAD3//3/AQAAAAAAAAD3//z/AQAAAAAAAAD3//v/AQAAAAAAAAD3//r/AQAAAAAAAAD4//r/AQAAAAAAAAD5//r/AQAAAAAAAAD5//n/AQAAAAAAAAD5//j/AQAAAAAAAAD5//f/AQAAAAAAAAD7//f/AQAAAAAAAAD8//f/AQAAAAAAAAD9//f/AQAAAAAAAAD+//f/AQAAAAAAAAD///f/AQAAAAAAAAAAAPf/AQAAAAAAAAD6//f/AQAAAAAAAAABAPf/AQAAAAAAAAACAPf/AQAAAAAAAAADAPf/AQAAAAAAAAAEAPf/AQAAAAAAAAAFAPf/AQAAAAAAAAAGAPf/AQAAAAAAAAAHAPf/AQAAAAAAAAAIAPf/AQAAAAAAAAAJAPf/AQAAAAAAAAAKAPf/AQAAAAAAAAABAAEAAQAAAAAAAAACAAEAAQAAAAAAAAACAAAAAQAAAAAAAAACAP//AQAAAAAAAAADAP//AQAAAAAAAAAEAP//AQAAAAAAAAAFAP//AQAAAAAAAAAGAP//AQAAAAAAAAAHAP//AQAAAAAAAAAIAP//AQAAAAAAAAAJAP//AQAAAAAAAAAKAP//AQAAAAAAAAAKAP7/AQAAAAAAAAAKAP3/AQAAAAAAAAAKAPz/AQAAAAAAAAAKAPv/AQAAAAAAAAAHAPv/AQAAAAAAAAAIAPv/AQAAAAAAAAAJAPv/AQAAAAAAAAAKAPj/AQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Section 1/Rooms/Room13" unique_id=1433897113]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Section 1/Rooms/Room13" unique_id=727605760]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 1/Rooms/Room13/RoomArea" unique_id=1919802943]
+polygon = PackedVector2Array(-64, 96, 0, 96, 0, 33, 64, 32, 64, -32, 320, -32, 320, -128, 224, -128, 224, -160, 320, -160, 320, -256, -192, -256, -192, -160, -256, -160, -256, -96, -192, -96, -192, 31, -64, 32)
+
+[node name="Room14" type="TileMapLayer" parent="Sections/Section 1/Rooms" unique_id=2082810103]
+position = Vector2(672, 2240)
+tile_map_data = PackedByteArray("AAD+//7/AQAAAAAAAAD///7/AQAAAAAAAAAAAP7/AQAAAAAAAAABAP7/AQAAAAAAAAACAP7/AQAAAAAAAAAHAO//AQAAAAAAAAAHAPD/AQAAAAAAAAAHAPH/AQAAAAAAAAAHAPL/AQAAAAAAAAAHAPP/AQAAAAAAAAAHAPT/AQAAAAAAAAAHAPX/AQAAAAAAAAAHAPb/AQAAAAAAAAAHAPf/AQAAAAAAAAAHAPj/AQAAAAAAAAAHAPn/AQAAAAAAAAAHAPr/AQAAAAAAAAAHAPv/AQAAAAAAAAAHAPz/AQAAAAAAAAAHAP3/AQAAAAAAAAAHAP7/AQAAAAAAAAAGAP7/AQAAAAAAAAAFAP7/AQAAAAAAAAAEAP7/AQAAAAAAAAADAP7/AQAAAAAAAAD+/wEAAQAAAAAAAAD//wEAAQAAAAAAAAAAAAEAAQAAAAAAAAABAAEAAQAAAAAAAAACAAEAAQAAAAAAAAADAAEAAQAAAAAAAAAEAAEAAQAAAAAAAAAFAAEAAQAAAAAAAAAGAAEAAQAAAAAAAAAHAAEAAQAAAAAAAAAIAAEAAQAAAAAAAAAJAAEAAQAAAAAAAAAKAAEAAQAAAAAAAAAKAO//AQAAAAAAAAAKAPD/AQAAAAAAAAAKAPH/AQAAAAAAAAAKAPL/AQAAAAAAAAAKAPP/AQAAAAAAAAAKAPT/AQAAAAAAAAAKAPX/AQAAAAAAAAAKAPb/AQAAAAAAAAAKAPf/AQAAAAAAAAAKAPj/AQAAAAAAAAAKAPn/AQAAAAAAAAAKAPr/AQAAAAAAAAAKAPv/AQAAAAAAAAAKAPz/AQAAAAAAAAAKAP3/AQAAAAAAAAAKAP7/AQAAAAAAAAAKAP//AQAAAAAAAAAKAAAAAQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Section 1/Rooms/Room14" unique_id=1278930633]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Section 1/Rooms/Room14" unique_id=496345728]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 1/Rooms/Room14/RoomArea" unique_id=2044255511]
+polygon = PackedVector2Array(256, -480, 320, -480, 320, 32, -64, 32, -64, -32, 256, -32)
+
+[node name="Room15" type="TileMapLayer" parent="Sections/Section 1/Rooms" unique_id=1656881037]
+position = Vector2(544, 2624)
+tile_map_data = PackedByteArray("AAD/////AQAAAAAAAAAAAP//AQAAAAAAAAABAP//AQAAAAAAAAACAP//AQAAAAAAAAADAP//AQAAAAAAAAADAP7/AQAAAAAAAAADAP3/AQAAAAAAAAADAPz/AQAAAAAAAAADAPv/AQAAAAAAAAADAPr/AQAAAAAAAAAEAPr/AQAAAAAAAAAFAPr/AQAAAAAAAAAGAPr/AQAAAAAAAAAHAPr/AQAAAAAAAAAIAPr/AQAAAAAAAAAJAPr/AQAAAAAAAAAKAPr/AQAAAAAAAAALAPr/AQAAAAAAAAAMAPr/AQAAAAAAAAANAPr/AQAAAAAAAAAGAP3/AQAAAAAAAAAGAP7/AQAAAAAAAAAGAP//AQAAAAAAAAAHAP3/AQAAAAAAAAAIAP3/AQAAAAAAAAAJAP3/AQAAAAAAAAAKAP3/AQAAAAAAAAALAP3/AQAAAAAAAAAMAP3/AQAAAAAAAAANAP3/AQAAAAAAAAANAPv/AQAAAAAAAAANAPz/AQAAAAAAAAD//wIAAQAAAAAAAAAAAAIAAQAAAAAAAAABAAIAAQAAAAAAAAACAAIAAQAAAAAAAAADAAIAAQAAAAAAAAAEAAIAAQAAAAAAAAAFAAIAAQAAAAAAAAAGAAIAAQAAAAAAAAAHAAIAAQAAAAAAAAAIAAIAAQAAAAAAAAAJAAIAAQAAAAAAAAAKAAIAAQAAAAAAAAALAAIAAQAAAAAAAAAMAAIAAQAAAAAAAAANAAIAAQAAAAAAAAAHAP//AQAAAAAAAAAIAP//AQAAAAAAAAAJAP//AQAAAAAAAAAKAP//AQAAAAAAAAALAP//AQAAAAAAAAAMAP//AQAAAAAAAAANAP//AQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Section 1/Rooms/Room15" unique_id=1933021632]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Section 1/Rooms/Room15" unique_id=1840076304]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 1/Rooms/Room15/RoomArea" unique_id=1363681833]
+polygon = PackedVector2Array(416, 0, 416, 64, 32, 64, 32, 0, 128, 0, 128, -160, 416, -160, 416, -96, 192, -96, 192, 0)
+
+[node name="Room16" type="TileMapLayer" parent="Sections/Section 1/Rooms" unique_id=234739437]
+position = Vector2(1056, 2656)
+tile_map_data = PackedByteArray("AAD+//7/AQAAAAAAAAD///7/AQAAAAAAAAAAAP7/AQAAAAAAAAABAP7/AQAAAAAAAAABAP3/AQAAAAAAAAACAP3/AQAAAAAAAAACAPz/AQAAAAAAAAADAPz/AQAAAAAAAAD+/wEAAQAAAAAAAAD//wEAAQAAAAAAAAAAAAEAAQAAAAAAAAABAAEAAQAAAAAAAAACAAEAAQAAAAAAAAADAAEAAQAAAAAAAAADAPv/AQAAAAAAAAADAPr/AQAAAAAAAAADAPn/AQAAAAAAAAADAPj/AQAAAAAAAAADAPf/AQAAAAAAAAADAPb/AQAAAAAAAAADAPX/AQAAAAAAAAADAPT/AQAAAAAAAAADAPP/AQAAAAAAAAADAPL/AQAAAAAAAAAEAPL/AQAAAAAAAAAFAPL/AQAAAAAAAAAGAPL/AQAAAAAAAAAHAPL/AQAAAAAAAAAIAPL/AQAAAAAAAAAJAPL/AQAAAAAAAAAKAPL/AQAAAAAAAAALAPL/AQAAAAAAAAAMAPL/AQAAAAAAAAANAPL/AQAAAAAAAAAOAPL/AQAAAAAAAAAPAPL/AQAAAAAAAAAQAPL/AQAAAAAAAAARAPL/AQAAAAAAAAASAPL/AQAAAAAAAAATAPL/AQAAAAAAAAAUAPL/AQAAAAAAAAAVAPL/AQAAAAAAAAAWAPL/AQAAAAAAAAAXAPL/AQAAAAAAAAAYAPL/AQAAAAAAAAAZAPL/AQAAAAAAAAAaAPL/AQAAAAAAAAAbAPL/AQAAAAAAAAAEAAEAAQAAAAAAAAAFAAEAAQAAAAAAAAAGAAEAAQAAAAAAAAAHAAEAAQAAAAAAAAAIAAEAAQAAAAAAAAAJAAEAAQAAAAAAAAAKAAEAAQAAAAAAAAALAAEAAQAAAAAAAAAMAAEAAQAAAAAAAAANAAEAAQAAAAAAAAAOAAEAAQAAAAAAAAAPAAEAAQAAAAAAAAAQAAEAAQAAAAAAAAARAAEAAQAAAAAAAAASAAEAAQAAAAAAAAATAAEAAQAAAAAAAAAUAAEAAQAAAAAAAAAVAAEAAQAAAAAAAAAWAAEAAQAAAAAAAAAXAAEAAQAAAAAAAAAYAAEAAQAAAAAAAAAZAAEAAQAAAAAAAAAaAAEAAQAAAAAAAAAbAAEAAAAAAAAAAAAbAPP/AQAAAAAAAAAbAPT/AQAAAAAAAAAbAPX/AQAAAAAAAAAbAPb/AQAAAAAAAAAbAPf/AQAAAAAAAAAbAPj/AQAAAAAAAAAbAPn/AQAAAAAAAAAbAPr/AQAAAAAAAAAbAPv/AQAAAAAAAAAbAPz/AQAAAAAAAAAbAP3/AQAAAAAAAAAcAP3/AQAAAAAAAAAdAP3/AQAAAAAAAAAeAP3/AQAAAAAAAAAfAP3/AQAAAAAAAAAgAP3/AQAAAAAAAAAcAAEAAQAAAAAAAAAdAAEAAQAAAAAAAAAeAAEAAQAAAAAAAAAfAAEAAQAAAAAAAAAgAAEAAQAAAAAAAAAgAP7/AQAAAAAAAAAgAP//AQAAAAAAAAAgAAAAAQAAAAAAAAAbAP7/AAAAAAAAAAAbAP//AAAAAAAAAAAbAAAAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Section 1/Rooms/Room16" unique_id=224788498]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Section 1/Rooms/Room16" unique_id=1099709675]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 1/Rooms/Room16/RoomArea" unique_id=1685785098]
+polygon = PackedVector2Array(-64, -32, -64, 32, 1024, 32, 1024, -64, 864, -64, 864, -416, 128, -416, 128, -128, 32, -32)
+
+[node name="Room17" type="TileMapLayer" parent="Sections/Section 1/Rooms" unique_id=1522537329]
+position = Vector2(1696, 960)
+tile_map_data = PackedByteArray("AAD9//7/AQAAAAAAAAD+//7/AQAAAAAAAAD///7/AQAAAAAAAAAAAP7/AQAAAAAAAAABAP7/AQAAAAAAAAACAP7/AQAAAAAAAAADAP7/AQAAAAAAAAAEAP7/AQAAAAAAAAAFAP7/AQAAAAAAAAAGAP7/AQAAAAAAAAAHAP7/AQAAAAAAAAAIAP7/AQAAAAAAAAAIAP3/AQAAAAAAAAALAP3/AQAAAAAAAAALAP7/AQAAAAAAAAALAP//AQAAAAAAAAALAAAAAQAAAAAAAAALAAEAAQAAAAAAAAD9/wEAAQAAAAAAAAD+/wEAAQAAAAAAAAD//wEAAQAAAAAAAAAAAAEAAQAAAAAAAAABAAEAAQAAAAAAAAACAAEAAQAAAAAAAAADAAEAAQAAAAAAAAAEAAEAAQAAAAAAAAAFAAEAAQAAAAAAAAAGAAEAAQAAAAAAAAAHAAEAAQAAAAAAAAAIAAEAAQAAAAAAAAAJAAEAAQAAAAAAAAAKAAEAAQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Section 1/Rooms/Room17" unique_id=657440542]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Section 1/Rooms/Room17" unique_id=1214750149]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 1/Rooms/Room17/RoomArea" unique_id=1413238849]
+polygon = PackedVector2Array(-96, -32, -96, 32, 352, 32, 352, -64, 288, -64, 288, -32)
+
+[node name="Room18" type="TileMapLayer" parent="Sections/Section 1/Rooms" unique_id=1851176351]
+position = Vector2(-928, 1216)
+tile_map_data = PackedByteArray("AAACAP7/AQAAAAAAAAABAP7/AQAAAAAAAAAAAP7/AQAAAAAAAAACAAEAAQAAAAAAAAABAAEAAQAAAAAAAAAAAAEAAQAAAAAAAAD//wEAAQAAAAAAAAAAAP3/AQAAAAAAAAD///3/AQAAAAAAAAD+/wEAAQAAAAAAAAD9/wEAAQAAAAAAAAD8/wEAAQAAAAAAAAD7/wEAAQAAAAAAAAD6/wEAAQAAAAAAAAD5/wEAAQAAAAAAAAD4/wEAAQAAAAAAAAD3/wEAAQAAAAAAAAD3/wAAAQAAAAAAAAD2/wAAAQAAAAAAAAD1/wAAAQAAAAAAAAD0/wAAAQAAAAAAAADz/wAAAQAAAAAAAADy/wAAAQAAAAAAAADx/wAAAQAAAAAAAADw/wAAAQAAAAAAAADv/wAAAQAAAAAAAADv////AQAAAAAAAADu////AQAAAAAAAADt////AQAAAAAAAADs////AQAAAAAAAADr////AQAAAAAAAADq////AQAAAAAAAADq//7/AQAAAAAAAADq//3/AQAAAAAAAADq//z/AQAAAAAAAADq//v/AQAAAAAAAADq//r/AQAAAAAAAADq//n/AQAAAAAAAADq//j/AQAAAAAAAADq//f/AQAAAAAAAADr//f/AQAAAAAAAADs//f/AQAAAAAAAADt//f/AQAAAAAAAADu//f/AQAAAAAAAADv//f/AQAAAAAAAADw//f/AQAAAAAAAADw//b/AQAAAAAAAADw//X/AQAAAAAAAADx//X/AQAAAAAAAADy//X/AQAAAAAAAADz//X/AQAAAAAAAAD0//X/AQAAAAAAAAD1//X/AQAAAAAAAAD2//X/AQAAAAAAAAD3//X/AQAAAAAAAAD///z/AQAAAAAAAAD///v/AQAAAAAAAAD///r/AQAAAAAAAAD///n/AQAAAAAAAAD///j/AQAAAAAAAAD///f/AQAAAAAAAAD///b/AQAAAAAAAAD+//b/AQAAAAAAAAD+//X/AQAAAAAAAAD4//X/AQAAAAAAAAD5//X/AQAAAAAAAAD6//X/AQAAAAAAAAD9//X/AQAAAAAAAADz//v/AQAAAAAAAAD0//v/AQAAAAAAAAD1//v/AQAAAAAAAAD2//v/AQAAAAAAAAD3//v/AQAAAAAAAAD4//v/AQAAAAAAAAD7//n/AQAAAAAAAAD8//n/AQAAAAAAAAD9//n/AQAAAAAAAAD+//n/AQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Section 1/Rooms/Room18" unique_id=621930031]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Section 1/Rooms/Room18" unique_id=239223309]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 1/Rooms/Room18/RoomArea" unique_id=2121754441]
+polygon = PackedVector2Array(96, -32, 96, 32, -256, 32, -256, 0, -512, 0, -512, -32, -672, -32, -672, -256, -480, -256, -480, -320, -160, -320, -160, -352, -96, -352, -32, -288, -32, -224, -160, -224, -160, -192, -32, -192, -32, -95, 32, -32)
+
+[node name="Platforms" type="Node" parent="Sections/Section 1/Rooms/Room18" unique_id=56488606]
+
+[node name="Spawners" type="Node" parent="Sections/Section 1/Rooms/Room18" unique_id=636783639]
+
+[node name="Enemies" type="Node" parent="Sections/Section 1/Rooms/Room18" unique_id=11087615]
+
+[node name="Room19" type="TileMapLayer" parent="Sections/Section 1/Rooms" unique_id=969191616]
+position = Vector2(-960, 480)
+tile_map_data = PackedByteArray("AAADAP7/AQAAAAAAAAACAP7/AQAAAAAAAAACAP3/AQAAAAAAAAACAPz/AQAAAAAAAAABAPz/AQAAAAAAAAAAAPz/AQAAAAAAAAD///z/AQAAAAAAAAD+//z/AQAAAAAAAAD9//z/AQAAAAAAAAD8//z/AQAAAAAAAAD7//z/AQAAAAAAAAD6//z/AQAAAAAAAAD5//z/AQAAAAAAAAD4//z/AQAAAAAAAAD3//z/AQAAAAAAAAD2//z/AQAAAAAAAAD1//z/AQAAAAAAAAD1////AQAAAAAAAAD2////AQAAAAAAAAD3////AQAAAAAAAAD4////AQAAAAAAAAD5////AQAAAAAAAAD6////AQAAAAAAAAD9////AQAAAAAAAAD+////AQAAAAAAAAD/////AQAAAAAAAAD//wAAAQAAAAAAAAD//wEAAQAAAAAAAAAAAAEAAQAAAAAAAAABAAEAAQAAAAAAAAACAAEAAQAAAAAAAAADAAEAAQAAAAAAAAD6/wAAAQAAAAAAAAD6/wEAAQAAAAAAAAD6/wIAAQAAAAAAAAD9/wAAAQAAAAAAAAD9/wEAAQAAAAAAAAD9/wIAAQAAAAAAAAD9/wMAAQAAAAAAAAD+/wMAAQAAAAAAAAD6/wYAAQAAAAAAAAD7/wYAAQAAAAAAAAD7/wcAAQAAAAAAAAD7/wgAAQAAAAAAAAD7/wkAAQAAAAAAAAD7/woAAQAAAAAAAAD7/wsAAQAAAAAAAAD+/wsAAQAAAAAAAAD+/woAAQAAAAAAAAD+/wkAAQAAAAAAAAD+/wgAAQAAAAAAAAD+/wcAAQAAAAAAAAD+/wYAAQAAAAAAAAD+/wUAAQAAAAAAAAD+/wQAAQAAAAAAAAD6/wMAAQAAAAAAAAD5/wMAAQAAAAAAAAD4/wMAAQAAAAAAAAD4/wIAAQAAAAAAAAD0/wIAAQAAAAAAAAD0/wMAAQAAAAAAAAD0/wQAAQAAAAAAAAD0/wUAAQAAAAAAAAD0/wYAAQAAAAAAAAD1/wYAAQAAAAAAAAD2/wYAAQAAAAAAAAD3/wYAAQAAAAAAAAD4/wYAAQAAAAAAAAD5/wYAAQAAAAAAAAD1/wIAAQAAAAAAAAD2/wIAAQAAAAAAAAD3/wIAAQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Section 1/Rooms/Room19" unique_id=461963152]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Section 1/Rooms/Room19" unique_id=1064777586]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 1/Rooms/Room19/RoomArea" unique_id=1486445876]
+polygon = PackedVector2Array(-352, -96, -352, -32, -160, -32, -160, 128, -256, 128, -256, 96, -352, 96, -352, 192, -128, 192, -128, 352, -64, 352, -64, 128, -96, 128, -96, -32, 0, -32, 0, 32, 128, 32, 128, -32, 64, -32, 64, -96)
+
+[node name="Platforms" type="Node" parent="Sections/Section 1/Rooms/Room19" unique_id=769890877]
+
+[node name="Spawners" type="Node" parent="Sections/Section 1/Rooms/Room19" unique_id=1747914327]
+
+[node name="Enemies" type="Node" parent="Sections/Section 1/Rooms/Room19" unique_id=800116784]
+
+[node name="Section 2" type="Node" parent="Sections" unique_id=1376257499]
+
+[node name="Rooms" type="Node" parent="Sections/Section 2" unique_id=300479019]
+
+[node name="Room1" type="TileMapLayer" parent="Sections/Section 2/Rooms" unique_id=1215536244]
+position = Vector2(-352, -352)
+tile_map_data = PackedByteArray("AAD//wEAAQAAAAAAAAAAAAEAAQAAAAAAAAABAAEAAQAAAAAAAAACAAEAAQAAAAAAAAADAAEAAQAAAAAAAAAEAAEAAQAAAAAAAAAFAAEAAQAAAAAAAAAGAAEAAQAAAAAAAAAHAAEAAQAAAAAAAAAIAAEAAQAAAAAAAAAJAAEAAQAAAAAAAAAKAAEAAQAAAAAAAAALAAEAAQAAAAAAAAAMAAEAAQAAAAAAAAANAAEAAQAAAAAAAAAOAAEAAQAAAAAAAAAPAAEAAQAAAAAAAAAQAAEAAQAAAAAAAAAQAAAAAQAAAAAAAAAQAP//AQAAAAAAAAAQAP7/AQAAAAAAAAAQAP3/AQAAAAAAAAAQAPz/AQAAAAAAAAAQAPv/AQAAAAAAAAD///7/AQAAAAAAAAAAAP7/AQAAAAAAAAABAP7/AQAAAAAAAAACAP7/AQAAAAAAAAADAP7/AQAAAAAAAAAEAP7/AQAAAAAAAAAFAP7/AQAAAAAAAAAGAP7/AQAAAAAAAAAHAP7/AQAAAAAAAAAIAP7/AQAAAAAAAAAJAP7/AQAAAAAAAAAKAP7/AQAAAAAAAAAKAP3/AQAAAAAAAAAKAPz/AQAAAAAAAAAKAPv/AQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Section 2/Rooms/Room1" unique_id=343993525]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Section 2/Rooms/Room1" unique_id=74849272]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 2/Rooms/Room1/RoomArea" unique_id=329927637]
+polygon = PackedVector2Array(352, -160, 512, -160, 512, 32, -64, 32, -64, -32, 352, -32)
+
+[node name="Platforms" type="Node" parent="Sections/Section 2/Rooms/Room1" unique_id=1898121610]
+
+[node name="Spawners" type="Node" parent="Sections/Section 2/Rooms/Room1" unique_id=856504448]
+
+[node name="Enemies" type="Node" parent="Sections/Section 2/Rooms/Room1" unique_id=460457989]
+
+[node name="Room2" type="TileMapLayer" parent="Sections/Section 2/Rooms" unique_id=1639268896]
+position = Vector2(64, -576)
+tile_map_data = PackedByteArray("AAD9/wEAAQAAAAAAAAD8/wEAAQAAAAAAAAD7/wEAAQAAAAAAAAADAAEAAQAAAAAAAAAEAAEAAQAAAAAAAAAFAAAAAQAAAAAAAAD7/wAAAQAAAAAAAAD6/wAAAQAAAAAAAAD6////AQAAAAAAAAD5////AQAAAAAAAAD5//7/AQAAAAAAAAD5//r/AQAAAAAAAAD5//n/AQAAAAAAAAAEAAAAAQAAAAAAAAAFAP//AQAAAAAAAAAFAP7/AQAAAAAAAAAFAP3/AQAAAAAAAAAFAPz/AQAAAAAAAAAFAPv/AQAAAAAAAAAFAPr/AQAAAAAAAAAFAPn/AQAAAAAAAAD5//j/AQAAAAAAAAD5//f/AQAAAAAAAAD5//b/AQAAAAAAAAD5//X/AQAAAAAAAAD5//T/AQAAAAAAAAD5//P/AQAAAAAAAAD5//L/AQAAAAAAAAD5//H/AQAAAAAAAAD6//H/AQAAAAAAAAD6//D/AQAAAAAAAAD6/+//AQAAAAAAAAD6/+7/AQAAAAAAAAD6/+3/AQAAAAAAAAAFAPj/AQAAAAAAAAAFAPf/AQAAAAAAAAAFAPb/AQAAAAAAAAAFAPX/AQAAAAAAAAAFAPT/AQAAAAAAAAAFAPP/AQAAAAAAAAAFAPL/AQAAAAAAAAAFAPH/AQAAAAAAAAAFAPD/AQAAAAAAAAAFAO//AQAAAAAAAAAFAO3/AQAAAAAAAAAFAO7/AQAAAAAAAAD7/+3/AQAAAAAAAAD8/+3/AQAAAAAAAAD9/+3/AQAAAAAAAAACAO3/AQAAAAAAAAADAO3/AQAAAAAAAAAEAO3/AQAAAAAAAAD//+z/AQAAAAAAAAAAAOz/AQAAAAAAAAD6/+n/AQAAAAAAAAD6/+j/AQAAAAAAAAD6/+f/AQAAAAAAAAAFAOn/AQAAAAAAAAAFAOj/AQAAAAAAAAAFAOf/AQAAAAAAAAD7/+f/AQAAAAAAAAD8/+f/AQAAAAAAAAD9/+f/AQAAAAAAAAD+/+f/AQAAAAAAAAD//+f/AQAAAAAAAAAAAOf/AQAAAAAAAAABAOf/AQAAAAAAAAACAOf/AQAAAAAAAAADAOf/AQAAAAAAAAAEAOf/AQAAAAAAAAAFAOP/AQAAAAAAAAD6/+P/AQAAAAAAAAD6/+L/AQAAAAAAAAD6/+H/AQAAAAAAAAAFAOL/AQAAAAAAAAAFAOH/AQAAAAAAAAD7/+H/AQAAAAAAAAD8/+H/AQAAAAAAAAD9/+H/AQAAAAAAAAD+/+H/AQAAAAAAAAD//+H/AQAAAAAAAAAAAOH/AQAAAAAAAAABAOH/AQAAAAAAAAAEAOH/AQAAAAAAAAACAOH/AQAAAAAAAAADAOH/AQAAAAAAAAD6/+D/AQAAAAAAAAD6/9//AQAAAAAAAAD6/97/AQAAAAAAAAD6/93/AQAAAAAAAAD6/9z/AQAAAAAAAAD6/9v/AQAAAAAAAAD5/9v/AQAAAAAAAAD4/9v/AQAAAAAAAAD3/9v/AQAAAAAAAAAFAOD/AQAAAAAAAAAFAN3/AQAAAAAAAAAFANz/AQAAAAAAAAAFAN7/AQAAAAAAAAAFAN//AQAAAAAAAAAFANv/AQAAAAAAAAD7/9v/AQAAAAAAAAD8/9v/AQAAAAAAAAD9/9v/AQAAAAAAAAD+/9v/AQAAAAAAAAD7/9z/AQAAAAAAAAD8/9z/AQAAAAAAAAD9/9z/AQAAAAAAAAD+/9z/AQAAAAAAAAD7/93/AQAAAAAAAAD8/93/AQAAAAAAAAD9/93/AQAAAAAAAAD+/93/AQAAAAAAAAD//93/AQAAAAAAAAAAAN3/AQAAAAAAAAD//9z/AQAAAAAAAAD7/+D/AQAAAAAAAAD8/+D/AQAAAAAAAAD9/+D/AQAAAAAAAAD+/+D/AQAAAAAAAAD//+D/AQAAAAAAAAAAAOD/AQAAAAAAAAABAOD/AQAAAAAAAAACAOD/AQAAAAAAAAADAOD/AQAAAAAAAAAEAOD/AQAAAAAAAAD7/9//AQAAAAAAAAD8/9//AQAAAAAAAAD9/9//AQAAAAAAAAD+/9//AQAAAAAAAAD//9//AQAAAAAAAAAAAN//AQAAAAAAAAABAN//AQAAAAAAAAACAN//AQAAAAAAAAADAN//AQAAAAAAAAAEAN//AQAAAAAAAAD7/97/AQAAAAAAAAD8/97/AQAAAAAAAAD9/97/AQAAAAAAAAD+/97/AQAAAAAAAAD//97/AQAAAAAAAAAAAN7/AQAAAAAAAAABAN7/AQAAAAAAAAAFANr/AQAAAAAAAAAFANn/AQAAAAAAAAAFANj/AQAAAAAAAAAFANf/AQAAAAAAAAABANn/AQAAAAAAAAACANn/AQAAAAAAAAADANn/AQAAAAAAAAAEANn/AQAAAAAAAAACANj/AQAAAAAAAAADANj/AQAAAAAAAAAEANj/AQAAAAAAAAADANf/AQAAAAAAAAAEANf/AQAAAAAAAAAFANb/AQAAAAAAAAAEANb/AQAAAAAAAAD6/9f/AQAAAAAAAAD6/9b/AQAAAAAAAAD6/9X/AQAAAAAAAAD6/9T/AQAAAAAAAAAFANX/AQAAAAAAAAD8/9X/AQAAAAAAAAD9/9X/AQAAAAAAAAD+/9X/AQAAAAAAAAD//9X/AQAAAAAAAAD7/9X/AQAAAAAAAAAFANH/AQAAAAAAAAAFAND/AQAAAAAAAAAFAM//AQAAAAAAAAAEAM//AQAAAAAAAAADAM//AQAAAAAAAAABAM7/AQAAAAAAAAACAM7/AQAAAAAAAAADAM7/AQAAAAAAAAD6/9D/AQAAAAAAAAD6/8//AQAAAAAAAAD7/8//AQAAAAAAAAD8/8//AQAAAAAAAAD8/87/AQAAAAAAAAD9/87/AQAAAAAAAAD+/87/AQAAAAAAAAD+/83/AQAAAAAAAAABAM3/AQAAAAAAAAD6/8v/AQAAAAAAAAD7/8v/AQAAAAAAAAD7/8r/AQAAAAAAAAD8/8r/AQAAAAAAAAD9/8r/AQAAAAAAAAD9/8n/AQAAAAAAAAD+/8n/AQAAAAAAAAD//8n/AQAAAAAAAAAAAMn/AQAAAAAAAAABAMn/AQAAAAAAAAACAMn/AQAAAAAAAAACAMr/AQAAAAAAAAADAMr/AQAAAAAAAAAEAMr/AQAAAAAAAAAEAMv/AQAAAAAAAAAFAMv/AQAAAAAAAAAFAMz/AQAAAAAAAAAFAM3/AAAAAAAAAAAFAM7/AAAAAAAAAAD//87/AQAAAAAAAAAAAM7/AQAAAAAAAAAAAM3/AQAAAAAAAAD//83/AQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Section 2/Rooms/Room2" unique_id=1955447388]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Section 2/Rooms/Room2" unique_id=1410409413]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 2/Rooms/Room2/RoomArea" unique_id=393948905]
+polygon = PackedVector2Array(-128, 32, 128, 32, 160, 0, 160, -576, 64, -576, 64, -608, 177, -608, 177, -704, 160, -704, 160, -800, 176, -800, 176, -896, 160, -896, 160, -1056, 176, -1056, 176, -1152, 160, -1152, 160, -1216, 32, -1216, 32, -1248, 64, -1248, 64, -1280, 96, -1280, 96, -1312, 128, -1312, 128, -1344, 160, -1344, 160, -1376, 177, -1376, 177, -1472, 160, -1472, 160, -1568, 175, -1568, 175, -1632, 160, -1632, 160, -1664, 128, -1696, 96, -1696, 64, -1728, -64, -1728, -96, -1696, -128, -1696, -160, -1664, -176, -1664, -177, -1568, -160, -1568, -160, -1504, -177, -1504, -177, -1408, -160, -1408, -160, -1376, 0, -1376, 0, -1344, -160, -1344, -160, -1280, -177, -1280, -177, -1184, -64, -1184, 64, -1056, -160, -1056, -160, -896, -178, -896, -178, -800, -159, -800, -159, -704, -178, -704, -178, -608, -64, -608, -64, -576, -160, -576, -160, -448, -192, -448, -192, -160, -209, -160, -209, -64, -192, -64, -192, -32, -160, -32, -160, 0, -128, 0)
+
+[node name="Platforms" type="Node" parent="Sections/Section 2/Rooms/Room2" unique_id=2109258358]
+
+[node name="Spawners" type="Node" parent="Sections/Section 2/Rooms/Room2" unique_id=21387693]
+
+[node name="Enemies" type="Node" parent="Sections/Section 2/Rooms/Room2" unique_id=1514128091]
+
+[node name="Room3" type="TileMapLayer" parent="Sections/Section 2/Rooms" unique_id=1298861674]
+position = Vector2(-224, -672)
+tile_map_data = PackedByteArray("AAABAAEAAQAAAAAAAAAAAAEAAQAAAAAAAAD//wEAAQAAAAAAAAD+/wEAAQAAAAAAAAD9/wEAAQAAAAAAAAD9/wAAAQAAAAAAAAD8/wAAAQAAAAAAAAD7/wAAAQAAAAAAAAD6/wAAAQAAAAAAAAD5/wAAAQAAAAAAAAD4/wAAAQAAAAAAAAD3/wAAAQAAAAAAAAD2/wAAAQAAAAAAAAD2////AQAAAAAAAAD1////AQAAAAAAAAD0////AQAAAAAAAADz////AQAAAAAAAADy////AQAAAAAAAADx////AQAAAAAAAADw////AQAAAAAAAADv////AQAAAAAAAADu////AQAAAAAAAADt////AQAAAAAAAADt//7/AQAAAAAAAADs//7/AQAAAAAAAADr//7/AQAAAAAAAADq//7/AQAAAAAAAADp//7/AQAAAAAAAADo//7/AQAAAAAAAADl//7/AQAAAAAAAADk//7/AQAAAAAAAADk//3/AQAAAAAAAADj//3/AQAAAAAAAADi//3/AQAAAAAAAADh//3/AQAAAAAAAADg//3/AQAAAAAAAADf//3/AQAAAAAAAADe//3/AQAAAAAAAADd//3/AQAAAAAAAADc//3/AQAAAAAAAADc//z/AQAAAAAAAADb//z/AQAAAAAAAADa//z/AQAAAAAAAADZ//z/AQAAAAAAAADY//z/AQAAAAAAAADX//z/AQAAAAAAAADW//z/AQAAAAAAAADm//7/AQAAAAAAAADn//7/AQAAAAAAAADX//T/AQAAAAAAAADY//T/AQAAAAAAAADZ//T/AQAAAAAAAADa//T/AQAAAAAAAADh/+7/AQAAAAAAAADi/+7/AQAAAAAAAADj/+7/AQAAAAAAAADk/+7/AQAAAAAAAADl/+7/AQAAAAAAAADl//D/AQAAAAAAAADl/+//AQAAAAAAAADl//H/AQAAAAAAAADs//L/AQAAAAAAAADt//L/AQAAAAAAAADu//L/AQAAAAAAAADv//L/AQAAAAAAAADw//L/AQAAAAAAAADw//H/AQAAAAAAAADx//H/AQAAAAAAAADy//H/AQAAAAAAAADz//H/AQAAAAAAAADw/+z/AQAAAAAAAADx/+z/AQAAAAAAAADy/+z/AQAAAAAAAADz/+z/AQAAAAAAAADz/+3/AQAAAAAAAADz/+7/AQAAAAAAAADz/+//AQAAAAAAAADz//D/AQAAAAAAAAD0/+3/AQAAAAAAAADo/+n/AQAAAAAAAADp/+n/AQAAAAAAAADq/+n/AQAAAAAAAADr/+n/AQAAAAAAAADs/+n/AQAAAAAAAADt/+n/AQAAAAAAAAD///D/AQAAAAAAAAAAAPD/AQAAAAAAAAABAPD/AQAAAAAAAAACAPD/AQAAAAAAAAACAOr/AQAAAAAAAAABAOr/AQAAAAAAAAAAAOr/AQAAAAAAAAD5/+T/AQAAAAAAAAD6/+T/AQAAAAAAAAD7/+T/AQAAAAAAAAD8/+T/AQAAAAAAAAD9/+T/AQAAAAAAAADw/+b/AQAAAAAAAADx/+b/AQAAAAAAAADy/+b/AQAAAAAAAADz/+b/AQAAAAAAAAD0/+b/AQAAAAAAAAD1/+b/AQAAAAAAAAD2/+b/AQAAAAAAAAD3/+b/AQAAAAAAAADv/+b/AQAAAAAAAADf/+j/AQAAAAAAAADg/+j/AQAAAAAAAADd/+b/AQAAAAAAAADd/+f/AQAAAAAAAADd/+j/AQAAAAAAAADe/+j/AQAAAAAAAADe/+f/AQAAAAAAAADi/+L/AQAAAAAAAADj/+L/AQAAAAAAAADk/+L/AQAAAAAAAADl/+L/AQAAAAAAAADm/+L/AQAAAAAAAADn/+L/AQAAAAAAAADc/+L/AQAAAAAAAADd/+L/AQAAAAAAAADe/+L/AQAAAAAAAADl/+H/AQAAAAAAAADm/+H/AQAAAAAAAADn/+H/AQAAAAAAAADn/+D/AQAAAAAAAADm/+D/AQAAAAAAAADn/9//AQAAAAAAAADu/9//AQAAAAAAAADv/9//AQAAAAAAAADw/9//AQAAAAAAAADx/9//AQAAAAAAAADy/9//AQAAAAAAAADy/+D/AQAAAAAAAADy/+H/AQAAAAAAAADy/+L/AQAAAAAAAADw/+D/AQAAAAAAAADx/+D/AQAAAAAAAADx/+H/AQAAAAAAAAD1/9z/AQAAAAAAAAD2/9z/AQAAAAAAAAD3/9z/AQAAAAAAAAD4/9z/AQAAAAAAAAD5/9z/AQAAAAAAAAD6/9z/AQAAAAAAAAD7/9z/AQAAAAAAAAACANf/AQAAAAAAAAABANf/AQAAAAAAAAAAANf/AQAAAAAAAAD//9f/AQAAAAAAAAD8/9b/AQAAAAAAAAD7/9b/AQAAAAAAAAD6/9b/AQAAAAAAAAD5/9b/AQAAAAAAAAD2/9X/AQAAAAAAAAD1/9X/AQAAAAAAAAD0/9X/AQAAAAAAAADz/9X/AQAAAAAAAADt/9T/AQAAAAAAAADu/9T/AQAAAAAAAADv/9T/AQAAAAAAAADw/9T/AQAAAAAAAADp/9T/AQAAAAAAAADq/9T/AQAAAAAAAADr/9T/AQAAAAAAAADs/9T/AQAAAAAAAADm/9X/AQAAAAAAAADl/9X/AQAAAAAAAADk/9X/AQAAAAAAAADj/9X/AQAAAAAAAADg/9b/AQAAAAAAAADf/9b/AQAAAAAAAADe/9b/AQAAAAAAAADd/9b/AQAAAAAAAADa/9f/AQAAAAAAAADZ/9f/AQAAAAAAAADY/9f/AQAAAAAAAADX/9f/AQAAAAAAAAACANP/AQAAAAAAAAABANP/AQAAAAAAAAABANL/AQAAAAAAAAAAANL/AQAAAAAAAAD//9L/AQAAAAAAAAD+/9L/AQAAAAAAAADX/9P/AQAAAAAAAADY/9P/AQAAAAAAAADY/9L/AQAAAAAAAADZ/9L/AQAAAAAAAADa/9L/AQAAAAAAAADb/9L/AQAAAAAAAADd/9D/AQAAAAAAAADe/9D/AQAAAAAAAADf/9D/AQAAAAAAAADg/9D/AQAAAAAAAADc/9L/AQAAAAAAAADc/9H/AQAAAAAAAADc/9D/AQAAAAAAAADg/8z/AQAAAAAAAADg/8v/AQAAAAAAAADc/8r/AQAAAAAAAADd/8r/AQAAAAAAAADe/8r/AQAAAAAAAADf/8r/AQAAAAAAAADg/8r/AQAAAAAAAADc/8n/AQAAAAAAAADc/8j/AQAAAAAAAADc/8f/AQAAAAAAAADc/8b/AQAAAAAAAADb/8b/AQAAAAAAAADa/8b/AQAAAAAAAADZ/8b/AQAAAAAAAADY/8b/AQAAAAAAAADX/8b/AQAAAAAAAADg/83/AAAAAAAAAADg/87/AAAAAAAAAADg/8//AAAAAAAAAADn/8z/AQAAAAAAAADo/8z/AQAAAAAAAADp/8z/AQAAAAAAAADq/8z/AQAAAAAAAADr/8z/AQAAAAAAAADi/8//AQAAAAAAAADj/8//AQAAAAAAAADk/8//AQAAAAAAAADl/8//AQAAAAAAAAD0/8f/AQAAAAAAAAD1/8f/AQAAAAAAAAD2/8f/AQAAAAAAAAD3/8f/AQAAAAAAAAD4/8f/AQAAAAAAAAD4/8j/AQAAAAAAAAD4/8n/AQAAAAAAAAD4/8r/AQAAAAAAAAACAM7/AQAAAAAAAAABAM7/AQAAAAAAAAABAM3/AQAAAAAAAAAAAM3/AQAAAAAAAAD//83/AQAAAAAAAAD+/83/AQAAAAAAAAACANL/AQAAAAAAAADc/8X/AQAAAAAAAADd/8X/AQAAAAAAAADe/8X/AQAAAAAAAADf/8X/AQAAAAAAAADf/8T/AQAAAAAAAADg/8T/AQAAAAAAAADh/8T/AQAAAAAAAADi/8T/AQAAAAAAAADi/8P/AQAAAAAAAADj/8P/AQAAAAAAAADk/8P/AQAAAAAAAADl/8P/AQAAAAAAAADl/8L/AQAAAAAAAADm/8L/AQAAAAAAAADn/8L/AQAAAAAAAADo/8L/AQAAAAAAAADo/8H/AQAAAAAAAADp/8H/AQAAAAAAAADq/8H/AQAAAAAAAADr/8H/AQAAAAAAAAD+/8z/AQAAAAAAAAD//8z/AQAAAAAAAAAAAMz/AQAAAAAAAAABAMz/AQAAAAAAAAACAMz/AQAAAAAAAAACAM3/AQAAAAAAAAD+/8v/AQAAAAAAAAD//8v/AQAAAAAAAAAAAMv/AQAAAAAAAAABAMv/AQAAAAAAAAACAMv/AQAAAAAAAAD+/8r/AQAAAAAAAAD//8r/AQAAAAAAAAAAAMr/AQAAAAAAAAABAMr/AQAAAAAAAAACAMr/AQAAAAAAAAD+/8n/AQAAAAAAAAD//8n/AQAAAAAAAAAAAMn/AQAAAAAAAAABAMn/AQAAAAAAAAACAMn/AQAAAAAAAAD+/8j/AQAAAAAAAAD+/8f/AQAAAAAAAAD+/8b/AQAAAAAAAAD+/8X/AQAAAAAAAAD+/8T/AQAAAAAAAAACAMf/AQAAAAAAAAACAMj/AQAAAAAAAAACAMb/AQAAAAAAAAACAMX/AQAAAAAAAAACAMT/AQAAAAAAAAACAMP/AQAAAAAAAAACAML/AQAAAAAAAAACAMH/AQAAAAAAAAABAMH/AQAAAAAAAAAAAMH/AQAAAAAAAAD//8H/AQAAAAAAAAD+/8H/AQAAAAAAAAD+/8L/AQAAAAAAAAD+/8P/AQAAAAAAAADr/8D/AQAAAAAAAADs/8D/AQAAAAAAAADt/8D/AQAAAAAAAADu/8D/AQAAAAAAAADu/7//AQAAAAAAAADv/7//AQAAAAAAAADw/7//AQAAAAAAAADx/7//AQAAAAAAAADy/7//AQAAAAAAAADz/7//AQAAAAAAAAD0/7//AQAAAAAAAAD1/7//AQAAAAAAAAD2/7//AQAAAAAAAAD3/7//AQAAAAAAAAD4/7//AQAAAAAAAAD5/7//AQAAAAAAAAD6/7//AQAAAAAAAAD7/7//AQAAAAAAAAD8/7//AQAAAAAAAAD9/7//AQAAAAAAAAD+/7//AQAAAAAAAAD//7//AQAAAAAAAAAAAL//AQAAAAAAAAABAL//AQAAAAAAAAACAL//AQAAAAAAAAACAMD/AQAAAAAAAAABAMD/AQAAAAAAAAAAAMD/AQAAAAAAAAD//8D/AQAAAAAAAAD+/8D/AQAAAAAAAAAAAMX/AQAAAAAAAAAAAMT/AQAAAAAAAAAAAMP/AQAAAAAAAAAAAML/AQAAAAAAAAD//8L/AQAAAAAAAAD//8P/AQAAAAAAAAD//8T/AQAAAAAAAAD//8X/AQAAAAAAAAD//8b/AQAAAAAAAAD//8f/AQAAAAAAAAD//8j/AQAAAAAAAAAAAMj/AQAAAAAAAAAAAMf/AQAAAAAAAAAAAMb/AQAAAAAAAAABAMb/AQAAAAAAAAABAMX/AQAAAAAAAAABAMT/AQAAAAAAAAABAMP/AQAAAAAAAAABAML/AQAAAAAAAAABAMf/AQAAAAAAAAABAMj/AQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Section 2/Rooms/Room3" unique_id=2054112746]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Section 2/Rooms/Room3" unique_id=410676539]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 2/Rooms/Room3/RoomArea" unique_id=2131805039]
+polygon = PackedVector2Array(64, 32, -64, 32, -64, 0, -288, 0, -288, -32, -576, -32, -576, -64, -864, -64, -864, -96, -1120, -96, -1120, -128, -1312, -128, -1312, -352, -1184, -352, -1184, -384, -1312, -384, -1312, -704, -1248, -704, -1248, -736, -1312, -736, -1312, -1280, -1184, -1280, -1184, -1312, -1312, -1312, -1312, -1408, -1248, -1408, -1248, -1440, -1120, -1440, -1120, -1504, -992, -1504, -992, -1728, -1120, -1728, -1120, -1856, -1024, -1856, -1024, -1888, -928, -1888, -928, -1920, -832, -1920, -832, -1952, -736, -1952, -736, -1984, -640, -1984, -640, -2016, -544, -2016, -544, -2048, -64, -2048, -64, -1600, 32, -1600, 32, -1568, 96, -1568, 96, -1472, -64, -1472, -64, -1440, 32, -1440, 32, -1408, 96, -1408, 96, -1312, -32, -1312, -32, -1280, 96, -1280, 96, -1088, 0, -1088, 0, -1056, 96, -1056, 96, -704, 0, -704, 0, -672, 96, -672, 96, -512, -32, -512, -32, -480, 96, -480, 96, -384, 64, -384)
+
+[node name="Platforms" type="Node" parent="Sections/Section 2/Rooms/Room3" unique_id=1131102494]
+
+[node name="Spawners" type="Node" parent="Sections/Section 2/Rooms/Room3" unique_id=1719031295]
+
+[node name="Enemies" type="Node" parent="Sections/Section 2/Rooms/Room3" unique_id=841529951]
+
+[node name="Room4" type="TileMapLayer" parent="Sections/Section 2/Rooms" unique_id=506789121]
+position = Vector2(-1024, -640)
+tile_map_data = PackedByteArray("AAABAP//AQAAAAAAAAACAP//AQAAAAAAAAADAP//AQAAAAAAAAAEAP//AQAAAAAAAAAEAAAAAQAAAAAAAAAEAAEAAQAAAAAAAAAEAAIAAQAAAAAAAAABAAQAAQAAAAAAAAD+/wQAAQAAAAAAAAABAAMAAQAAAAAAAAACAAMAAQAAAAAAAAADAAMAAQAAAAAAAAAEAAMAAQAAAAAAAAD+/wMAAQAAAAAAAAD9/wMAAQAAAAAAAAD8/wMAAQAAAAAAAAD7/wMAAQAAAAAAAAD6/wMAAQAAAAAAAAD+////AQAAAAAAAAD9////AQAAAAAAAAD8////AQAAAAAAAAD7////AQAAAAAAAAD5/wMAAQAAAAAAAAD4/wMAAQAAAAAAAAD3/wMAAQAAAAAAAAD/////AQAAAAAAAAAAAP//AQAAAAAAAADu/wUAAQAAAAAAAADv/wUAAQAAAAAAAADw/wUAAQAAAAAAAADw/wQAAQAAAAAAAADx/wQAAQAAAAAAAADx/wMAAQAAAAAAAADy/wMAAQAAAAAAAADz/wMAAQAAAAAAAAD0/wMAAQAAAAAAAAD1/wMAAQAAAAAAAAD2/wMAAQAAAAAAAAD7//7/AQAAAAAAAAD6//7/AQAAAAAAAAD5//7/AQAAAAAAAAD4//7/AQAAAAAAAAD3//7/AQAAAAAAAAD2//7/AQAAAAAAAAD1//7/AQAAAAAAAAD0//7/AQAAAAAAAADz//7/AQAAAAAAAADz////AQAAAAAAAADy////AQAAAAAAAADx////AQAAAAAAAADw////AQAAAAAAAADw/wAAAQAAAAAAAADv/wAAAQAAAAAAAADu/wAAAQAAAAAAAADt/wAAAQAAAAAAAADs/wAAAQAAAAAAAADr/wAAAQAAAAAAAADq//7/AQAAAAAAAADq////AQAAAAAAAADq/wAAAQAAAAAAAADu/wYAAQAAAAAAAADt/wYAAQAAAAAAAADs/wYAAQAAAAAAAADr/wYAAQAAAAAAAADq/wYAAQAAAAAAAADq/wcAAQAAAAAAAADp/wcAAQAAAAAAAADo/wcAAQAAAAAAAADn/wcAAQAAAAAAAADn/wYAAQAAAAAAAADn/wUAAQAAAAAAAADn/wQAAQAAAAAAAADn/wMAAQAAAAAAAADn/wIAAQAAAAAAAADn/wEAAQAAAAAAAADn/wAAAQAAAAAAAADn////AQAAAAAAAADn//7/AQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Section 2/Rooms/Room4" unique_id=260994135]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Section 2/Rooms/Room4" unique_id=1794311696]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 2/Rooms/Room4/RoomArea" unique_id=41592032]
+polygon = PackedVector2Array(-32, 160, 32, 160, 32, 96, 128, 96, 128, 0, -160, 0, -160, -32, -384, -32, -384, 0, -480, 0, -480, 32, -704, 32, -704, -32, -768, -32, -768, 224, -704, 224, -704, 192, -576, 192, -576, 160, -512, 160, -512, 128, -480, 128, -480, 96, -32, 96)
+
+[node name="Platforms" type="Node" parent="Sections/Section 2/Rooms/Room4" unique_id=1264784157]
+
+[node name="Spawners" type="Node" parent="Sections/Section 2/Rooms/Room4" unique_id=1059488839]
+
+[node name="Enemies" type="Node" parent="Sections/Section 2/Rooms/Room4" unique_id=974840756]
+
+[node name="Room5" type="TileMapLayer" parent="Sections/Section 2/Rooms" unique_id=940629113]
+position = Vector2(-1664, -832)
+tile_map_data = PackedByteArray("AAADAAIAAQAAAAAAAAACAAIAAQAAAAAAAAADAP3/AQAAAAAAAAADAPz/AQAAAAAAAAACAAMAAQAAAAAAAAADAPv/AQAAAAAAAAABAAMAAQAAAAAAAAABAAQAAQAAAAAAAAAAAAQAAQAAAAAAAAD//wQAAQAAAAAAAAD6/wQAAQAAAAAAAAD5/wQAAQAAAAAAAAD5/wMAAQAAAAAAAAD4/wMAAQAAAAAAAAD4/wIAAQAAAAAAAAD3/wIAAQAAAAAAAAD3//7/AQAAAAAAAAD3//3/AQAAAAAAAAD3//z/AQAAAAAAAAD3//n/AQAAAAAAAAD3//r/AQAAAAAAAAD3//v/AQAAAAAAAAADAPr/AQAAAAAAAAADAPn/AQAAAAAAAAD4//n/AQAAAAAAAAD5//n/AQAAAAAAAAD6//n/AQAAAAAAAAD7//n/AQAAAAAAAAD+//n/AQAAAAAAAAD///n/AQAAAAAAAAAAAPn/AQAAAAAAAAABAPn/AQAAAAAAAAACAPn/AQAAAAAAAAD8//n/AAAAAAAAAAD9//n/AAAAAAAAAAD3//X/AQAAAAAAAAD3//T/AQAAAAAAAAADAPX/AQAAAAAAAAADAPT/AQAAAAAAAAADAPP/AQAAAAAAAAADAPL/AQAAAAAAAAADAPH/AQAAAAAAAAADAPD/AQAAAAAAAAADAO//AQAAAAAAAAADAO7/AQAAAAAAAAAEAO7/AQAAAAAAAAAFAO7/AQAAAAAAAAD3//P/AQAAAAAAAAD3//L/AQAAAAAAAAD3//H/AQAAAAAAAAD3//D/AQAAAAAAAAD3/+//AQAAAAAAAAD3/+7/AQAAAAAAAAD4/+7/AQAAAAAAAAD5/+7/AQAAAAAAAAD6/+7/AQAAAAAAAAAAAO7/AQAAAAAAAAABAO7/AQAAAAAAAAACAO7/AQAAAAAAAAD//+7/AQAAAAAAAAD//+//AQAAAAAAAAD///D/AQAAAAAAAAAAAPP/AQAAAAAAAAABAPP/AQAAAAAAAAACAPP/AQAAAAAAAAD///P/AQAAAAAAAAADAOr/AQAAAAAAAAADAOn/AQAAAAAAAAD3/+v/AQAAAAAAAAD3/+r/AQAAAAAAAAD3/+n/AQAAAAAAAAD4/+n/AQAAAAAAAAD5/+n/AQAAAAAAAAD6/+n/AQAAAAAAAAD7/+n/AQAAAAAAAAD8/+n/AQAAAAAAAAD9/+n/AQAAAAAAAAD+/+n/AQAAAAAAAAD//+n/AQAAAAAAAAAAAOn/AQAAAAAAAAABAOn/AQAAAAAAAAACAOn/AQAAAAAAAAD3/+z/AAAAAAAAAAD3/+3/AAAAAAAAAAD///L/AQAAAAAAAAAAAO//AQAAAAAAAAABAO//AQAAAAAAAAACAO//AQAAAAAAAAAAAPD/AQAAAAAAAAABAPD/AQAAAAAAAAACAPD/AQAAAAAAAAADAOj/AQAAAAAAAAADAOf/AQAAAAAAAAADAOb/AQAAAAAAAAADAOX/AQAAAAAAAAADAOT/AQAAAAAAAAADAOP/AQAAAAAAAAADAOL/AQAAAAAAAAADAOH/AQAAAAAAAAADAOD/AQAAAAAAAAADAN//AQAAAAAAAAADAN7/AQAAAAAAAAADAN3/AQAAAAAAAAADANz/AQAAAAAAAAD3/+j/AQAAAAAAAAD3/+f/AQAAAAAAAAD3/+b/AQAAAAAAAAD3/+X/AQAAAAAAAAD3/+T/AQAAAAAAAAD4/+j/AQAAAAAAAAD4/+f/AQAAAAAAAAD4/+b/AQAAAAAAAAD4/+X/AQAAAAAAAAD4/+T/AQAAAAAAAAD5/+T/AQAAAAAAAAD6/+T/AQAAAAAAAAD7/+T/AQAAAAAAAAD8/+T/AQAAAAAAAAD9/+T/AQAAAAAAAAD+/+T/AQAAAAAAAAD//+T/AQAAAAAAAAAAAOT/AQAAAAAAAAABAOT/AQAAAAAAAAACAOT/AQAAAAAAAAACAOX/AQAAAAAAAAACAOb/AQAAAAAAAAACAOf/AQAAAAAAAAACAOj/AQAAAAAAAAABAOj/AQAAAAAAAAAAAOj/AQAAAAAAAAAAAOf/AQAAAAAAAAAAAOb/AQAAAAAAAAABAOb/AQAAAAAAAAABAOf/AQAAAAAAAAABAOX/AQAAAAAAAAAAAOX/AQAAAAAAAAD7/+b/AQAAAAAAAAD7/+X/AQAAAAAAAAD6/+X/AQAAAAAAAAD5/+X/AQAAAAAAAAD5/+b/AQAAAAAAAAD5/+f/AQAAAAAAAAD5/+j/AQAAAAAAAAD6/+j/AQAAAAAAAAD6/+f/AQAAAAAAAAD6/+b/AQAAAAAAAAD7/+f/AQAAAAAAAAD7/+j/AQAAAAAAAAD8/+j/AQAAAAAAAAD8/+f/AQAAAAAAAAD8/+b/AQAAAAAAAAD8/+X/AQAAAAAAAAD9/+X/AQAAAAAAAAD9/+b/AQAAAAAAAAD9/+f/AQAAAAAAAAD9/+j/AQAAAAAAAAD+/+j/AQAAAAAAAAD+/+f/AQAAAAAAAAD+/+b/AQAAAAAAAAD+/+X/AQAAAAAAAAD//+X/AQAAAAAAAAD//+b/AQAAAAAAAAD//+f/AQAAAAAAAAD//+j/AQAAAAAAAAD8/+P/AQAAAAAAAAD9/+P/AQAAAAAAAAD+/+P/AQAAAAAAAAD//+P/AQAAAAAAAAAAAOP/AQAAAAAAAAABAOP/AQAAAAAAAAACAOP/AQAAAAAAAAACANz/AQAAAAAAAAACAN3/AQAAAAAAAAACAN7/AQAAAAAAAAACAN//AQAAAAAAAAACAOD/AQAAAAAAAAACAOH/AQAAAAAAAAACAOL/AQAAAAAAAAABANz/AQAAAAAAAAABAN3/AQAAAAAAAAABAN7/AQAAAAAAAAABAN//AQAAAAAAAAABAOD/AQAAAAAAAAABAOH/AQAAAAAAAAABAOL/AQAAAAAAAAD6/9//AQAAAAAAAAD7/9//AQAAAAAAAAD8/9//AQAAAAAAAAD3/+D/AQAAAAAAAAD3/9//AQAAAAAAAAD3/97/AQAAAAAAAAD3/93/AQAAAAAAAAD3/9z/AQAAAAAAAAD3/9v/AQAAAAAAAAD3/9r/AQAAAAAAAAD9/9//AQAAAAAAAAD3/9n/AQAAAAAAAAD3/9j/AQAAAAAAAAD3/9f/AQAAAAAAAAD3/9b/AQAAAAAAAAD3/9X/AQAAAAAAAAD4/9X/AQAAAAAAAAD5/9X/AQAAAAAAAAD6/9X/AQAAAAAAAAD8/9b/AQAAAAAAAAD9/9b/AQAAAAAAAAD+/9b/AQAAAAAAAAD//9b/AQAAAAAAAAD//9f/AQAAAAAAAAAAANf/AQAAAAAAAAABANf/AQAAAAAAAAACANf/AQAAAAAAAAACANj/AQAAAAAAAAADANj/AQAAAAAAAAD6/9b/AQAAAAAAAAD7/9b/AQAAAAAAAAD3/9H/AQAAAAAAAAD4/9H/AQAAAAAAAAD5/9H/AQAAAAAAAAD6/9H/AQAAAAAAAAD7/9H/AQAAAAAAAAD8/9H/AQAAAAAAAAD8/9L/AQAAAAAAAAD9/9L/AQAAAAAAAAD+/9L/AQAAAAAAAAD//9L/AQAAAAAAAAAAANL/AQAAAAAAAAABANL/AQAAAAAAAAABANP/AQAAAAAAAAACANP/AQAAAAAAAAADANP/AQAAAAAAAAADANL/AQAAAAAAAAADANH/AQAAAAAAAAADAND/AQAAAAAAAAADAM//AQAAAAAAAAACAM//AQAAAAAAAAABAM//AQAAAAAAAAAAAM//AQAAAAAAAAD//8//AQAAAAAAAAD+/8//AQAAAAAAAAD+/87/AQAAAAAAAAD+/83/AQAAAAAAAAD+/8z/AQAAAAAAAAD//8z/AQAAAAAAAAD//8v/AQAAAAAAAAAAAMv/AQAAAAAAAAABAMv/AQAAAAAAAAACAMv/AQAAAAAAAAADAMv/AQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Section 2/Rooms/Room5" unique_id=2107274296]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Section 2/Rooms/Room5" unique_id=151830887]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 2/Rooms/Room5/RoomArea" unique_id=599123565]
+polygon = PackedVector2Array(32, 128, 32, 96, 64, 96, 64, 64, 96, 64, 96, 32, 112, 32, 112, -64, 96, -64, 96, -224, 112, -224, 112, -320, 96, -320, 96, -576, 111, -576, 111, -672, 96, -672, 96, -1152, 112, -1152, 112, -1280, 160, -1280, 160, -1312, 288, -1312, 288, -1376, 416, -1376, 416, -1536, 288, -1536, 288, -1664, 0, -1664, 0, -1632, -32, -1632, -32, -1568, 128, -1568, 128, -1408, 32, -1408, 32, -1440, -128, -1440, -128, -1472, -256, -1472, -256, -640, -271, -640, -271, -576, -256, -576, -256, -320, -272, -320, -272, -224, -256, -224, -256, -32, -273, -32, -273, 64, -256, 64, -224, 64, -224, 96, -192, 96, -192, 128)
+
+[node name="Platforms" type="Node" parent="Sections/Section 2/Rooms/Room5" unique_id=106102775]
+
+[node name="Spawners" type="Node" parent="Sections/Section 2/Rooms/Room5" unique_id=1058121898]
+
+[node name="Enemies" type="Node" parent="Sections/Section 2/Rooms/Room5" unique_id=1846835025]
+
+[node name="Room6" type="TileMapLayer" parent="Sections/Section 2/Rooms" unique_id=1599694590]
+position = Vector2(-2016, -832)
+tile_map_data = PackedByteArray("AAABAAIAAQAAAAAAAAAAAAIAAQAAAAAAAAD//wIAAQAAAAAAAAD+/wIAAQAAAAAAAAD9/wQAAQAAAAAAAAD8/wQAAQAAAAAAAAD7/wQAAQAAAAAAAAD6/wQAAQAAAAAAAAD5/wQAAQAAAAAAAAD4/wAAAQAAAAAAAAD3/wAAAQAAAAAAAAD2/wAAAQAAAAAAAAD1/wAAAQAAAAAAAAD0/wAAAQAAAAAAAADj//3/AQAAAAAAAADk//3/AQAAAAAAAADl//3/AQAAAAAAAADm//3/AQAAAAAAAADn//3/AQAAAAAAAADo//3/AQAAAAAAAADs//T/AQAAAAAAAADt//T/AQAAAAAAAADu//T/AQAAAAAAAADv//T/AQAAAAAAAADw//T/AQAAAAAAAADz//f/AQAAAAAAAAD0//f/AQAAAAAAAAD1//f/AQAAAAAAAAD2//f/AQAAAAAAAAD3//f/AQAAAAAAAAD4//f/AQAAAAAAAAD5//f/AQAAAAAAAAD5//b/AQAAAAAAAAD4//b/AQAAAAAAAAD5//X/AQAAAAAAAAD5//T/AQAAAAAAAADz//r/AQAAAAAAAAD0//r/AQAAAAAAAAD1//r/AQAAAAAAAAD2//r/AQAAAAAAAAD3//r/AQAAAAAAAAD4//r/AQAAAAAAAAD5//r/AQAAAAAAAAD///n/AQAAAAAAAAAAAPn/AQAAAAAAAAABAPn/AQAAAAAAAAD5//P/AQAAAAAAAADf//v/AQAAAAAAAADg//v/AQAAAAAAAADh//v/AQAAAAAAAADi//v/AQAAAAAAAADi//z/AQAAAAAAAADi//3/AQAAAAAAAAD+/wMAAQAAAAAAAAD+/wQAAQAAAAAAAAD+/wUAAQAAAAAAAAD+/wYAAQAAAAAAAAD+/wcAAQAAAAAAAAD9/wcAAQAAAAAAAAD8/wcAAQAAAAAAAAD7/wcAAQAAAAAAAAD6/wcAAQAAAAAAAAD5/wcAAQAAAAAAAAD4/wcAAQAAAAAAAAD3/wcAAQAAAAAAAAD2/wcAAQAAAAAAAAD1/wcAAQAAAAAAAAD0/wcAAQAAAAAAAADz/wcAAQAAAAAAAADy/wcAAQAAAAAAAADx/wcAAQAAAAAAAADw/wcAAQAAAAAAAADv/wcAAQAAAAAAAADu/wcAAQAAAAAAAADt/wcAAQAAAAAAAADs/wcAAQAAAAAAAADr/wcAAQAAAAAAAADq/wcAAQAAAAAAAADp/wcAAQAAAAAAAADm/wYAAQAAAAAAAADl/wYAAQAAAAAAAADk/wYAAQAAAAAAAADj/wYAAQAAAAAAAADn/wYAAQAAAAAAAADo/wYAAQAAAAAAAADp/wYAAQAAAAAAAADi/wYAAQAAAAAAAADh/wYAAQAAAAAAAADg/wYAAQAAAAAAAADf/wYAAQAAAAAAAADf//z/AQAAAAAAAADf//3/AQAAAAAAAADf//7/AQAAAAAAAADf////AQAAAAAAAADf/wAAAQAAAAAAAADf/wEAAQAAAAAAAADf/wIAAQAAAAAAAADf/wMAAQAAAAAAAADf/wQAAQAAAAAAAADf/wUAAQAAAAAAAADf//r/AQAAAAAAAADf//n/AQAAAAAAAADf//j/AQAAAAAAAADf//f/AQAAAAAAAADf//b/AQAAAAAAAADf//X/AQAAAAAAAADf//T/AQAAAAAAAADf//P/AQAAAAAAAADf//L/AQAAAAAAAADf//H/AQAAAAAAAADf//D/AQAAAAAAAADf/+//AQAAAAAAAADg/+//AQAAAAAAAADh/+//AQAAAAAAAADi/+//AQAAAAAAAADj/+//AQAAAAAAAADk/+//AQAAAAAAAADl/+//AQAAAAAAAADm/+//AQAAAAAAAADn/+//AQAAAAAAAADo/+//AQAAAAAAAADp/+//AQAAAAAAAADq/+//AQAAAAAAAADr/+//AQAAAAAAAADs/+//AQAAAAAAAADt/+//AQAAAAAAAADu/+//AQAAAAAAAADv/+//AQAAAAAAAADw/+//AQAAAAAAAADx/+//AQAAAAAAAADy/+//AQAAAAAAAADz/+//AQAAAAAAAAD0/+//AQAAAAAAAAD1/+//AQAAAAAAAAD2/+//AQAAAAAAAAD3/+//AQAAAAAAAAD4/+//AQAAAAAAAAD5/+//AQAAAAAAAAD6/+//AQAAAAAAAAD7/+//AQAAAAAAAAD8/+//AQAAAAAAAAD9/+//AQAAAAAAAAD+/+//AQAAAAAAAAD//+//AQAAAAAAAAAAAO//AQAAAAAAAAABAO//AQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Section 2/Rooms/Room6" unique_id=1928839142]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Section 2/Rooms/Room6" unique_id=1873554534]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 2/Rooms/Room6/RoomArea" unique_id=895282032]
+polygon = PackedVector2Array(64, 64, 64, -192, -32, -192, -32, -224, 64, -224, 64, -512, -1024, -512, -1024, -160, -928, -160, -928, -96, -736, -96, -736, -64, -960, -64, -960, -128, -1024, -128, -1024, 192, -704, 192, -704, 224, -64, 224, -64, 160, -224, 160, -224, 128, -64, 128, -64, 64)
+
+[node name="Platforms" type="Node" parent="Sections/Section 2/Rooms/Room6" unique_id=1547409694]
+
+[node name="Spawners" type="Node" parent="Sections/Section 2/Rooms/Room6" unique_id=434038130]
+
+[node name="Enemies" type="Node" parent="Sections/Section 2/Rooms/Room6" unique_id=1330000880]
+
+[node name="Room7" type="TileMapLayer" parent="Sections/Section 2/Rooms" unique_id=1100365959]
+position = Vector2(288, -1248)
+tile_map_data = PackedByteArray("AAD//wIAAQAAAAAAAAAAAAIAAQAAAAAAAAABAAIAAQAAAAAAAAACAAIAAQAAAAAAAAACAAEAAQAAAAAAAAADAAEAAQAAAAAAAAAEAAEAAQAAAAAAAAAFAAEAAQAAAAAAAAAFAAAAAQAAAAAAAAAGAAAAAQAAAAAAAAAHAAAAAQAAAAAAAAAIAAAAAQAAAAAAAAAIAP//AQAAAAAAAAAJAP//AQAAAAAAAAAKAP//AQAAAAAAAAALAP//AQAAAAAAAAD///7/AQAAAAAAAAAAAP7/AQAAAAAAAAABAP7/AQAAAAAAAAABAP3/AQAAAAAAAAACAP3/AQAAAAAAAAADAP3/AQAAAAAAAAD///z/AQAAAAAAAAAAAPz/AQAAAAAAAAABAPz/AQAAAAAAAAALAPv/AQAAAAAAAAAKAPv/AQAAAAAAAAAJAPv/AQAAAAAAAAAIAPv/AQAAAAAAAAAIAPr/AQAAAAAAAAAHAPr/AQAAAAAAAAAGAPr/AQAAAAAAAAAFAPr/AQAAAAAAAAAFAPn/AQAAAAAAAAAEAPn/AQAAAAAAAAADAPn/AQAAAAAAAAACAPn/AQAAAAAAAAACAPj/AQAAAAAAAAABAPj/AQAAAAAAAAAAAPj/AQAAAAAAAAD///j/AQAAAAAAAAALAPz/AQAAAAAAAAALAP3/AAAAAAAAAAALAP7/AAAAAAAAAAD///3/AQAAAAAAAAAAAP3/AQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Section 2/Rooms/Room7" unique_id=1651255919]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Section 2/Rooms/Room7" unique_id=298206621]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 2/Rooms/Room7/RoomArea" unique_id=1824953134]
+polygon = PackedVector2Array(-32, -32, -32, 64, 64, 64, 64, 32, 160, 32, 160, 0, 256, 0, 256, -32, 352, -32, 352, -128, 256, -128, 256, -160, 160, -160, 160, -192, 64, -192, 64, -224, -32, -224, -32, -128, 64, -128, 64, -96, 128, -96, 128, -64, 64, -64, 64, -32)
+
+[node name="Platforms" type="Node" parent="Sections/Section 2/Rooms/Room7" unique_id=791985151]
+
+[node name="Spawners" type="Node" parent="Sections/Section 2/Rooms/Room7" unique_id=1917866077]
+
+[node name="Enemies" type="Node" parent="Sections/Section 2/Rooms/Room7" unique_id=875988544]
+
+[node name="Room9" type="TileMapLayer" parent="Sections/Section 2/Rooms" unique_id=2095640220]
+position = Vector2(320, -1664)
+tile_map_data = PackedByteArray("AAD+/wEAAQAAAAAAAAD//wEAAQAAAAAAAAAAAAEAAQAAAAAAAAABAAEAAQAAAAAAAAACAAEAAQAAAAAAAAADAAEAAQAAAAAAAAAEAAEAAQAAAAAAAAAFAAEAAQAAAAAAAAAGAAEAAQAAAAAAAAAHAAEAAQAAAAAAAAAIAAEAAQAAAAAAAAAIAPz/AQAAAAAAAAAIAPv/AQAAAAAAAAAHAPv/AQAAAAAAAAAEAPv/AQAAAAAAAAADAPv/AQAAAAAAAAADAPz/AQAAAAAAAAACAPz/AQAAAAAAAAABAPz/AQAAAAAAAAABAP3/AQAAAAAAAAAAAP3/AQAAAAAAAAD///3/AQAAAAAAAAD+//3/AQAAAAAAAAAJAPz/AQAAAAAAAAAKAPz/AQAAAAAAAAAKAP3/AQAAAAAAAAAJAAEAAQAAAAAAAAAKAAEAAQAAAAAAAAAEAPr/AQAAAAAAAAAEAPn/AQAAAAAAAAAEAPj/AQAAAAAAAAAEAPf/AQAAAAAAAAAHAPr/AQAAAAAAAAAHAPn/AQAAAAAAAAAHAPj/AQAAAAAAAAAHAPf/AQAAAAAAAAALAP3/AQAAAAAAAAALAP7/AQAAAAAAAAALAP//AQAAAAAAAAALAAAAAQAAAAAAAAALAAEAAQAAAAAAAAD+//f/AQAAAAAAAAD///f/AQAAAAAAAAAAAPf/AQAAAAAAAAABAPf/AQAAAAAAAAACAPf/AQAAAAAAAAADAPf/AQAAAAAAAAAIAPf/AQAAAAAAAAAJAPf/AQAAAAAAAAAKAPf/AQAAAAAAAAALAPf/AQAAAAAAAAAMAPf/AQAAAAAAAAANAPf/AQAAAAAAAAD+//P/AQAAAAAAAAD///P/AQAAAAAAAAAAAPP/AQAAAAAAAAABAPP/AQAAAAAAAAACAPP/AQAAAAAAAAACAPL/AQAAAAAAAAADAPL/AQAAAAAAAAAEAPH/AQAAAAAAAAAHAPH/AQAAAAAAAAAIAPH/AQAAAAAAAAAIAPL/AQAAAAAAAAAJAPL/AQAAAAAAAAAKAPP/AQAAAAAAAAALAPP/AQAAAAAAAAAMAPP/AQAAAAAAAAANAPP/AQAAAAAAAAAOAPf/AQAAAAAAAAAOAPP/AQAAAAAAAAD+//L/AQAAAAAAAAD///L/AQAAAAAAAAAAAPL/AQAAAAAAAAABAPL/AQAAAAAAAAD+//H/AQAAAAAAAAD///H/AQAAAAAAAAAAAPH/AQAAAAAAAAABAPH/AQAAAAAAAAACAPH/AQAAAAAAAAADAPH/AQAAAAAAAAAJAPH/AQAAAAAAAAAJAPD/AQAAAAAAAAAKAPL/AQAAAAAAAAAKAPH/AQAAAAAAAAALAPH/AQAAAAAAAAAMAPH/AQAAAAAAAAANAPH/AQAAAAAAAAAOAPH/AQAAAAAAAAAOAPL/AQAAAAAAAAANAPL/AQAAAAAAAAAMAPL/AQAAAAAAAAALAPL/AQAAAAAAAAAJAO//AQAAAAAAAAAJAO7/AQAAAAAAAAAJAO3/AQAAAAAAAAAJAOz/AQAAAAAAAAAIAOz/AQAAAAAAAAAHAOz/AQAAAAAAAAAGAOz/AQAAAAAAAAAFAOz/AQAAAAAAAAAEAOz/AQAAAAAAAAADAOz/AQAAAAAAAAACAOz/AQAAAAAAAAABAOz/AQAAAAAAAAAAAOz/AQAAAAAAAAD//+z/AQAAAAAAAAD+/+z/AQAAAAAAAAD9/+z/AQAAAAAAAAAFAPH/AAAAAAAAAAAGAPH/AAAAAAAAAAAFAPf/AAAAAAAAAAAFAPj/AAAAAAAAAAAFAPn/AAAAAAAAAAAFAPr/AAAAAAAAAAAFAPv/AAAAAAAAAAAGAPv/AAAAAAAAAAAGAPr/AAAAAAAAAAAGAPn/AAAAAAAAAAAGAPj/AAAAAAAAAAAGAPf/AAAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Section 2/Rooms/Room9" unique_id=4057855]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Section 2/Rooms/Room9" unique_id=2068922613]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 2/Rooms/Room9/RoomArea" unique_id=1474367892]
+polygon = PackedVector2Array(480, -384, 480, -288, 224, -288, 224, -128, 256, -128, 256, -96, 320, -96, 320, -64, 352, -64, 352, 32, -64, 32, -64, -64, 64, -64, 64, -96, 128, -96, 128, -128, 160, -128, 160, -288, -64, -288, -64, -384, 96, -384, 96, -416, 128, -416, 128, -448, 160, -448, 160, -480, -64, -480, -64, -608, 288, -608, 288, -480, 224, -480, 224, -448, 256, -448, 256, -416, 320, -416, 320, -384)
+
+[node name="Platforms" type="Node" parent="Sections/Section 2/Rooms/Room9" unique_id=817365908]
+
+[node name="Spawners" type="Node" parent="Sections/Section 2/Rooms/Room9" unique_id=576541608]
+
+[node name="Enemies" type="Node" parent="Sections/Section 2/Rooms/Room9" unique_id=1771671720]
+
+[node name="Room10" type="TileMapLayer" parent="Sections/Section 2/Rooms" unique_id=1837817921]
+position = Vector2(-2016, -1760)
+tile_map_data = PackedByteArray("AAABAAEAAQAAAAAAAAAAAAEAAQAAAAAAAAD6/wEAAQAAAAAAAAABAP3/AQAAAAAAAAABAPz/AQAAAAAAAAABAPv/AQAAAAAAAAABAPr/AQAAAAAAAAABAPn/AQAAAAAAAAABAPj/AQAAAAAAAAABAPf/AQAAAAAAAAD5/wEAAQAAAAAAAAD4/wEAAQAAAAAAAAD4/wAAAQAAAAAAAAD4////AQAAAAAAAAD4//7/AQAAAAAAAAD4//3/AQAAAAAAAAD4//z/AQAAAAAAAAD4//v/AQAAAAAAAAD4//r/AQAAAAAAAAD4//n/AQAAAAAAAAD4//j/AQAAAAAAAAD4//f/AQAAAAAAAAABAPb/AQAAAAAAAAABAPX/AQAAAAAAAAABAPT/AQAAAAAAAAABAPP/AQAAAAAAAAABAPL/AQAAAAAAAAD4//b/AQAAAAAAAAD4//X/AQAAAAAAAAD4//T/AQAAAAAAAAD4//P/AQAAAAAAAAD4//L/AQAAAAAAAAD4//H/AQAAAAAAAAD4//D/AQAAAAAAAAD4/+//AQAAAAAAAAD4/+7/AQAAAAAAAAD4/+3/AQAAAAAAAAD5/+3/AQAAAAAAAAD6/+3/AQAAAAAAAAD6/+z/AQAAAAAAAAD7/+z/AQAAAAAAAAD8/+z/AQAAAAAAAAD8/+v/AQAAAAAAAAD9/+v/AQAAAAAAAAD+/+v/AQAAAAAAAAD//+v/AQAAAAAAAAAAAOv/AQAAAAAAAAABAOv/AQAAAAAAAAABAOz/AQAAAAAAAAABAO3/AQAAAAAAAAABAO7/AQAAAAAAAAD//wEAAQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Section 2/Rooms/Room10" unique_id=1990849970]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Section 2/Rooms/Room10" unique_id=1197222498]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 2/Rooms/Room10/RoomArea" unique_id=1320629652]
+polygon = PackedVector2Array(64, -64, 64, 32, -224, 32, -224, -576, -160, -576, -160, -608, -96, -608, -96, -640, 32, -640, 32, -544, 64, -544, 64, -448, 32, -448, 32, -64)
+
+[node name="Platforms" type="Node" parent="Sections/Section 2/Rooms/Room10" unique_id=839026467]
+
+[node name="Spawners" type="Node" parent="Sections/Section 2/Rooms/Room10" unique_id=2127775053]
+
+[node name="Enemies" type="Node" parent="Sections/Section 2/Rooms/Room10" unique_id=1413199943]
+
+[node name="Room11" type="TileMapLayer" parent="Sections/Section 2/Rooms" unique_id=412136882]
+position = Vector2(-2048, -1504)
+tile_map_data = PackedByteArray("AAACAAMAAQAAAAAAAAABAAMAAQAAAAAAAAAAAAMAAQAAAAAAAAD//wMAAQAAAAAAAAD+/wMAAQAAAAAAAAD9/wMAAQAAAAAAAAD8/wMAAQAAAAAAAAD7/wMAAQAAAAAAAAD6/wMAAQAAAAAAAAD5/wMAAQAAAAAAAAD5/wAAAQAAAAAAAAD5////AQAAAAAAAAD5//7/AQAAAAAAAAD5//3/AQAAAAAAAAD5//z/AQAAAAAAAAD5//v/AQAAAAAAAAD5//r/AQAAAAAAAAD7//r/AQAAAAAAAAD6//r/AQAAAAAAAAD6//v/AQAAAAAAAAABAPr/AQAAAAAAAAACAPr/AQAAAAAAAAACAPv/AQAAAAAAAAACAPz/AQAAAAAAAAACAP3/AQAAAAAAAAACAP7/AQAAAAAAAAACAP//AQAAAAAAAAACAAAAAQAAAAAAAAAAAPr/AQAAAAAAAAABAPv/AQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Section 2/Rooms/Room11" unique_id=403738235]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Section 2/Rooms/Room11" unique_id=1121466490]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 2/Rooms/Room11/RoomArea" unique_id=1037505185]
+polygon = PackedVector2Array(96, 32, 96, 96, -224, 96, -224, 32, -192, 32, -192, -128, -128, -192, 0, -192, 64, -128, 64, 32)
+
+[node name="Platforms" type="Node" parent="Sections/Section 2/Rooms/Room11" unique_id=1706049571]
+
+[node name="Spawners" type="Node" parent="Sections/Section 2/Rooms/Room11" unique_id=383609997]
+
+[node name="Enemies" type="Node" parent="Sections/Section 2/Rooms/Room11" unique_id=1769597806]
+
+[node name="Room12" type="TileMapLayer" parent="Sections/Section 2/Rooms" unique_id=1578182966]
+position = Vector2(-2368, -1472)
+tile_map_data = PackedByteArray("AAACAAIAAQAAAAAAAAABAAIAAQAAAAAAAAAAAAIAAQAAAAAAAAD//wIAAQAAAAAAAAD+/wIAAQAAAAAAAAD9/wIAAQAAAAAAAAD8/wIAAQAAAAAAAAD7/wIAAQAAAAAAAAD6/wIAAQAAAAAAAAD5/wIAAQAAAAAAAAD4/wIAAQAAAAAAAAD3/wIAAQAAAAAAAAD2/wIAAQAAAAAAAAD1/wIAAQAAAAAAAAD0/wIAAQAAAAAAAADz/wIAAQAAAAAAAADy/wIAAQAAAAAAAADy/wEAAQAAAAAAAADy/wAAAQAAAAAAAADy////AQAAAAAAAADy//7/AQAAAAAAAADz//7/AQAAAAAAAAD0//7/AQAAAAAAAAD1//7/AQAAAAAAAADy//3/AQAAAAAAAADy//z/AQAAAAAAAADy//v/AQAAAAAAAADy//r/AQAAAAAAAADy//n/AQAAAAAAAAD1//3/AQAAAAAAAADz//n/AQAAAAAAAAD0//n/AQAAAAAAAAD1//n/AQAAAAAAAAD2//n/AQAAAAAAAAD3//n/AQAAAAAAAAD4//n/AQAAAAAAAAD5//n/AQAAAAAAAAD6//n/AQAAAAAAAAD7//n/AQAAAAAAAAD8//n/AQAAAAAAAAD9//n/AQAAAAAAAAD+//n/AQAAAAAAAAD///n/AQAAAAAAAAAAAPn/AQAAAAAAAAABAPn/AQAAAAAAAAACAPn/AQAAAAAAAAD1//r/AQAAAAAAAAD1//v/AQAAAAAAAAD+//z/AQAAAAAAAAD///z/AQAAAAAAAAAAAPz/AQAAAAAAAAABAPz/AQAAAAAAAAACAPz/AQAAAAAAAAD4//7/AQAAAAAAAAD5//7/AQAAAAAAAAD6//7/AQAAAAAAAAACAPr/AQAAAAAAAAACAPv/AQAAAAAAAAACAP3/AQAAAAAAAAACAP7/AQAAAAAAAAACAP//AQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Section 2/Rooms/Room12" unique_id=1802189763]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Section 2/Rooms/Room12" unique_id=1660585279]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 2/Rooms/Room12/RoomArea" unique_id=319022307]
+polygon = PackedVector2Array(64, -96, 64, 64, -416, 64, -416, -32, -320, -32, -320, -96, -352, -96, -352, -64, -416, -64, -416, -192, -352, -192, -352, -128, -320, -128, -320, -192, 64, -192, 64, -128, -64, -128, -64, -96)
+
+[node name="Platforms" type="Node" parent="Sections/Section 2/Rooms/Room12" unique_id=1381298450]
+
+[node name="Spawners" type="Node" parent="Sections/Section 2/Rooms/Room12" unique_id=443145160]
+
+[node name="Enemies" type="Node" parent="Sections/Section 2/Rooms/Room12" unique_id=1208158461]
+
+[node name="Section 3" type="Node" parent="Sections" unique_id=1854342714]
+
+[node name="Rooms" type="Node" parent="Sections/Section 3" unique_id=155155439]
+
+[node name="Room1" type="TileMapLayer" parent="Sections/Section 3/Rooms" unique_id=1183085240]
+position = Vector2(576, -512)
+tile_map_data = PackedByteArray("AAD8/wEAAQAAAAAAAAADAAEAAQAAAAAAAAD8/wAAAQAAAAAAAAD8////AQAAAAAAAAD8//7/AQAAAAAAAAD8//3/AQAAAAAAAAADAAAAAQAAAAAAAAADAP//AQAAAAAAAAADAP7/AQAAAAAAAAADAP3/AQAAAAAAAAD8//z/AQAAAAAAAAD7//z/AQAAAAAAAAD7//v/AQAAAAAAAAD7//r/AQAAAAAAAAD7//n/AQAAAAAAAAD7//j/AQAAAAAAAAD7//f/AQAAAAAAAAD7//b/AQAAAAAAAAD8//b/AQAAAAAAAAD9//b/AQAAAAAAAAD+//b/AQAAAAAAAAD///b/AQAAAAAAAAAAAPb/AQAAAAAAAAABAPb/AQAAAAAAAAACAPb/AQAAAAAAAAADAPb/AQAAAAAAAAADAPz/AQAAAAAAAAAEAPz/AQAAAAAAAAAEAPb/AQAAAAAAAAAFAPb/AQAAAAAAAAAGAPb/AQAAAAAAAAAHAPb/AQAAAAAAAAAFAPz/AQAAAAAAAAAHAPz/AQAAAAAAAAAGAPz/AQAAAAAAAAAHAPf/AQAAAAAAAAAHAPj/AQAAAAAAAAAHAPn/AQAAAAAAAAAIAPn/AQAAAAAAAAAIAPz/AQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Section 3/Rooms/Room1" unique_id=1528545324]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Section 3/Rooms/Room1" unique_id=1053876128]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 3/Rooms/Room1/RoomArea" unique_id=1110965715]
+polygon = PackedVector2Array(288, -192, 288, -128, 96, -128, 96, 64, -96, 64, -96, -128, -128, -128, -128, -288, 224, -288, 224, -192)
+
+[node name="Platforms" type="Node" parent="Sections/Section 3/Rooms/Room1" unique_id=322066635]
+
+[node name="Spawners" type="Node" parent="Sections/Section 3/Rooms/Room1" unique_id=2049853894]
+
+[node name="Enemies" type="Node" parent="Sections/Section 3/Rooms/Room1" unique_id=2056684331]
+
+[node name="Room2" type="TileMapLayer" parent="Sections/Section 3/Rooms" unique_id=401090835]
+position = Vector2(960, -640)
+tile_map_data = PackedByteArray("AAD9//3/AQAAAAAAAAD+//3/AQAAAAAAAAD+//z/AQAAAAAAAAD+//v/AQAAAAAAAAD+//r/AQAAAAAAAAD+//n/AQAAAAAAAAD+//b/AQAAAAAAAAD///b/AQAAAAAAAAAAAPb/AQAAAAAAAAABAPb/AQAAAAAAAAACAPb/AQAAAAAAAAADAPb/AQAAAAAAAAAEAPb/AQAAAAAAAAAFAPb/AQAAAAAAAAAGAPb/AQAAAAAAAAAHAPb/AQAAAAAAAAAIAPb/AQAAAAAAAAAJAPb/AQAAAAAAAAAKAPb/AQAAAAAAAAALAPb/AQAAAAAAAAALAPf/AQAAAAAAAAAMAPf/AQAAAAAAAAANAPf/AQAAAAAAAAAOAPf/AQAAAAAAAAAPAPf/AQAAAAAAAAAQAPf/AQAAAAAAAAARAPf/AQAAAAAAAAASAPf/AQAAAAAAAAATAPf/AQAAAAAAAAAUAPf/AQAAAAAAAAAVAPf/AQAAAAAAAAAVAPj/AQAAAAAAAAAWAPj/AQAAAAAAAAAXAPj/AQAAAAAAAAAYAPj/AQAAAAAAAAAZAPj/AQAAAAAAAAAaAPj/AQAAAAAAAAAbAPj/AQAAAAAAAAAcAPj/AQAAAAAAAAAdAPj/AQAAAAAAAAAbAPv/AQAAAAAAAAAcAPv/AQAAAAAAAAAdAPv/AQAAAAAAAAAdAPz/AQAAAAAAAAAdAP3/AQAAAAAAAAAdAP7/AQAAAAAAAAAdAP//AQAAAAAAAAAdAAMAAQAAAAAAAAAcAAMAAQAAAAAAAAAbAAMAAQAAAAAAAAAaAAMAAQAAAAAAAAAZAAMAAQAAAAAAAAAYAAMAAQAAAAAAAAAXAAMAAQAAAAAAAAAWAAMAAQAAAAAAAAAUAAMAAQAAAAAAAAATAAMAAQAAAAAAAAAVAAMAAQAAAAAAAAD9/wAAAQAAAAAAAAD9/wEAAQAAAAAAAAD9/wIAAQAAAAAAAAD9/wMAAQAAAAAAAAD+/wAAAQAAAAAAAAD+/wEAAQAAAAAAAAD+/wIAAQAAAAAAAAD+/wMAAQAAAAAAAAD//wAAAQAAAAAAAAD//wEAAQAAAAAAAAD//wIAAQAAAAAAAAD//wMAAQAAAAAAAAAAAAEAAQAAAAAAAAAAAAIAAQAAAAAAAAAAAAMAAQAAAAAAAAABAAIAAQAAAAAAAAABAAMAAQAAAAAAAAACAAMAAQAAAAAAAAADAAMAAQAAAAAAAAAEAAMAAQAAAAAAAAAFAAMAAQAAAAAAAAAGAAMAAQAAAAAAAAAHAAMAAQAAAAAAAAAIAAMAAQAAAAAAAAAJAAMAAQAAAAAAAAAKAAMAAQAAAAAAAAALAAMAAQAAAAAAAAAMAAMAAQAAAAAAAAANAAMAAQAAAAAAAAAOAAMAAQAAAAAAAAAPAAMAAQAAAAAAAAAQAAMAAQAAAAAAAAARAAMAAQAAAAAAAAASAAMAAQAAAAAAAAD///v/AQAAAAAAAAAAAPv/AQAAAAAAAAABAPv/AQAAAAAAAAACAPv/AQAAAAAAAAADAPv/AQAAAAAAAAAJAP3/AQAAAAAAAAAJAP7/AQAAAAAAAAAJAP//AQAAAAAAAAAKAP//AQAAAAAAAAALAP//AQAAAAAAAAAMAP//AQAAAAAAAAANAP//AQAAAAAAAAANAP7/AQAAAAAAAAANAP3/AQAAAAAAAAAMAP3/AQAAAAAAAAALAP3/AQAAAAAAAAAKAP3/AQAAAAAAAAAKAP7/AQAAAAAAAAALAP7/AQAAAAAAAAAMAP7/AQAAAAAAAAAUAPz/AQAAAAAAAAAUAP3/AQAAAAAAAAAUAP7/AQAAAAAAAAAVAP7/AQAAAAAAAAAWAP7/AQAAAAAAAAAXAP3/AQAAAAAAAAAYAP3/AQAAAAAAAAAYAP7/AQAAAAAAAAAXAP7/AQAAAAAAAAAWAP3/AQAAAAAAAAAVAP3/AQAAAAAAAAAVAPz/AQAAAAAAAAAWAPz/AQAAAAAAAAAXAPz/AQAAAAAAAAAYAPz/AQAAAAAAAAD+//f/AAAAAAAAAAD+//j/AAAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Section 3/Rooms/Room2" unique_id=382517384]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Section 3/Rooms/Room2" unique_id=1353863198]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 3/Rooms/Room2/RoomArea" unique_id=1754974551]
+polygon = PackedVector2Array(928, -224, 928, -160, 864, -160, 864, -128, 928, -128, 929, 96, 64, 96, -32, 0, -64, 0, -64, -64, -32, -64, -32, -128, 128, -128, 128, -160, -32, -160, -32, -288, 352, -288, 384, -256, 672, -256, 704, -224)
+
+[node name="Platforms" type="Node" parent="Sections/Section 3/Rooms/Room2" unique_id=90793143]
+
+[node name="Spawners" type="Node" parent="Sections/Section 3/Rooms/Room2" unique_id=918759887]
+
+[node name="Enemies" type="Node" parent="Sections/Section 3/Rooms/Room2" unique_id=1636258181]
+
+[node name="Room3" type="TileMapLayer" parent="Sections/Section 3/Rooms" unique_id=1731667641]
+position = Vector2(1984, -608)
+tile_map_data = PackedByteArray("AAD+/wIAAQAAAAAAAAD//wIAAQAAAAAAAAAAAAIAAQAAAAAAAAABAAIAAQAAAAAAAAACAAIAAQAAAAAAAAADAAIAAQAAAAAAAAAEAAIAAQAAAAAAAAAFAAIAAQAAAAAAAAAGAAIAAQAAAAAAAAAHAAIAAQAAAAAAAAAIAAIAAQAAAAAAAAAJAAIAAQAAAAAAAAAKAAIAAQAAAAAAAAALAAIAAQAAAAAAAAAMAAIAAQAAAAAAAAANAAIAAQAAAAAAAAAOAAIAAQAAAAAAAAAPAAIAAQAAAAAAAAAQAAIAAQAAAAAAAAARAAIAAQAAAAAAAAASAAIAAQAAAAAAAAATAAIAAQAAAAAAAAAUAAIAAQAAAAAAAAAVAAIAAQAAAAAAAAAWAAIAAQAAAAAAAAAXAAIAAQAAAAAAAAAYAAIAAQAAAAAAAAAZAAIAAQAAAAAAAAAaAAIAAQAAAAAAAAAbAAIAAQAAAAAAAAAcAAIAAQAAAAAAAAAdAAIAAQAAAAAAAAAeAAIAAQAAAAAAAAAGAPf/AQAAAAAAAAAHAPf/AQAAAAAAAAAIAPf/AQAAAAAAAAAZAAEAAQAAAAAAAAAaAAEAAQAAAAAAAAAbAAEAAQAAAAAAAAAcAAEAAQAAAAAAAAAdAAEAAQAAAAAAAAAeAAEAAQAAAAAAAAAZAAAAAQAAAAAAAAAaAAAAAQAAAAAAAAAbAAAAAQAAAAAAAAAcAAAAAQAAAAAAAAAdAAAAAQAAAAAAAAAeAAAAAQAAAAAAAAAZAP//AQAAAAAAAAAaAP//AQAAAAAAAAAbAP//AQAAAAAAAAAcAP//AQAAAAAAAAAdAP//AQAAAAAAAAAeAP//AQAAAAAAAAAaAPz/AQAAAAAAAAAbAPz/AQAAAAAAAAAcAPz/AQAAAAAAAAAdAPz/AQAAAAAAAAAaAPv/AQAAAAAAAAAbAPv/AQAAAAAAAAAcAPv/AQAAAAAAAAAdAPv/AQAAAAAAAAAaAPr/AQAAAAAAAAAbAPr/AQAAAAAAAAAcAPr/AQAAAAAAAAAaAPn/AQAAAAAAAAAbAPn/AQAAAAAAAAAcAPn/AQAAAAAAAAAdAPn/AQAAAAAAAAAaAPj/AQAAAAAAAAAbAPj/AQAAAAAAAAAaAPf/AQAAAAAAAAAbAPf/AQAAAAAAAAAcAPf/AQAAAAAAAAAdAPf/AQAAAAAAAAAZAPz/AQAAAAAAAAAeAPz/AQAAAAAAAAAaAPb/AQAAAAAAAAAbAPb/AQAAAAAAAAAcAPb/AQAAAAAAAAAdAPb/AQAAAAAAAAAaAPX/AQAAAAAAAAAbAPX/AQAAAAAAAAAcAPX/AQAAAAAAAAAdAPX/AQAAAAAAAAAaAPT/AQAAAAAAAAAbAPT/AQAAAAAAAAAcAPT/AQAAAAAAAAAdAPT/AQAAAAAAAAAaAPP/AQAAAAAAAAAbAPP/AQAAAAAAAAAcAPP/AQAAAAAAAAAdAPP/AQAAAAAAAAAaAPL/AQAAAAAAAAAbAPL/AQAAAAAAAAAcAPL/AQAAAAAAAAAdAPL/AQAAAAAAAAAbAPH/AQAAAAAAAAAcAPH/AQAAAAAAAAAbAPD/AQAAAAAAAAAcAPD/AQAAAAAAAAAbAO//AQAAAAAAAAAcAO//AQAAAAAAAAAbAO7/AQAAAAAAAAAcAO7/AQAAAAAAAAAbAO3/AQAAAAAAAAAcAO3/AQAAAAAAAAAbAOz/AQAAAAAAAAAcAOz/AQAAAAAAAAAbAOv/AQAAAAAAAAAcAOv/AQAAAAAAAAAbAOr/AQAAAAAAAAAcAOr/AQAAAAAAAAAcAOn/AQAAAAAAAAAcAOj/AQAAAAAAAAAbAOj/AQAAAAAAAAAbAOn/AQAAAAAAAAAfAAIAAQAAAAAAAAAgAAIAAQAAAAAAAAAhAAIAAQAAAAAAAAAiAAIAAQAAAAAAAAAjAAIAAQAAAAAAAAAkAAIAAQAAAAAAAAAlAAIAAQAAAAAAAAAmAAIAAQAAAAAAAAAnAAIAAQAAAAAAAAAoAAIAAQAAAAAAAAApAAIAAQAAAAAAAAAqAAIAAQAAAAAAAAArAAIAAQAAAAAAAAAsAAIAAQAAAAAAAAAtAAIAAQAAAAAAAAAuAAIAAQAAAAAAAAAvAAIAAQAAAAAAAAAwAAIAAQAAAAAAAAAxAAIAAQAAAAAAAAAyAAIAAQAAAAAAAAAVAAEAAQAAAAAAAAAWAAEAAQAAAAAAAAAXAAEAAQAAAAAAAAAYAAEAAQAAAAAAAAAYAAAAAQAAAAAAAAAYAP//AQAAAAAAAAAXAAAAAQAAAAAAAAATAAEAAQAAAAAAAAAUAAEAAQAAAAAAAAASAP3/AQAAAAAAAAATAP3/AQAAAAAAAAAUAP3/AQAAAAAAAAAVAP3/AQAAAAAAAAAMAPv/AQAAAAAAAAANAPv/AQAAAAAAAAAOAPv/AQAAAAAAAAAPAPv/AQAAAAAAAAAQAPv/AQAAAAAAAAAJAPn/AQAAAAAAAAAKAPn/AQAAAAAAAAALAPn/AQAAAAAAAAAFAOT/AQAAAAAAAAAIAOT/AQAAAAAAAAAJAOT/AQAAAAAAAAAKAOT/AQAAAAAAAAANAOP/AQAAAAAAAAAOAOP/AQAAAAAAAAAPAOP/AQAAAAAAAAAUAOP/AQAAAAAAAAAVAOP/AQAAAAAAAAAWAOP/AQAAAAAAAAAAAOz/AQAAAAAAAAAAAOv/AQAAAAAAAAAAAOr/AQAAAAAAAAD5/+r/AQAAAAAAAAD6/+r/AQAAAAAAAAD7/+r/AQAAAAAAAAD8/+r/AQAAAAAAAAD9/+r/AQAAAAAAAAD+/+r/AQAAAAAAAAD//+r/AQAAAAAAAAD7/+v/AQAAAAAAAAD8/+v/AQAAAAAAAAD9/+v/AQAAAAAAAAD+/+v/AQAAAAAAAAD//+v/AQAAAAAAAAD8/+z/AQAAAAAAAAD9/+z/AQAAAAAAAAD+/+z/AQAAAAAAAAD//+z/AQAAAAAAAAAbAN//AQAAAAAAAAAcAN//AQAAAAAAAAAcAN7/AQAAAAAAAAAcAN3/AQAAAAAAAAAcANz/AQAAAAAAAAAcANv/AQAAAAAAAAAcANr/AQAAAAAAAAAcANn/AQAAAAAAAAAbANn/AQAAAAAAAAAbANr/AQAAAAAAAAAbANv/AQAAAAAAAAAbANz/AQAAAAAAAAAbAN3/AQAAAAAAAAAbAN7/AQAAAAAAAAAaANn/AQAAAAAAAAAaANj/AQAAAAAAAAAaANb/AQAAAAAAAAAaANX/AQAAAAAAAAAbANX/AQAAAAAAAAAbANb/AQAAAAAAAAAbANj/AQAAAAAAAAAcANj/AQAAAAAAAAAcANf/AQAAAAAAAAAcANb/AQAAAAAAAAAcANX/AQAAAAAAAAAdANn/AQAAAAAAAAAdANj/AQAAAAAAAAAdANf/AQAAAAAAAAAdANb/AQAAAAAAAAAdANX/AQAAAAAAAAAZANT/AQAAAAAAAAAaANT/AQAAAAAAAAAbANT/AQAAAAAAAAAcANT/AQAAAAAAAAAdANT/AQAAAAAAAAAeANT/AQAAAAAAAAAeANP/AQAAAAAAAAAeANL/AQAAAAAAAAAeANH/AQAAAAAAAAAeAND/AQAAAAAAAAAeAM//AQAAAAAAAAAdAM//AQAAAAAAAAAcAM//AQAAAAAAAAAbAM//AQAAAAAAAAAaAM//AQAAAAAAAAAZAM//AQAAAAAAAAAZAND/AQAAAAAAAAAZANH/AQAAAAAAAAAZANL/AQAAAAAAAAAZANP/AQAAAAAAAAAaANP/AQAAAAAAAAAbANP/AQAAAAAAAAAcANP/AQAAAAAAAAAdANP/AQAAAAAAAAAdANL/AQAAAAAAAAAcANL/AQAAAAAAAAAbANL/AQAAAAAAAAAaANL/AQAAAAAAAAAaANH/AQAAAAAAAAAaAND/AQAAAAAAAAAbAND/AQAAAAAAAAAbANH/AQAAAAAAAAAcANH/AQAAAAAAAAAdANH/AQAAAAAAAAAdAND/AQAAAAAAAAAcAND/AQAAAAAAAAAZAMz/AQAAAAAAAAAZAMv/AQAAAAAAAAAYAMv/AQAAAAAAAAAYAMr/AQAAAAAAAAAXAMr/AQAAAAAAAAAZAMr/AQAAAAAAAAAaAMz/AQAAAAAAAAAbAMz/AQAAAAAAAAAcAMz/AQAAAAAAAAAdAMz/AQAAAAAAAAAeAMz/AQAAAAAAAAAeAMv/AQAAAAAAAAAfAMv/AQAAAAAAAAAfAMr/AQAAAAAAAAAgAMr/AQAAAAAAAAAeAMr/AQAAAAAAAAAdAMr/AQAAAAAAAAAcAMr/AQAAAAAAAAAbAMr/AQAAAAAAAAAaAMr/AQAAAAAAAAAbAMv/AQAAAAAAAAAaAMv/AQAAAAAAAAAcAMv/AQAAAAAAAAAdAMv/AQAAAAAAAAAXAMn/AQAAAAAAAAAYAMn/AQAAAAAAAAAZAMn/AQAAAAAAAAAaAMn/AQAAAAAAAAAbAMn/AQAAAAAAAAAcAMn/AQAAAAAAAAAdAMn/AQAAAAAAAAAeAMn/AQAAAAAAAAAfAMn/AQAAAAAAAAAgAMn/AQAAAAAAAAAhAMn/AQAAAAAAAAAiAMn/AQAAAAAAAAAjAMn/AQAAAAAAAAAkAMn/AQAAAAAAAAAlAMn/AQAAAAAAAAAmAMn/AQAAAAAAAAAnAMn/AQAAAAAAAAAoAMn/AQAAAAAAAAApAMn/AQAAAAAAAAAqAMn/AQAAAAAAAAArAMn/AQAAAAAAAAAsAMn/AQAAAAAAAAAtAMn/AQAAAAAAAAAuAMn/AQAAAAAAAAAvAMn/AQAAAAAAAAAwAMn/AQAAAAAAAAAxAMn/AQAAAAAAAAAyAMn/AQAAAAAAAAAFAMn/AQAAAAAAAAAGAMn/AQAAAAAAAAAHAMn/AQAAAAAAAAAIAMn/AQAAAAAAAAAJAMn/AQAAAAAAAAAKAMn/AQAAAAAAAAALAMn/AQAAAAAAAAAMAMn/AQAAAAAAAAANAMn/AQAAAAAAAAAOAMn/AQAAAAAAAAAPAMn/AQAAAAAAAAAQAMn/AQAAAAAAAAARAMn/AQAAAAAAAAASAMn/AQAAAAAAAAATAMn/AQAAAAAAAAAUAMn/AQAAAAAAAAAVAMn/AQAAAAAAAAAWAMn/AQAAAAAAAAAfAAAAAQAAAAAAAAAfAAEAAQAAAAAAAAAgAAEAAQAAAAAAAAAhAAEAAQAAAAAAAAAiAAEAAQAAAAAAAAAjAAEAAQAAAAAAAAAkAAEAAQAAAAAAAAATAMr/AQAAAAAAAAAUAMr/AQAAAAAAAAAVAMr/AQAAAAAAAAAWAMr/AQAAAAAAAAAhAMr/AQAAAAAAAAAiAMr/AQAAAAAAAAAjAMr/AQAAAAAAAAAkAMr/AQAAAAAAAAAlAMr/AQAAAAAAAAAhAOP/AQAAAAAAAAAiAOP/AQAAAAAAAAAjAOP/AQAAAAAAAAAZAOT/AQAAAAAAAAAaAOT/AQAAAAAAAAAbAOT/AQAAAAAAAAAcAOT/AQAAAAAAAAAdAOT/AQAAAAAAAAAeAOT/AQAAAAAAAAApAOH/AQAAAAAAAAAqAOH/AQAAAAAAAAArAOH/AQAAAAAAAAAsAOH/AQAAAAAAAAAtAOH/AQAAAAAAAAAuAOH/AQAAAAAAAAAvAOH/AQAAAAAAAAAwAOH/AQAAAAAAAAAuAOn/AQAAAAAAAAAvAOn/AQAAAAAAAAAwAOn/AQAAAAAAAAAxAOn/AQAAAAAAAAAyAOn/AQAAAAAAAAAsAOn/AQAAAAAAAAAtAOn/AQAAAAAAAAAyAPD/AQAAAAAAAAAsAOz/AQAAAAAAAAAtAOz/AQAAAAAAAAAuAOz/AQAAAAAAAAApAOn/AQAAAAAAAAAqAOn/AQAAAAAAAAArAOn/AQAAAAAAAAAsAO7/AQAAAAAAAAAuAO3/AQAAAAAAAAAuAO7/AQAAAAAAAAArAOz/AQAAAAAAAAAqAO7/AQAAAAAAAAAsAO//AQAAAAAAAAAoAOn/AQAAAAAAAAAoAOr/AQAAAAAAAAAoAOv/AQAAAAAAAAAoAOz/AQAAAAAAAAAoAO3/AQAAAAAAAAAoAO7/AQAAAAAAAAAoAO//AQAAAAAAAAAoAPD/AQAAAAAAAAAoAPH/AQAAAAAAAAAoAPL/AQAAAAAAAAAoAPP/AQAAAAAAAAAoAPT/AQAAAAAAAAAoAPX/AQAAAAAAAAAqAOz/AQAAAAAAAAApAO7/AQAAAAAAAAApAPD/AQAAAAAAAAAqAPD/AQAAAAAAAAArAPD/AQAAAAAAAAAsAPD/AQAAAAAAAAAuAO//AQAAAAAAAAAuAPD/AQAAAAAAAAAuAPH/AQAAAAAAAAAuAPL/AQAAAAAAAAApAPL/AQAAAAAAAAAqAPL/AQAAAAAAAAArAPL/AQAAAAAAAAAsAPL/AQAAAAAAAAApAPH/AQAAAAAAAAAqAPH/AQAAAAAAAAAzAOn/AQAAAAAAAAAzAPD/AQAAAAAAAAAxAPP/AQAAAAAAAAAyAPP/AQAAAAAAAAAzAPP/AQAAAAAAAAAuAPP/AQAAAAAAAAAuAPT/AQAAAAAAAAApAPP/AQAAAAAAAAAqAPP/AQAAAAAAAAArAPP/AQAAAAAAAAAsAPP/AQAAAAAAAAAsAPT/AQAAAAAAAAApAPT/AQAAAAAAAAAqAPT/AQAAAAAAAAArAPT/AQAAAAAAAAApAPX/AQAAAAAAAAAqAPX/AQAAAAAAAAArAPX/AQAAAAAAAAAsAPX/AQAAAAAAAAAtAPX/AQAAAAAAAAAuAPX/AQAAAAAAAAA0APP/AQAAAAAAAAA0APD/AQAAAAAAAAAzAO3/AQAAAAAAAAA0AO3/AQAAAAAAAAAwAOz/AQAAAAAAAAAxAOz/AQAAAAAAAAA0AOn/AQAAAAAAAAAzAAIAAQAAAAAAAAA0AAIAAQAAAAAAAAAyAOj/AQAAAAAAAAAyAOf/AQAAAAAAAAAyAOb/AQAAAAAAAAAyAOX/AQAAAAAAAAAyAOT/AQAAAAAAAAAyAOP/AQAAAAAAAAAyAOL/AQAAAAAAAAAxAOL/AQAAAAAAAAAxAOP/AQAAAAAAAAAxAOH/AQAAAAAAAAAyAOH/AQAAAAAAAAAzAMn/AQAAAAAAAAAoAOj/AQAAAAAAAAApAOj/AQAAAAAAAAAqAOj/AQAAAAAAAAArAOj/AQAAAAAAAAAsAOj/AQAAAAAAAAAvAOj/AQAAAAAAAAAwAOj/AQAAAAAAAAAxAOj/AQAAAAAAAAAoAOf/AQAAAAAAAAApAOf/AQAAAAAAAAAqAOf/AQAAAAAAAAArAOf/AQAAAAAAAAAwAOf/AQAAAAAAAAAxAOf/AQAAAAAAAAAoAOb/AQAAAAAAAAApAOb/AQAAAAAAAAAqAOb/AQAAAAAAAAAxAOb/AQAAAAAAAAAwAOL/AQAAAAAAAAAvAOL/AQAAAAAAAAAuAOL/AQAAAAAAAAAtAOL/AQAAAAAAAAAsAOL/AQAAAAAAAAArAOL/AQAAAAAAAAAtAOP/AQAAAAAAAAAuAOP/AQAAAAAAAAAvAOP/AQAAAAAAAAAwAOP/AQAAAAAAAAAhAPr/AQAAAAAAAAAiAPr/AQAAAAAAAAAdAPr/AQAAAAAAAAAFAM3/AQAAAAAAAAAGAM3/AQAAAAAAAAAHAM3/AQAAAAAAAAAIAM3/AQAAAAAAAAAXAM//AQAAAAAAAAAYAM//AQAAAAAAAAAFANb/AQAAAAAAAAAGANb/AQAAAAAAAAAHANb/AQAAAAAAAAAIANb/AQAAAAAAAAAJANb/AQAAAAAAAAAUANj/AQAAAAAAAAAVANj/AQAAAAAAAAAWANj/AQAAAAAAAAAXANj/AQAAAAAAAAAYANj/AQAAAAAAAAAZANj/AQAAAAAAAAAeAPr/AQAAAAAAAAAfAPr/AQAAAAAAAAAgAPr/AQAAAAAAAAA0APT/AQAAAAAAAAA0APX/AQAAAAAAAAA0APb/AQAAAAAAAAAzAPT/AQAAAAAAAAAzAPX/AQAAAAAAAAAzAPb/AQAAAAAAAAAzAPf/AQAAAAAAAAAzAPj/AQAAAAAAAAAzAPn/AQAAAAAAAAAzAPr/AQAAAAAAAAAyAPT/AQAAAAAAAAAyAPX/AQAAAAAAAAA0APf/AQAAAAAAAAA0APj/AQAAAAAAAAA0APn/AQAAAAAAAAA0APr/AQAAAAAAAAA0APv/AQAAAAAAAAA0APz/AQAAAAAAAAA0AP3/AQAAAAAAAAA0AP7/AQAAAAAAAAA1AO7/AQAAAAAAAAA1AO//AQAAAAAAAAA1APD/AQAAAAAAAAA1APH/AQAAAAAAAAA1APL/AQAAAAAAAAA1APP/AQAAAAAAAAA1APT/AQAAAAAAAAA1AP7/AQAAAAAAAAA1AP3/AQAAAAAAAAA1APz/AQAAAAAAAAA1APv/AQAAAAAAAAA1APr/AQAAAAAAAAA1APn/AQAAAAAAAAA1APj/AQAAAAAAAAA1APf/AQAAAAAAAAA1APb/AQAAAAAAAAA1APX/AQAAAAAAAAA1AAIAAQAAAAAAAAAfAM//AQAAAAAAAAAgAM//AQAAAAAAAAAxAN7/AQAAAAAAAAAxAN3/AQAAAAAAAAAxANz/AQAAAAAAAAAxANv/AQAAAAAAAAAxANr/AQAAAAAAAAAxANn/AQAAAAAAAAAxANj/AQAAAAAAAAAxANf/AQAAAAAAAAAxANb/AQAAAAAAAAAxANX/AQAAAAAAAAAxANT/AQAAAAAAAAAxANP/AQAAAAAAAAAxANL/AQAAAAAAAAAyANL/AQAAAAAAAAAyANP/AQAAAAAAAAAyANH/AQAAAAAAAAAyAND/AQAAAAAAAAAzAM3/AQAAAAAAAAAzAM7/AQAAAAAAAAAzAM//AQAAAAAAAAAzAND/AQAAAAAAAAAzANH/AQAAAAAAAAAzANL/AQAAAAAAAAAqAM7/AQAAAAAAAAArAM7/AQAAAAAAAAAsAM7/AQAAAAAAAAAtAM7/AQAAAAAAAAAuAM7/AQAAAAAAAAAyAM3/AQAAAAAAAAAiANT/AQAAAAAAAAAjANT/AQAAAAAAAAAkANT/AQAAAAAAAAAlANT/AQAAAAAAAAAmANT/AQAAAAAAAAAWAM//AQAAAAAAAAAVAM//AQAAAAAAAAAUAM//AQAAAAAAAAATAM//AQAAAAAAAAASAM//AQAAAAAAAAARAM//AQAAAAAAAAARAM7/AQAAAAAAAAAQAM7/AQAAAAAAAAAPAM7/AQAAAAAAAAAOAM7/AQAAAAAAAAANAM7/AQAAAAAAAAAMAM7/AQAAAAAAAAAJAM3/AQAAAAAAAAAKAM3/AQAAAAAAAAALAM3/AQAAAAAAAAAMAM3/AQAAAAAAAAAKANb/AQAAAAAAAAALANb/AQAAAAAAAAACANv/AQAAAAAAAAACANz/AQAAAAAAAAACAN3/AQAAAAAAAAABAN3/AQAAAAAAAAABANz/AQAAAAAAAAABANv/AQAAAAAAAAAAANv/AQAAAAAAAAAAANz/AQAAAAAAAAAAAN3/AQAAAAAAAAD//93/AQAAAAAAAAD//9z/AQAAAAAAAAD//9v/AQAAAAAAAAACAM7/AQAAAAAAAAADAM7/AQAAAAAAAAAEAM7/AQAAAAAAAAAFAM7/AQAAAAAAAAAGAM7/AQAAAAAAAAAHAM7/AQAAAAAAAAAIAM7/AQAAAAAAAAAJAM7/AQAAAAAAAAAKAM7/AQAAAAAAAAALAM7/AQAAAAAAAAACAM//AQAAAAAAAAADAM//AQAAAAAAAAAEAM//AQAAAAAAAAAFAM//AQAAAAAAAAAGAM//AQAAAAAAAAAHAM//AQAAAAAAAAAIAM//AQAAAAAAAAAJAM//AQAAAAAAAAAKAM//AQAAAAAAAAALAM//AQAAAAAAAAAMAM//AQAAAAAAAAANAM//AQAAAAAAAAAOAM//AQAAAAAAAAAPAM//AQAAAAAAAAAQAM//AQAAAAAAAAADAND/AQAAAAAAAAAEAND/AQAAAAAAAAAyAM7/AQAAAAAAAAAyAM//AQAAAAAAAAAxANH/AQAAAAAAAAAxAND/AQAAAAAAAAAxAM//AQAAAAAAAAAxAM7/AQAAAAAAAAAxAM3/AQAAAAAAAAAFAOX/AQAAAAAAAAABAOr/AQAAAAAAAAABAOv/AQAAAAAAAAABAOz/AQAAAAAAAAACAOz/AQAAAAAAAAACAOv/AQAAAAAAAAACAOr/AQAAAAAAAAADAOr/AQAAAAAAAAAEAOr/AQAAAAAAAAAEAOv/AQAAAAAAAAADAOv/AQAAAAAAAAADAOz/AQAAAAAAAAAEAOz/AQAAAAAAAAAFAOz/AQAAAAAAAAAFAOv/AQAAAAAAAAAFAOr/AQAAAAAAAAAoAOH/AQAAAAAAAAAoAOL/AQAAAAAAAAAoAOP/AQAAAAAAAAAoAOT/AQAAAAAAAAAoAOX/AQAAAAAAAAApAOX/AQAAAAAAAAApAOT/AQAAAAAAAAApAOP/AQAAAAAAAAApAOL/AQAAAAAAAAAqAOL/AQAAAAAAAAAqAOP/AQAAAAAAAAAqAOT/AQAAAAAAAAAqAOX/AQAAAAAAAAArAOX/AQAAAAAAAAArAOT/AQAAAAAAAAArAOP/AQAAAAAAAAAsAOP/AQAAAAAAAAAsAOT/AQAAAAAAAAAsAOX/AQAAAAAAAAAsAOb/AQAAAAAAAAArAOb/AQAAAAAAAAAsAOf/AQAAAAAAAAAtAOf/AQAAAAAAAAAtAOj/AQAAAAAAAAAuAOj/AQAAAAAAAAAuAOf/AQAAAAAAAAAvAOf/AQAAAAAAAAAvAOb/AQAAAAAAAAAuAOb/AQAAAAAAAAAtAOb/AQAAAAAAAAAtAOX/AQAAAAAAAAAtAOT/AQAAAAAAAAAuAOT/AQAAAAAAAAAvAOT/AQAAAAAAAAAwAOT/AQAAAAAAAAAwAOX/AQAAAAAAAAAxAOX/AQAAAAAAAAAwAOb/AQAAAAAAAAAvAOX/AQAAAAAAAAAuAOX/AQAAAAAAAAAxAOT/AQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Section 3/Rooms/Room3" unique_id=2070855280]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Section 3/Rooms/Room3" unique_id=1582021414]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 3/Rooms/Room3/RoomArea" unique_id=761266490]
+polygon = PackedVector2Array(-64, 64, -64, -160, 192, -160, 192, -256, 288, -256, 288, -288, 192, -288, 192, -896, 160, -896, 160, -1088, 96, -1088, 96, -1280, 160, -1280, 160, -1312, 384, -1312, 384, -1344, 160, -1344, 160, -1632, 127, -1632, 127, -1728, 608, -1728, 608, -1696, 768, -1696, 768, -1664, 800, -1664, 800, -1632, 992, -1632, 992, -1664, 1024, -1664, 1024, -1696, 1216, -1696, 1216, -1728, 1664, -1728, 1664, -1632, 1568, -1632, 1568, -1056, 1600, -1056, 1600, -992, 1280, -992, 1280, -704, 1696, -704, 1696, -608, 1632, -608, 1632, -576, 1696, -576, 1696, -512, 1600, -512, 1600, -480, 1696, -480, 1696, -416, 1568, -416, 1568, -384, 1600, -384, 1600, -320, 1632, -320, 1632, -160, 1664, -160, 1664, 64, 1184, 64, 1184, 32, 1024, 32, 1024, 0, 992, 0, 992, -32, 768, -32, 768, 0, 736, 0, 736, 32, 608, 32, 608, 64)
+
+[node name="Platforms" type="Node" parent="Sections/Section 3/Rooms/Room3" unique_id=1670036759]
+
+[node name="Spawners" type="Node" parent="Sections/Section 3/Rooms/Room3" unique_id=1344953908]
+
+[node name="Enemies" type="Node" parent="Sections/Section 3/Rooms/Room3" unique_id=1430881061]
+
+[node name="Room4" type="TileMapLayer" parent="Sections/Section 3/Rooms" unique_id=382001823]
+position = Vector2(1984, -832)
+tile_map_data = PackedByteArray("AAD9/wEAAQAAAAAAAAD+/wEAAQAAAAAAAAD//wEAAQAAAAAAAAAAAAEAAQAAAAAAAAABAAEAAQAAAAAAAAACAAEAAQAAAAAAAAADAAEAAQAAAAAAAAAEAAEAAQAAAAAAAAAFAAEAAQAAAAAAAAAFAAAAAQAAAAAAAAAEAAAAAQAAAAAAAAADAAAAAQAAAAAAAAAFAP//AQAAAAAAAAAEAP//AQAAAAAAAAAFAP7/AQAAAAAAAAAFAPr/AQAAAAAAAAAFAPn/AQAAAAAAAAAFAPj/AQAAAAAAAAAFAPf/AQAAAAAAAAAFAPb/AQAAAAAAAAAFAPX/AQAAAAAAAAAFAPT/AQAAAAAAAAAEAPT/AQAAAAAAAAADAPT/AQAAAAAAAAACAPT/AQAAAAAAAAABAPT/AQAAAAAAAAAAAPT/AQAAAAAAAAD///T/AQAAAAAAAAD+//T/AQAAAAAAAAD9//T/AQAAAAAAAAD9//X/AQAAAAAAAAD9//b/AQAAAAAAAAD9//n/AQAAAAAAAAD9//r/AQAAAAAAAAD9//v/AQAAAAAAAAD9//z/AQAAAAAAAAD9//3/AQAAAAAAAAD9//7/AQAAAAAAAAD+//7/AQAAAAAAAAD///7/AQAAAAAAAAAAAP7/AQAAAAAAAAAAAP3/AQAAAAAAAAD///3/AQAAAAAAAAD+//3/AQAAAAAAAAABAP3/AQAAAAAAAAAAAPz/AQAAAAAAAAD///z/AQAAAAAAAAD+//z/AQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Section 3/Rooms/Room4" unique_id=1791699008]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Section 3/Rooms/Room4" unique_id=1208461865]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 3/Rooms/Room4/RoomArea" unique_id=1003913235]
+polygon = PackedVector2Array(-81, -288, -81, -224, -64, -224, -64, -128, 32, -128, 32, -96, 64, -96, 64, -64, 32, -64, 32, -32, -64, -32, -64, 32, 96, 32, 96, 0, 128, 0, 128, -32, 160, -32, 160, -64, 174, -64, 174, -160, 160, -160, 160, -352, -64, -352, -64, -288)
+
+[node name="Platforms" type="Node" parent="Sections/Section 3/Rooms/Room4" unique_id=223757884]
+
+[node name="Spawners" type="Node" parent="Sections/Section 3/Rooms/Room4" unique_id=448951696]
+
+[node name="Enemies" type="Node" parent="Sections/Section 3/Rooms/Room4" unique_id=1730827506]
+
+[node name="Room5" type="TileMapLayer" parent="Sections/Section 3/Rooms" unique_id=1743701534]
+position = Vector2(1824, -1088)
+tile_map_data = PackedByteArray("AAABAAEAAQAAAAAAAAAAAAEAAQAAAAAAAAD//wEAAQAAAAAAAAD+/wEAAQAAAAAAAAD9/wEAAQAAAAAAAAD8/wEAAQAAAAAAAAD7/wEAAQAAAAAAAAD6/wEAAQAAAAAAAAD5/wAAAQAAAAAAAAD6/wAAAQAAAAAAAAD7/wAAAQAAAAAAAAD8/wAAAQAAAAAAAAD9/wAAAQAAAAAAAAD+/wAAAQAAAAAAAAD3/wAAAQAAAAAAAAD4/wAAAQAAAAAAAADz////AQAAAAAAAAD0////AQAAAAAAAAD1////AQAAAAAAAAD2////AQAAAAAAAAD3////AQAAAAAAAAD4////AQAAAAAAAADz//7/AQAAAAAAAAD0//7/AQAAAAAAAAD1//7/AQAAAAAAAAABAPz/AQAAAAAAAAAAAPz/AQAAAAAAAAD///z/AQAAAAAAAAD+//z/AQAAAAAAAAAAAPv/AQAAAAAAAAD///v/AQAAAAAAAAD+//v/AQAAAAAAAAD9//v/AQAAAAAAAAD8//v/AQAAAAAAAAD///r/AQAAAAAAAAD+//r/AQAAAAAAAAD9//r/AQAAAAAAAAD8//r/AQAAAAAAAAD7//r/AQAAAAAAAAD6//r/AQAAAAAAAAD5//r/AQAAAAAAAAD4//r/AQAAAAAAAAD4//n/AQAAAAAAAAD3//n/AQAAAAAAAAD2//n/AQAAAAAAAAD1//n/AQAAAAAAAAD0//n/AQAAAAAAAADz//n/AQAAAAAAAAD5//n/AQAAAAAAAAD6//n/AQAAAAAAAAD7//n/AQAAAAAAAAD8//n/AQAAAAAAAAD9//n/AQAAAAAAAAD5/wEAAQAAAAAAAAD4/wEAAQAAAAAAAAD3/wEAAQAAAAAAAAD2/wAAAQAAAAAAAAD1/wAAAQAAAAAAAAD0/wAAAQAAAAAAAADy//7/AQAAAAAAAADy//n/AQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Section 3/Rooms/Room5" unique_id=1391148453]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Section 3/Rooms/Room5" unique_id=839741587]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 3/Rooms/Room5/RoomArea" unique_id=1348861054]
+polygon = PackedVector2Array(-416, -192, -416, -64, -320, -64, -320, -32, -224, -32, -224, 0, -32, 0, -32, 32, 64, 32, 64, -96, -64, -96, -64, -128, -128, -128, -128, -160, -256, -160, -256, -192)
+
+[node name="Platforms" type="Node" parent="Sections/Section 3/Rooms/Room5" unique_id=1747729259]
+
+[node name="Spawners" type="Node" parent="Sections/Section 3/Rooms/Room5" unique_id=866328989]
+
+[node name="Enemies" type="Node" parent="Sections/Section 3/Rooms/Room5" unique_id=1175712559]
+
+[node name="Room6" type="TileMapLayer" parent="Sections/Section 3/Rooms" unique_id=1007727722]
+position = Vector2(1280, -1248)
+tile_map_data = PackedByteArray("AAACAAMAAQAAAAAAAAABAAMAAQAAAAAAAAAAAAMAAQAAAAAAAAD//wMAAQAAAAAAAAD+/wMAAQAAAAAAAAD9/wMAAQAAAAAAAAD8/wMAAQAAAAAAAAD7/wMAAQAAAAAAAAD6/wMAAQAAAAAAAAD5/wMAAQAAAAAAAAADAP3/AQAAAAAAAAAEAP3/AQAAAAAAAAAFAP3/AQAAAAAAAAAGAP3/AQAAAAAAAAAHAP3/AQAAAAAAAAD4/wMAAQAAAAAAAAD4/wIAAQAAAAAAAAD4/wEAAQAAAAAAAAD4/wAAAQAAAAAAAAD4////AQAAAAAAAAD4//z/AQAAAAAAAAD4//v/AQAAAAAAAAD4//r/AQAAAAAAAAD4//n/AQAAAAAAAAD4//j/AQAAAAAAAAD4//f/AQAAAAAAAAADAPn/AQAAAAAAAAAEAPn/AQAAAAAAAAADAPr/AQAAAAAAAAADAPv/AQAAAAAAAAADAPz/AQAAAAAAAAAIAP3/AQAAAAAAAAAJAP3/AQAAAAAAAAAJAPz/AQAAAAAAAAAJAPv/AQAAAAAAAAAJAPr/AQAAAAAAAAAJAPn/AQAAAAAAAAAEAPv/AQAAAAAAAAAFAPv/AQAAAAAAAAAGAPv/AQAAAAAAAAAHAPv/AQAAAAAAAAAEAPr/AQAAAAAAAAAGAPn/AQAAAAAAAAAHAPn/AQAAAAAAAAAIAPn/AQAAAAAAAAAKAPn/AQAAAAAAAAALAPn/AQAAAAAAAAAMAPn/AQAAAAAAAAAKAPr/AQAAAAAAAAALAPr/AQAAAAAAAAAMAPr/AQAAAAAAAAANAPn/AQAAAAAAAAAOAPn/AQAAAAAAAAAKAP3/AQAAAAAAAAALAP3/AQAAAAAAAAAMAP3/AQAAAAAAAAANAP3/AQAAAAAAAAAOAP3/AQAAAAAAAAD///3/AQAAAAAAAAAAAP3/AQAAAAAAAAABAP3/AQAAAAAAAAACAP3/AQAAAAAAAAD5//n/AQAAAAAAAAD6//n/AQAAAAAAAAD7//n/AQAAAAAAAAD8//n/AQAAAAAAAAD9//n/AQAAAAAAAAD5////AQAAAAAAAAD4//b/AQAAAAAAAAD4//X/AQAAAAAAAAD5//b/AQAAAAAAAAD5//f/AQAAAAAAAAD5//j/AQAAAAAAAAD6//j/AQAAAAAAAAD6//f/AQAAAAAAAAD7//j/AQAAAAAAAAD3//X/AQAAAAAAAAD3//T/AQAAAAAAAAD3//H/AQAAAAAAAAD3//D/AQAAAAAAAAD3/+//AQAAAAAAAAD4/+//AQAAAAAAAAD5/+//AQAAAAAAAAD6/+//AQAAAAAAAAD7/+//AQAAAAAAAAD8/+//AQAAAAAAAAD8//D/AQAAAAAAAAD9//D/AQAAAAAAAAD+//D/AQAAAAAAAAD///D/AQAAAAAAAAAAAPD/AQAAAAAAAAABAPD/AQAAAAAAAAACAPD/AQAAAAAAAAADAPD/AQAAAAAAAAAEAPD/AQAAAAAAAAAFAPD/AQAAAAAAAAAGAPD/AQAAAAAAAAAGAPH/AQAAAAAAAAAHAPH/AQAAAAAAAAAIAPH/AQAAAAAAAAAJAPH/AQAAAAAAAAAKAPH/AQAAAAAAAAALAPH/AQAAAAAAAAAMAPH/AQAAAAAAAAANAPH/AQAAAAAAAAAOAPH/AQAAAAAAAAAPAPH/AQAAAAAAAAAQAPH/AQAAAAAAAAAQAPL/AQAAAAAAAAARAPL/AQAAAAAAAAASAPL/AQAAAAAAAAATAPL/AQAAAAAAAAAUAPL/AQAAAAAAAAAVAPL/AQAAAAAAAAAWAPL/AQAAAAAAAAAXAPL/AQAAAAAAAAAYAPL/AQAAAAAAAAAPAP3/AQAAAAAAAAAQAP3/AQAAAAAAAAARAP3/AQAAAAAAAAASAP3/AQAAAAAAAAATAP3/AQAAAAAAAAAUAP3/AQAAAAAAAAAVAP3/AQAAAAAAAAAWAP3/AQAAAAAAAAAXAP3/AQAAAAAAAAAYAP3/AQAAAAAAAAAZAP3/AQAAAAAAAAAaAP3/AQAAAAAAAAAbAP3/AQAAAAAAAAASAPj/AQAAAAAAAAASAPn/AQAAAAAAAAASAPr/AQAAAAAAAAATAPr/AQAAAAAAAAAUAPr/AQAAAAAAAAAUAPn/AQAAAAAAAAAVAPn/AQAAAAAAAAAWAPn/AQAAAAAAAAAWAPj/AQAAAAAAAAAVAPj/AQAAAAAAAAAUAPj/AQAAAAAAAAATAPj/AQAAAAAAAAATAPn/AQAAAAAAAAAbAPz/AQAAAAAAAAAbAPv/AQAAAAAAAAAbAPr/AQAAAAAAAAAaAPr/AQAAAAAAAAAaAPn/AQAAAAAAAAAaAPj/AQAAAAAAAAAZAPj/AQAAAAAAAAAZAPL/AQAAAAAAAAAaAPL/AQAAAAAAAAAaAPP/AQAAAAAAAAAaAPT/AQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Section 3/Rooms/Room6" unique_id=1539252861]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Section 3/Rooms/Room6" unique_id=2054536142]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 3/Rooms/Room6/RoomArea" unique_id=309340178]
+polygon = PackedVector2Array(96, 96, -224, 96, -224, 0, -192, 0, -192, -32, -256, -32, -256, -96, -224, -96, -224, -192, -64, -192, -64, -224, -128, -224, -128, -256, -160, -256, -288, -384, -288, -448, -256, -448, -256, -512, -128, -512, -128, -480, 192, -480, 192, -448, 512, -448, 512, -416, 832, -416, 832, -256, 800, -256, 800, -224, 832, -224, 832, -160, 864, -160, 864, -96, 96, -96)
+
+[node name="Platforms" type="Node" parent="Sections/Section 3/Rooms/Room6" unique_id=251284650]
+
+[node name="Spawners" type="Node" parent="Sections/Section 3/Rooms/Room6" unique_id=1392613626]
+
+[node name="Enemies" type="Node" parent="Sections/Section 3/Rooms/Room6" unique_id=980065009]
+
+[node name="Room7" type="TileMapLayer" parent="Sections/Section 3/Rooms" unique_id=1818519416]
+position = Vector2(704, -1312)
+tile_map_data = PackedByteArray("AAD+//z/AQAAAAAAAAAJAPz/AQAAAAAAAAAJAP3/AQAAAAAAAAAJAP7/AQAAAAAAAAAJAAEAAQAAAAAAAAAIAAEAAQAAAAAAAAD//wEAAQAAAAAAAAAAAAEAAQAAAAAAAAADAAEAAQAAAAAAAAAEAAEAAQAAAAAAAAAFAAEAAQAAAAAAAAAFAA4AAQAAAAAAAAAEAA4AAQAAAAAAAAADAA4AAQAAAAAAAAACAA4AAQAAAAAAAAACAA0AAQAAAAAAAAACAAwAAQAAAAAAAAAJAAoAAQAAAAAAAAAIAAoAAQAAAAAAAAAHAAoAAQAAAAAAAAAGAAoAAQAAAAAAAAAJAAkAAQAAAAAAAAAJAAgAAQAAAAAAAAAJAAcAAQAAAAAAAAAJAAYAAQAAAAAAAAAJAAUAAQAAAAAAAAAJAAQAAQAAAAAAAAAJAAMAAQAAAAAAAAAJAAIAAQAAAAAAAAAFAAsAAQAAAAAAAAAFAAoAAQAAAAAAAAACAAsAAQAAAAAAAAACAAoAAQAAAAAAAAABAAoAAQAAAAAAAAAAAAoAAQAAAAAAAAD//woAAQAAAAAAAAD+/woAAQAAAAAAAAD+/wkAAQAAAAAAAAD+/wgAAQAAAAAAAAD+/wcAAQAAAAAAAAD+/wYAAQAAAAAAAAD+/wUAAQAAAAAAAAD+/wQAAQAAAAAAAAD+/wMAAQAAAAAAAAD+/wIAAQAAAAAAAAD///z/AQAAAAAAAAAAAPz/AQAAAAAAAAABAPz/AQAAAAAAAAACAPz/AQAAAAAAAAADAPz/AQAAAAAAAAAEAPz/AQAAAAAAAAAFAPz/AQAAAAAAAAAGAPz/AQAAAAAAAAAHAPz/AQAAAAAAAAAIAPz/AQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Section 3/Rooms/Room7" unique_id=2120675605]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Section 3/Rooms/Room7" unique_id=653381980]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 3/Rooms/Room7/RoomArea" unique_id=972269998]
+polygon = PackedVector2Array(-32, -96, -32, 32, 32, 32, 32, 64, -32, 64, -32, 320, 96, 320, 96, 448, 192, 448, 192, 384, 160, 384, 160, 320, 288, 320, 288, 64, 256, 64, 256, 32, 288, 32, 288, -96)
+
+[node name="Platforms" type="Node" parent="Sections/Section 3/Rooms/Room7" unique_id=766058833]
+
+[node name="Spawners" type="Node" parent="Sections/Section 3/Rooms/Room7" unique_id=2097218217]
+
+[node name="Enemies" type="Node" parent="Sections/Section 3/Rooms/Room7" unique_id=2061696520]
+
+[node name="Room8" type="TileMapLayer" parent="Sections/Section 3/Rooms" unique_id=439056126]
+position = Vector2(896, -1664)
+tile_map_data = PackedByteArray("AAD6/wEAAQAAAAAAAAD7/wEAAQAAAAAAAAD8/wEAAQAAAAAAAAAAAAEAAQAAAAAAAAABAAEAAQAAAAAAAAACAAEAAQAAAAAAAAD6//7/AQAAAAAAAAD7//7/AQAAAAAAAAD8//7/AQAAAAAAAAD9//7/AQAAAAAAAAD+//7/AQAAAAAAAAD///7/AQAAAAAAAAAAAP7/AQAAAAAAAAABAP7/AQAAAAAAAAACAP7/AQAAAAAAAAD9/wEAAQAAAAAAAAD+/wEAAQAAAAAAAAD//wEAAQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Section 3/Rooms/Room8" unique_id=711645475]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Section 3/Rooms/Room8" unique_id=1304990251]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 3/Rooms/Room8/RoomArea" unique_id=1587804958]
+polygon = PackedVector2Array(64, -32, 64, 32, -192, 32, -192, -32)
+
+[node name="Platforms" type="Node" parent="Sections/Section 3/Rooms/Room8" unique_id=566543544]
+
+[node name="Spawners" type="Node" parent="Sections/Section 3/Rooms/Room8" unique_id=1755333539]
+
+[node name="Enemies" type="Node" parent="Sections/Section 3/Rooms/Room8" unique_id=435290697]
+
+[node name="Room9" type="TileMapLayer" parent="Sections/Section 3/Rooms" unique_id=2006973923]
+position = Vector2(3680, -1664)
+tile_map_data = PackedByteArray("AAD9////AQAAAAAAAAD9//7/AQAAAAAAAAD9//3/AQAAAAAAAAD9//z/AQAAAAAAAAD+/wIAAQAAAAAAAAD//wIAAQAAAAAAAAAAAAIAAQAAAAAAAAABAAIAAQAAAAAAAAACAAIAAQAAAAAAAAADAAIAAQAAAAAAAAAEAAIAAQAAAAAAAAAFAAIAAQAAAAAAAAAFAAMAAQAAAAAAAAAGAAMAAQAAAAAAAAAHAAMAAQAAAAAAAAAIAAMAAQAAAAAAAAAMAAMAAQAAAAAAAAANAAMAAQAAAAAAAAAOAAMAAQAAAAAAAAAPAAMAAQAAAAAAAAAPAAIAAQAAAAAAAAAQAAIAAQAAAAAAAAARAAIAAQAAAAAAAAASAAIAAQAAAAAAAAATAAIAAQAAAAAAAAAUAAIAAQAAAAAAAAAVAAIAAQAAAAAAAAAWAAIAAQAAAAAAAAABAP//AQAAAAAAAAACAP//AQAAAAAAAAADAP//AQAAAAAAAAAEAP//AQAAAAAAAAAFAP//AQAAAAAAAAAPAP//AQAAAAAAAAAQAP//AQAAAAAAAAARAP//AQAAAAAAAAASAP//AQAAAAAAAAATAP//AQAAAAAAAAAUAP//AQAAAAAAAAAHAP7/AQAAAAAAAAAIAP7/AQAAAAAAAAAIAP3/AQAAAAAAAAAJAP3/AQAAAAAAAAAKAP3/AQAAAAAAAAALAP3/AQAAAAAAAAAMAP3/AQAAAAAAAAANAP7/AQAAAAAAAAAJAP7/AQAAAAAAAAAKAP7/AQAAAAAAAAALAP7/AQAAAAAAAAAMAP7/AQAAAAAAAAAIAPj/AQAAAAAAAAAJAPj/AQAAAAAAAAAKAPj/AQAAAAAAAAALAPj/AQAAAAAAAAAMAPj/AQAAAAAAAAANAPj/AQAAAAAAAAAHAPX/AQAAAAAAAAAHAPT/AQAAAAAAAAAHAPP/AQAAAAAAAAAOAPX/AQAAAAAAAAAOAPT/AQAAAAAAAAAOAPP/AQAAAAAAAAAOAPj/AQAAAAAAAAAHAPj/AQAAAAAAAAAGAPj/AQAAAAAAAAAPAPj/AQAAAAAAAAAGAPX/AQAAAAAAAAAPAPX/AQAAAAAAAAD9//v/AQAAAAAAAAD9//r/AQAAAAAAAAD9//n/AQAAAAAAAAD9//j/AQAAAAAAAAD9//f/AQAAAAAAAAD9//b/AQAAAAAAAAD9//X/AQAAAAAAAAD+//r/AQAAAAAAAAD///r/AQAAAAAAAAAAAPr/AQAAAAAAAAABAPr/AQAAAAAAAAAXAAIAAQAAAAAAAAAYAAIAAQAAAAAAAAAYAPr/AQAAAAAAAAAXAPr/AQAAAAAAAAAWAPr/AQAAAAAAAAAVAPr/AQAAAAAAAAAUAPr/AQAAAAAAAAAYAPv/AQAAAAAAAAAYAPz/AQAAAAAAAAAYAP3/AQAAAAAAAAAYAP7/AQAAAAAAAAAYAP//AQAAAAAAAAAYAPn/AQAAAAAAAAAYAPj/AQAAAAAAAAAYAPf/AQAAAAAAAAAYAPb/AQAAAAAAAAAYAPX/AQAAAAAAAAAQAPX/AQAAAAAAAAARAPX/AQAAAAAAAAASAPX/AQAAAAAAAAATAPX/AQAAAAAAAAAUAPX/AQAAAAAAAAAVAPX/AQAAAAAAAAAWAPX/AQAAAAAAAAAXAPX/AQAAAAAAAAD+//X/AQAAAAAAAAD///X/AQAAAAAAAAAAAPX/AQAAAAAAAAABAPX/AQAAAAAAAAACAPX/AQAAAAAAAAADAPX/AQAAAAAAAAAEAPX/AQAAAAAAAAAFAPX/AQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Section 3/Rooms/Room9" unique_id=1418995043]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Section 3/Rooms/Room9" unique_id=2077960083]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 3/Rooms/Room9/RoomArea" unique_id=989785634]
+polygon = PackedVector2Array(256, -416, 448, -416, 448, -320, 768, -320, 768, -192, 640, -192, 640, -160, 768, -160, 768, 64, 480, 64, 480, 96, 192, 96, 192, 64, -64, 64, -64, -160, 64, -160, 64, -192, -64, -192, -64, -320, 256, -320)
+
+[node name="Platforms" type="Node" parent="Sections/Section 3/Rooms/Room9" unique_id=1040987716]
+
+[node name="Spawners" type="Node" parent="Sections/Section 3/Rooms/Room9" unique_id=507215120]
+
+[node name="Enemies" type="Node" parent="Sections/Section 3/Rooms/Room9" unique_id=2088042464]
+
+[node name="Room10" type="TileMapLayer" parent="Sections/Section 3/Rooms" unique_id=1355019195]
+position = Vector2(4576, -1632)
+tile_map_data = PackedByteArray("AAD9//7/AQAAAAAAAAD+//7/AQAAAAAAAAD///7/AQAAAAAAAAAAAP7/AQAAAAAAAAABAP7/AQAAAAAAAAACAP7/AQAAAAAAAAADAP7/AQAAAAAAAAAEAP7/AQAAAAAAAAD9/wEAAQAAAAAAAAD+/wEAAQAAAAAAAAD//wEAAQAAAAAAAAAAAAEAAQAAAAAAAAABAAEAAQAAAAAAAAACAAEAAQAAAAAAAAADAAEAAQAAAAAAAAAEAAEAAQAAAAAAAAAEAAIAAQAAAAAAAAAFAP7/AQAAAAAAAAAGAP7/AQAAAAAAAAAHAP7/AQAAAAAAAAAHAP//AQAAAAAAAAAIAP//AQAAAAAAAAAIAAAAAQAAAAAAAAAIAP7/AQAAAAAAAAAJAAAAAQAAAAAAAAAKAAAAAQAAAAAAAAALAAAAAQAAAAAAAAAMAAAAAQAAAAAAAAANAAAAAQAAAAAAAAAOAAAAAQAAAAAAAAAPAAAAAQAAAAAAAAAQAAAAAQAAAAAAAAAQAAEAAQAAAAAAAAAQAAIAAQAAAAAAAAAQAAMAAQAAAAAAAAAQAAQAAQAAAAAAAAARAAQAAQAAAAAAAAASAAQAAQAAAAAAAAATAAQAAQAAAAAAAAAUAAQAAQAAAAAAAAAVAAQAAQAAAAAAAAAWAAQAAQAAAAAAAAAWAAUAAQAAAAAAAAAWAAYAAQAAAAAAAAAVAAUAAQAAAAAAAAAVAAYAAQAAAAAAAAAXAAcAAQAAAAAAAAAXAAYAAQAAAAAAAAAXAAUAAQAAAAAAAAAXAAQAAQAAAAAAAAAXAAgAAQAAAAAAAAAWAAgAAQAAAAAAAAAVAAgAAQAAAAAAAAAUAAgAAQAAAAAAAAATAAgAAQAAAAAAAAASAAgAAQAAAAAAAAARAAgAAQAAAAAAAAAQAAgAAQAAAAAAAAAGAAgAAQAAAAAAAAAFAAgAAQAAAAAAAAAEAAgAAQAAAAAAAAADAAgAAQAAAAAAAAACAAgAAQAAAAAAAAABAAgAAQAAAAAAAAABAAkAAQAAAAAAAAAAAAkAAQAAAAAAAAAAAAoAAQAAAAAAAAD//w0AAQAAAAAAAAAAAA0AAQAAAAAAAAABAA0AAQAAAAAAAAACAA0AAQAAAAAAAAADAA0AAQAAAAAAAAAEAA0AAQAAAAAAAAAFAA0AAQAAAAAAAAAGAA0AAQAAAAAAAAAHAA0AAQAAAAAAAAAIAA0AAQAAAAAAAAAJAA0AAQAAAAAAAAAKAA0AAQAAAAAAAAAQAA0AAQAAAAAAAAAQAA4AAQAAAAAAAAAQAA8AAQAAAAAAAAAQABAAAQAAAAAAAAAQABEAAQAAAAAAAAAQABIAAQAAAAAAAAAKAA4AAQAAAAAAAAAKAA8AAQAAAAAAAAAKABAAAQAAAAAAAAAKABEAAQAAAAAAAAAKABIAAQAAAAAAAAAHAAgAAQAAAAAAAAAJAAcAAQAAAAAAAAAJAAgAAQAAAAAAAAAIAAgAAQAAAAAAAAAEAAMAAQAAAAAAAAAEAAQAAQAAAAAAAAAEAAUAAQAAAAAAAAAEAAYAAQAAAAAAAAAEAAcAAQAAAAAAAAAMAAsAAQAAAAAAAAANAAsAAQAAAAAAAAAOAAsAAQAAAAAAAAD//woAAQAAAAAAAAAQAAkAAQAAAAAAAAAQAAoAAQAAAAAAAAAQAAsAAQAAAAAAAAAQAAwAAQAAAAAAAAAIAAcAAQAAAAAAAAAHAAcAAQAAAAAAAAAGAAcAAQAAAAAAAAAFAAcAAQAAAAAAAAAFAAUAAQAAAAAAAAAFAAYAAQAAAAAAAAAGAAYAAQAAAAAAAAAHAAYAAQAAAAAAAAAGAAUAAQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Section 3/Rooms/Room10" unique_id=719202496]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Section 3/Rooms/Room10" unique_id=328844989]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 3/Rooms/Room10/RoomArea" unique_id=204790065]
+polygon = PackedVector2Array(352, 608, 512, 608, 512, 256, 736, 256, 736, 224, 672, 224, 672, 160, 512, 160, 512, 32, 288, 32, 224, -32, -96, -32, -96, 32, 160, 32, 160, 160, 192, 160, 256, 224, 320, 224, 320, 288, 64, 288, 64, 320, 32, 320, 32, 352.36038, 0, 352, 0, 416, 352, 416)
+
+[node name="Platforms" type="Node" parent="Sections/Section 3/Rooms/Room10" unique_id=338772645]
+
+[node name="Spawners" type="Node" parent="Sections/Section 3/Rooms/Room10" unique_id=1982606275]
+
+[node name="Enemies" type="Node" parent="Sections/Section 3/Rooms/Room10" unique_id=344438454]
+
+[node name="Room11" type="TileMapLayer" parent="Sections/Section 3/Rooms" unique_id=790743643]
+position = Vector2(864, -1984)
+tile_map_data = PackedByteArray("AAD+/wEAAQAAAAAAAAD//wEAAQAAAAAAAAAAAAEAAQAAAAAAAAABAAEAAQAAAAAAAAACAAEAAQAAAAAAAAADAAEAAQAAAAAAAAAEAAEAAQAAAAAAAAAFAAEAAQAAAAAAAAAGAAEAAQAAAAAAAAAHAAEAAQAAAAAAAAAIAAEAAQAAAAAAAAAJAAEAAQAAAAAAAAAJAAAAAQAAAAAAAAAKAAAAAQAAAAAAAAALAAAAAQAAAAAAAAAMAAAAAQAAAAAAAAANAAAAAQAAAAAAAAAOAAAAAQAAAAAAAAAPAAAAAQAAAAAAAAAQAAAAAQAAAAAAAAARAAAAAQAAAAAAAAASAAAAAQAAAAAAAAASAP//AQAAAAAAAAATAP//AQAAAAAAAAAUAP//AQAAAAAAAAAVAP//AQAAAAAAAAD+//3/AQAAAAAAAAD+//z/AQAAAAAAAAD+//v/AQAAAAAAAAD///v/AQAAAAAAAAD///z/AQAAAAAAAAD///3/AQAAAAAAAAAAAP3/AQAAAAAAAAAAAPz/AQAAAAAAAAAAAPv/AQAAAAAAAAABAPv/AQAAAAAAAAABAPz/AQAAAAAAAAABAP3/AQAAAAAAAAACAP3/AQAAAAAAAAACAPz/AQAAAAAAAAACAPv/AQAAAAAAAAADAPv/AQAAAAAAAAADAPz/AQAAAAAAAAADAP3/AQAAAAAAAAAEAPz/AQAAAAAAAAAEAPv/AQAAAAAAAAAFAPz/AQAAAAAAAAAGAPz/AQAAAAAAAAAHAPz/AQAAAAAAAAAIAPz/AQAAAAAAAAAJAPz/AQAAAAAAAAAKAPz/AQAAAAAAAAAKAPv/AQAAAAAAAAALAPv/AQAAAAAAAAAMAPv/AQAAAAAAAAANAPv/AQAAAAAAAAAOAPv/AQAAAAAAAAAGAPv/AQAAAAAAAAAHAPv/AQAAAAAAAAAIAPv/AQAAAAAAAAAJAPv/AQAAAAAAAAAFAPv/AQAAAAAAAAAUAPT/AQAAAAAAAAAVAPT/AQAAAAAAAAAWAPT/AQAAAAAAAAAXAPT/AQAAAAAAAAAYAPT/AQAAAAAAAAAZAPT/AQAAAAAAAAAaAPT/AQAAAAAAAAAbAPT/AQAAAAAAAAAcAPT/AQAAAAAAAAAdAPT/AQAAAAAAAAAeAPT/AQAAAAAAAAAfAPT/AQAAAAAAAAAgAPT/AQAAAAAAAAAhAPT/AQAAAAAAAAAiAPT/AQAAAAAAAAAjAPT/AQAAAAAAAAAkAPT/AQAAAAAAAAAlAPT/AQAAAAAAAAAmAPT/AQAAAAAAAAAnAPT/AQAAAAAAAAAbAPj/AQAAAAAAAAAYAPj/AQAAAAAAAAAZAPj/AQAAAAAAAAAaAPj/AQAAAAAAAAAcAPj/AQAAAAAAAAAdAPj/AQAAAAAAAAAeAPj/AQAAAAAAAAAfAPj/AQAAAAAAAAAgAPj/AQAAAAAAAAAkAPj/AQAAAAAAAAAlAPj/AQAAAAAAAAAmAPj/AQAAAAAAAAAnAPj/AQAAAAAAAAATAPT/AQAAAAAAAAAQAPf/AQAAAAAAAAAcAPv/AQAAAAAAAAAdAPv/AQAAAAAAAAAeAPv/AQAAAAAAAAAfAPv/AQAAAAAAAAAfAPn/AQAAAAAAAAAeAPn/AQAAAAAAAAAdAPn/AQAAAAAAAAAWAPv/AQAAAAAAAAAVAPv/AQAAAAAAAAAWAP//AQAAAAAAAAAcAPz/AQAAAAAAAAAYAPn/AQAAAAAAAAAYAPr/AQAAAAAAAAAXAPr/AQAAAAAAAAAWAPr/AQAAAAAAAAAXAPn/AQAAAAAAAAAZAPn/AQAAAAAAAAANAPr/AQAAAAAAAAAOAPr/AQAAAAAAAAAPAPr/AQAAAAAAAAAOAPn/AQAAAAAAAAAPAPn/AQAAAAAAAAAQAPn/AQAAAAAAAAAQAPj/AQAAAAAAAAAQAPb/AQAAAAAAAAAQAPX/AQAAAAAAAAARAPX/AQAAAAAAAAARAPT/AQAAAAAAAAASAPT/AQAAAAAAAAAaAPn/AQAAAAAAAAAbAPn/AQAAAAAAAAAcAPn/AQAAAAAAAAAfAPr/AQAAAAAAAAAVAPr/AQAAAAAAAAAcAP3/AQAAAAAAAAAcAP7/AQAAAAAAAAAcAP//AQAAAAAAAAAcAAAAAQAAAAAAAAAbAAAAAQAAAAAAAAAaAAAAAQAAAAAAAAAaAAEAAQAAAAAAAAAZAAEAAQAAAAAAAAAYAAEAAQAAAAAAAAAYAAAAAQAAAAAAAAAXAAAAAQAAAAAAAAAZAAAAAQAAAAAAAAAXAP//AQAAAAAAAAAYAP//AQAAAAAAAAAVAPz/AQAAAAAAAAAWAPz/AQAAAAAAAAAXAPz/AQAAAAAAAAAXAPv/AQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Section 3/Rooms/Room11" unique_id=1264567684]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Section 3/Rooms/Room11" unique_id=808394997]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 3/Rooms/Room11/RoomArea" unique_id=862530424]
+polygon = PackedVector2Array(1056, -224, 1152, -224, 1152, -256, 1217, -256, 1217, -352, 576, -352, 544, -320, 544, -223, 448, -128, 352, -128, 320, -96, 128, -96, 96, -64, -32, -64, -32, 32, 288, 32, 321, 0, 576, 0, 608, -32, 768, -32, 800, 0, 896, 0, 896, -160, 992, -160, 992, -192, 800, -192, 768, -160, 768, -96, 672, -96, 672, -192, 736, -192, 800, -256, 1056, -256)
+
+[node name="Platforms" type="Node" parent="Sections/Section 3/Rooms/Room11" unique_id=654467356]
+
+[node name="Spawners" type="Node" parent="Sections/Section 3/Rooms/Room11" unique_id=965019778]
+
+[node name="Enemies" type="Node" parent="Sections/Section 3/Rooms/Room11" unique_id=2056207325]
+
+[node name="Room12" type="TileMapLayer" parent="Sections/Section 3/Rooms" unique_id=2038594153]
+position = Vector2(1984, -2144)
+tile_map_data = PackedByteArray("AAD9//7/AQAAAAAAAAD9////AQAAAAAAAAABAP7/AQAAAAAAAAABAP//AQAAAAAAAAABAAAAAQAAAAAAAAACAAAAAQAAAAAAAAACAAEAAQAAAAAAAAADAAEAAQAAAAAAAAAEAAEAAQAAAAAAAAD9/wAAAQAAAAAAAAD9/wEAAQAAAAAAAAD8/wEAAQAAAAAAAAD8/wIAAQAAAAAAAAD8/wMAAQAAAAAAAAD8/wQAAQAAAAAAAAD8/wUAAQAAAAAAAAD8/wYAAQAAAAAAAAD8/woAAQAAAAAAAAD//woAAQAAAAAAAAAAAAoAAQAAAAAAAAABAAoAAQAAAAAAAAACAAoAAQAAAAAAAAACAAkAAQAAAAAAAAACAAgAAQAAAAAAAAABAAgAAQAAAAAAAAACAAcAAQAAAAAAAAADAAcAAQAAAAAAAAAEAAcAAQAAAAAAAAAEAAYAAQAAAAAAAAAEAAIAAQAAAAAAAAAEAAMAAQAAAAAAAAAAAAkAAQAAAAAAAAABAAkAAQAAAAAAAAD9/woAAQAAAAAAAAD+/woAAQAAAAAAAAD8/wcAAQAAAAAAAAD8/wgAAQAAAAAAAAD8/wkAAQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Section 3/Rooms/Room12" unique_id=1016060784]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Section 3/Rooms/Room12" unique_id=1466543697]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 3/Rooms/Room12/RoomArea" unique_id=1771833063]
+polygon = PackedVector2Array(128, 224, 128, 64, 96, 64, 32, 0, 32, -32, -64, -32, -64, 32, -96, 64, -96, 320, 0, 319, 97, 224)
+
+[node name="Platforms" type="Node" parent="Sections/Section 3/Rooms/Room12" unique_id=1744096776]
+
+[node name="Spawners" type="Node" parent="Sections/Section 3/Rooms/Room12" unique_id=1798418275]
+
+[node name="Enemies" type="Node" parent="Sections/Section 3/Rooms/Room12" unique_id=88700047]
+
+[node name="Room13" type="TileMapLayer" parent="Sections/Section 3/Rooms" unique_id=876268360]
+position = Vector2(4032, -1472)
+tile_map_data = PackedByteArray("AAD9//7/AQAAAAAAAAD9////AQAAAAAAAAD9/wAAAQAAAAAAAAD9/wEAAQAAAAAAAAD9/wIAAQAAAAAAAAABAP7/AQAAAAAAAAABAP//AQAAAAAAAAABAAAAAQAAAAAAAAABAAEAAQAAAAAAAAABAAIAAQAAAAAAAAABAAMAAQAAAAAAAAD9/wMAAQAAAAAAAAD9/wQAAQAAAAAAAAD1/wQAAQAAAAAAAAD2/wQAAQAAAAAAAAD3/wQAAQAAAAAAAAD4/wQAAQAAAAAAAAD5/wQAAQAAAAAAAAD6/wQAAQAAAAAAAAD7/wQAAQAAAAAAAAD8/wQAAQAAAAAAAAD1/wgAAQAAAAAAAAD2/wgAAQAAAAAAAAD3/wgAAQAAAAAAAAD4/wgAAQAAAAAAAAD5/wgAAQAAAAAAAAD6/wgAAQAAAAAAAAD7/wgAAQAAAAAAAAD8/wgAAQAAAAAAAAD9/wgAAQAAAAAAAAABAAQAAQAAAAAAAAACAAQAAQAAAAAAAAADAAQAAQAAAAAAAAAEAAQAAQAAAAAAAAABAAgAAQAAAAAAAAACAAgAAQAAAAAAAAADAAgAAQAAAAAAAAAEAAgAAQAAAAAAAAABAAkAAQAAAAAAAAABAAoAAQAAAAAAAAABAAsAAQAAAAAAAAABAAwAAQAAAAAAAAABAA0AAQAAAAAAAAABAA4AAQAAAAAAAAABAA8AAQAAAAAAAAABABAAAQAAAAAAAAD9/wkAAQAAAAAAAAD9/woAAQAAAAAAAAD9/wsAAQAAAAAAAAD9/wwAAQAAAAAAAAD9/w0AAQAAAAAAAAD9/w4AAQAAAAAAAAD9/w8AAQAAAAAAAAD9/xAAAQAAAAAAAAD9/xEAAQAAAAAAAAABABEAAQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Section 3/Rooms/Room13" unique_id=1709728939]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Section 3/Rooms/Room13" unique_id=1913050327]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 3/Rooms/Room13/RoomArea" unique_id=1814736887]
+polygon = PackedVector2Array(-64, 576, 32, 576, 32, 256, 160, 256, 160, 160, 32, 160, 32, -64, -64, -64, -64, 160, -320, 160, -320, 256, -64, 256)
+
+[node name="Platforms" type="Node" parent="Sections/Section 3/Rooms/Room13" unique_id=1616519503]
+
+[node name="Spawners" type="Node" parent="Sections/Section 3/Rooms/Room13" unique_id=804853376]
+
+[node name="Enemies" type="Node" parent="Sections/Section 3/Rooms/Room13" unique_id=892152146]
+
+[node name="Room14" type="TileMapLayer" parent="Sections/Section 3/Rooms" unique_id=1093579062]
+position = Vector2(4448, -1216)
+tile_map_data = PackedByteArray("AAACAAAAAQAAAAAAAAABAAAAAQAAAAAAAAAAAAAAAQAAAAAAAAAAAP//AQAAAAAAAAAAAP7/AQAAAAAAAAD///7/AQAAAAAAAAD/////AQAAAAAAAAD//wAAAQAAAAAAAAD///3/AQAAAAAAAAD///z/AQAAAAAAAAD///r/AQAAAAAAAAD///v/AQAAAAAAAAADAPz/AQAAAAAAAAADAPv/AQAAAAAAAAADAPr/AQAAAAAAAAADAPn/AQAAAAAAAAADAPj/AQAAAAAAAAADAPf/AQAAAAAAAAACAPf/AQAAAAAAAAABAPf/AQAAAAAAAAAAAPf/AQAAAAAAAAD///f/AQAAAAAAAAD+//f/AQAAAAAAAAD9//f/AQAAAAAAAAD8//f/AQAAAAAAAAD7//f/AQAAAAAAAAD6//f/AQAAAAAAAAD5//f/AQAAAAAAAAD5//j/AQAAAAAAAAD5//n/AQAAAAAAAAD5//r/AQAAAAAAAAD5//v/AQAAAAAAAAD5//z/AQAAAAAAAAD4//z/AQAAAAAAAAD3//z/AQAAAAAAAAD6//z/AQAAAAAAAAD7//z/AQAAAAAAAAD+//r/AQAAAAAAAAD+//v/AQAAAAAAAAD+//z/AQAAAAAAAAD+//3/AQAAAAAAAAD+//7/AQAAAAAAAAD+////AQAAAAAAAAD+/wAAAQAAAAAAAAD4/wAAAQAAAAAAAAD5/wAAAQAAAAAAAAD6/wAAAQAAAAAAAAD7/wAAAQAAAAAAAAD8/wAAAQAAAAAAAAD9/wAAAQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Section 3/Rooms/Room14" unique_id=165641792]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Section 3/Rooms/Room14" unique_id=361658545]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 3/Rooms/Room14/RoomArea" unique_id=1434944830]
+polygon = PackedVector2Array(-224, -96, -224, 0, -64, 0, -64, -192, 0, -192, 0, -64, 32, -64, 32, 0, 96, 0, 96, -256, -192, -256, -192, -128, -128, -128, -128, -96)
+
+[node name="Platforms" type="Node" parent="Sections/Section 3/Rooms/Room14" unique_id=1968357842]
+
+[node name="Spawners" type="Node" parent="Sections/Section 3/Rooms/Room14" unique_id=1163591759]
+
+[node name="Enemies" type="Node" parent="Sections/Section 3/Rooms/Room14" unique_id=559950303]
+
+[node name="Room15" type="TileMapLayer" parent="Sections/Section 3/Rooms" unique_id=147767877]
+position = Vector2(3744, -576)
+tile_map_data = PackedByteArray("AAD///3/AQAAAAAAAAAAAP3/AQAAAAAAAAABAP3/AQAAAAAAAAACAP3/AQAAAAAAAAADAP3/AQAAAAAAAAADAP7/AQAAAAAAAAAEAP7/AQAAAAAAAAAFAP7/AQAAAAAAAAAGAP7/AQAAAAAAAAAGAPb/AQAAAAAAAAAGAPf/AQAAAAAAAAAGAPj/AQAAAAAAAAAGAPn/AQAAAAAAAAAGAPr/AQAAAAAAAAAGAPv/AQAAAAAAAAAGAPz/AQAAAAAAAAAGAP3/AQAAAAAAAAAKAPb/AQAAAAAAAAAKAPf/AQAAAAAAAAAKAPj/AQAAAAAAAAAKAPn/AQAAAAAAAAAKAPr/AQAAAAAAAAAKAPv/AQAAAAAAAAAKAPz/AQAAAAAAAAAKAP3/AQAAAAAAAAAKAP7/AQAAAAAAAAD//wEAAQAAAAAAAAAAAAEAAQAAAAAAAAABAAEAAQAAAAAAAAACAAEAAQAAAAAAAAADAAEAAQAAAAAAAAAEAAEAAQAAAAAAAAAFAAEAAQAAAAAAAAAGAAEAAQAAAAAAAAAGAAIAAQAAAAAAAAAHAAIAAQAAAAAAAAAIAAIAAQAAAAAAAAAJAAIAAQAAAAAAAAAKAAIAAQAAAAAAAAAKAAEAAQAAAAAAAAALAAEAAQAAAAAAAAAMAAEAAQAAAAAAAAALAP7/AQAAAAAAAAAMAP7/AQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Section 3/Rooms/Room15" unique_id=320735854]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Section 3/Rooms/Room15" unique_id=788782581]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 3/Rooms/Room15/RoomArea" unique_id=929678651]
+polygon = PackedVector2Array(384, -32, 384, 32, 320, 32, 320, 64, 224, 64, 224, 32, -64, 32, -64, -64, 96, -64, 96, -32, 224, -32, 224, -288, 320, -288, 320, -32)
+
+[node name="Platforms" type="Node" parent="Sections/Section 3/Rooms/Room15" unique_id=249555763]
+
+[node name="Spawners" type="Node" parent="Sections/Section 3/Rooms/Room15" unique_id=1065631111]
+
+[node name="Enemies" type="Node" parent="Sections/Section 3/Rooms/Room15" unique_id=225039444]
+
+[node name="Room16" type="TileMapLayer" parent="Sections/Section 3/Rooms" unique_id=715515150]
+position = Vector2(4256, -576)
+tile_map_data = PackedByteArray("AAD9/wEAAQAAAAAAAAD+/wEAAQAAAAAAAAD//wEAAQAAAAAAAAAAAAEAAQAAAAAAAAABAAEAAQAAAAAAAAACAAEAAQAAAAAAAAADAAEAAQAAAAAAAAAEAAEAAQAAAAAAAAAFAAEAAQAAAAAAAAAGAAEAAQAAAAAAAAAHAAEAAQAAAAAAAAAIAAEAAQAAAAAAAAAJAAEAAQAAAAAAAAAKAAEAAQAAAAAAAAALAAEAAQAAAAAAAAAMAAEAAQAAAAAAAAANAAEAAQAAAAAAAAAOAAEAAQAAAAAAAAAPAAEAAQAAAAAAAAAQAAEAAQAAAAAAAAARAAEAAQAAAAAAAAARAP7/AQAAAAAAAAARAP3/AQAAAAAAAAARAPz/AQAAAAAAAAARAPv/AQAAAAAAAAARAPr/AQAAAAAAAAARAPn/AQAAAAAAAAARAPj/AQAAAAAAAAARAPf/AQAAAAAAAAARAPb/AQAAAAAAAAARAPX/AQAAAAAAAAARAPT/AQAAAAAAAAARAPP/AQAAAAAAAAARAPL/AQAAAAAAAAARAPH/AQAAAAAAAAARAPD/AQAAAAAAAAD8//3/AQAAAAAAAAD8//z/AQAAAAAAAAD8//v/AQAAAAAAAAD8//r/AQAAAAAAAAD8//n/AQAAAAAAAAD8//j/AQAAAAAAAAD8//f/AQAAAAAAAAD8//b/AQAAAAAAAAD8//X/AQAAAAAAAAD8//T/AQAAAAAAAAD8//P/AQAAAAAAAAD8//L/AQAAAAAAAAD8//H/AQAAAAAAAAD8//D/AQAAAAAAAAD8/+//AQAAAAAAAAD9/+//AQAAAAAAAAD+/+//AQAAAAAAAAD//+//AQAAAAAAAAAAAO//AQAAAAAAAAABAO//AQAAAAAAAAACAO//AQAAAAAAAAADAO//AQAAAAAAAAAEAO//AQAAAAAAAAAFAO//AQAAAAAAAAAGAO//AQAAAAAAAAAHAO//AQAAAAAAAAAIAO//AQAAAAAAAAAJAO//AQAAAAAAAAAKAO//AQAAAAAAAAALAO//AQAAAAAAAAAMAO//AQAAAAAAAAANAO//AQAAAAAAAAAOAO//AQAAAAAAAAAPAO//AQAAAAAAAAAQAO//AQAAAAAAAAARAO//AQAAAAAAAAACAAAAAQAAAAAAAAACAP//AQAAAAAAAAACAP7/AQAAAAAAAAACAP3/AQAAAAAAAAACAPz/AQAAAAAAAAACAPv/AQAAAAAAAAACAPr/AQAAAAAAAAACAPn/AQAAAAAAAAACAPj/AQAAAAAAAAACAPf/AQAAAAAAAAACAPb/AQAAAAAAAAACAPX/AQAAAAAAAAADAPX/AQAAAAAAAAAEAPX/AQAAAAAAAAAEAPb/AQAAAAAAAAAEAPf/AQAAAAAAAAAEAPj/AQAAAAAAAAAEAPn/AQAAAAAAAAAEAPr/AQAAAAAAAAAEAPv/AQAAAAAAAAAEAPz/AQAAAAAAAAADAP3/AQAAAAAAAAADAP7/AQAAAAAAAAADAP//AQAAAAAAAAADAAAAAQAAAAAAAAAEAP//AQAAAAAAAAAEAAAAAQAAAAAAAAAEAP7/AQAAAAAAAAAEAP3/AQAAAAAAAAADAPz/AQAAAAAAAAADAPv/AQAAAAAAAAADAPr/AQAAAAAAAAADAPn/AQAAAAAAAAADAPj/AQAAAAAAAAADAPf/AQAAAAAAAAADAPb/AQAAAAAAAAACAPD/AQAAAAAAAAACAPH/AQAAAAAAAAACAPL/AQAAAAAAAAADAPL/AQAAAAAAAAAEAPL/AQAAAAAAAAAEAPH/AQAAAAAAAAAEAPD/AQAAAAAAAAADAPD/AQAAAAAAAAADAPH/AQAAAAAAAAAKAPv/AQAAAAAAAAAKAPz/AQAAAAAAAAAKAP3/AQAAAAAAAAAKAP7/AQAAAAAAAAAKAP//AQAAAAAAAAAKAAAAAQAAAAAAAAALAAAAAQAAAAAAAAAMAAAAAQAAAAAAAAAMAP//AQAAAAAAAAAMAP7/AQAAAAAAAAAMAP3/AQAAAAAAAAAMAPz/AQAAAAAAAAAMAPv/AQAAAAAAAAALAPv/AQAAAAAAAAALAPz/AQAAAAAAAAALAP3/AQAAAAAAAAALAP7/AQAAAAAAAAALAP//AQAAAAAAAAAKAPj/AQAAAAAAAAALAPj/AQAAAAAAAAAMAPj/AQAAAAAAAAAMAPf/AQAAAAAAAAAMAPb/AQAAAAAAAAAMAPX/AQAAAAAAAAAMAPT/AQAAAAAAAAAMAPP/AQAAAAAAAAAMAPL/AQAAAAAAAAAMAPH/AQAAAAAAAAAMAPD/AQAAAAAAAAALAPD/AQAAAAAAAAAKAPD/AQAAAAAAAAAKAPH/AQAAAAAAAAAKAPL/AQAAAAAAAAAKAPP/AQAAAAAAAAAKAPT/AQAAAAAAAAAKAPX/AQAAAAAAAAAKAPb/AQAAAAAAAAAKAPf/AQAAAAAAAAALAPf/AQAAAAAAAAALAPb/AQAAAAAAAAALAPX/AQAAAAAAAAALAPT/AQAAAAAAAAALAPP/AQAAAAAAAAALAPL/AQAAAAAAAAALAPH/AQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Section 3/Rooms/Room16" unique_id=429988554]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Section 3/Rooms/Room16" unique_id=1018186285]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 3/Rooms/Room16/RoomArea" unique_id=611483918]
+polygon = PackedVector2Array(544, 32, 544, -512, 416, -512, 416, -224, 320, -224, 320, -512, 160, -512, 160, -416, 64, -416, 64, -512, -96, -512, -96, 32, 64, 32, 64, -352, 160, -352, 160, 32, 320, 32, 320, -160, 416, -160, 416, 32)
+
+[node name="Platforms" type="Node" parent="Sections/Section 3/Rooms/Room16" unique_id=1360206910]
+
+[node name="Spawners" type="Node" parent="Sections/Section 3/Rooms/Room16" unique_id=890935281]
+
+[node name="Enemies" type="Node" parent="Sections/Section 3/Rooms/Room16" unique_id=1696297903]
+
+[node name="Room17" type="TileMapLayer" parent="Sections/Section 3/Rooms" unique_id=566824260]
+position = Vector2(4896, -576)
+tile_map_data = PackedByteArray("AAD+//7/AQAAAAAAAAD///7/AQAAAAAAAAAAAP7/AQAAAAAAAAD+/wEAAQAAAAAAAAD//wEAAQAAAAAAAAAAAAEAAQAAAAAAAAAAAAIAAQAAAAAAAAABAAIAAQAAAAAAAAABAAMAAQAAAAAAAAACAAMAAQAAAAAAAAADAAMAAQAAAAAAAAAEAAMAAQAAAAAAAAAFAAMAAQAAAAAAAAAGAAMAAQAAAAAAAAAHAAMAAQAAAAAAAAAIAAMAAQAAAAAAAAAJAAMAAQAAAAAAAAAKAAMAAQAAAAAAAAALAAMAAQAAAAAAAAAMAAMAAQAAAAAAAAANAAMAAQAAAAAAAAAOAAMAAQAAAAAAAAAOAAIAAQAAAAAAAAAOAAEAAQAAAAAAAAAOAAAAAQAAAAAAAAAOAP//AQAAAAAAAAAOAP7/AQAAAAAAAAAOAP3/AQAAAAAAAAAPAP3/AQAAAAAAAAAQAP3/AQAAAAAAAAARAP3/AQAAAAAAAAASAP3/AQAAAAAAAAABAP7/AQAAAAAAAAACAP7/AQAAAAAAAAADAP7/AQAAAAAAAAADAP//AQAAAAAAAAAEAP//AQAAAAAAAAAFAP//AQAAAAAAAAAGAP//AQAAAAAAAAAHAP//AQAAAAAAAAAHAP7/AQAAAAAAAAAHAP3/AQAAAAAAAAAHAPz/AQAAAAAAAAAGAPz/AQAAAAAAAAAFAPz/AQAAAAAAAAAEAPz/AQAAAAAAAAADAPz/AQAAAAAAAAADAPr/AQAAAAAAAAADAPj/AQAAAAAAAAADAPn/AQAAAAAAAAAEAPj/AQAAAAAAAAAFAPj/AQAAAAAAAAAGAPj/AQAAAAAAAAAHAPj/AQAAAAAAAAAIAPj/AQAAAAAAAAACAPz/AQAAAAAAAAAAAP3/AQAAAAAAAAAAAPz/AQAAAAAAAAAAAPv/AQAAAAAAAAAAAPr/AQAAAAAAAAABAPr/AQAAAAAAAAACAPr/AQAAAAAAAAAEAAIAAQAAAAAAAAAFAAIAAQAAAAAAAAAGAAIAAQAAAAAAAAAHAAIAAQAAAAAAAAAMAP3/AQAAAAAAAAANAP3/AQAAAAAAAAAJAPj/AQAAAAAAAAAKAPj/AQAAAAAAAAALAPj/AQAAAAAAAAAMAPj/AQAAAAAAAAAKAPn/AQAAAAAAAAALAPn/AQAAAAAAAAAMAPn/AQAAAAAAAAANAPn/AQAAAAAAAAAOAPn/AQAAAAAAAAAPAPn/AQAAAAAAAAAQAPn/AQAAAAAAAAAAAPL/AQAAAAAAAAAAAPP/AQAAAAAAAAAAAPT/AQAAAAAAAAAAAPX/AQAAAAAAAAABAPX/AQAAAAAAAAABAPb/AQAAAAAAAAACAPb/AQAAAAAAAAADAPb/AQAAAAAAAAAEAPb/AQAAAAAAAAAFAPb/AQAAAAAAAAAGAPb/AQAAAAAAAAAHAPb/AQAAAAAAAAAIAPb/AQAAAAAAAAAJAPb/AQAAAAAAAAAKAPb/AQAAAAAAAAALAPb/AQAAAAAAAAAMAPb/AQAAAAAAAAANAPb/AQAAAAAAAAAOAPb/AQAAAAAAAAAPAPb/AQAAAAAAAAAQAPb/AQAAAAAAAAAQAPf/AQAAAAAAAAARAPf/AQAAAAAAAAARAPj/AQAAAAAAAAAQAPj/AQAAAAAAAAATAP3/AQAAAAAAAAAUAP3/AQAAAAAAAAAVAP3/AQAAAAAAAAAVAPz/AQAAAAAAAAAWAPz/AQAAAAAAAAAWAPv/AQAAAAAAAAAXAPv/AQAAAAAAAAAXAPr/AQAAAAAAAAAXAPn/AQAAAAAAAAAXAPj/AQAAAAAAAAAXAPf/AQAAAAAAAAAXAPb/AQAAAAAAAAAXAPX/AQAAAAAAAAAXAPT/AQAAAAAAAAAGAPL/AQAAAAAAAAAHAPL/AQAAAAAAAAAIAPL/AQAAAAAAAAAJAPL/AQAAAAAAAAAKAPL/AQAAAAAAAAALAPL/AQAAAAAAAAAMAPL/AQAAAAAAAAANAPL/AQAAAAAAAAANAPH/AQAAAAAAAAAOAPH/AQAAAAAAAAAPAPH/AQAAAAAAAAAQAPH/AQAAAAAAAAARAPH/AQAAAAAAAAASAPH/AQAAAAAAAAATAPH/AQAAAAAAAAAUAPH/AQAAAAAAAAAVAPH/AQAAAAAAAAAUAPL/AQAAAAAAAAAVAPL/AQAAAAAAAAAWAPP/AQAAAAAAAAAWAPT/AQAAAAAAAAAVAPT/AQAAAAAAAAAVAPP/AQAAAAAAAAAWAPX/AQAAAAAAAAAGAP3/AQAAAAAAAAAFAP3/AQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Section 3/Rooms/Room17" unique_id=154931499]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Section 3/Rooms/Room17" unique_id=951478854]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 3/Rooms/Room17/RoomArea" unique_id=884031308]
+polygon = PackedVector2Array(32, -416, 448, -416, 448, -448, 640, -448, 640, -416, 672, -416, 672, -352, 704, -352, 704, -320, 736, -320, 736, -159, 672, -96, 384, -96, 384, -64, 448, -64, 448, 96, 256, 96, 256, 64, 128, 64, 128, 96, 64, 96, 0, 32, -64, 32, -64, -32, 32, -32, 32, -160, 128, -160, 128, -224, 320, -224, 320, -192, 544, -192, 544, -224, 576, -224, 576, -289, 544, -288, 544, -320, 64, -320, 64, -352, 32, -352)
+
+[node name="Platforms" type="Node" parent="Sections/Section 3/Rooms/Room17" unique_id=197481940]
+
+[node name="Spawners" type="Node" parent="Sections/Section 3/Rooms/Room17" unique_id=1332081068]
+
+[node name="Enemies" type="Node" parent="Sections/Section 3/Rooms/Room17" unique_id=755742047]
+
+[node name="Room18" type="TileMapLayer" parent="Sections/Section 3/Rooms" unique_id=1547416595]
+position = Vector2(4032, -2176)
+tile_map_data = PackedByteArray("AAD8/wIAAQAAAAAAAAD8/wEAAQAAAAAAAAADAAIAAQAAAAAAAAADAAEAAQAAAAAAAAADAAAAAQAAAAAAAAACAAAAAQAAAAAAAAD8/wAAAQAAAAAAAAD9/wAAAQAAAAAAAAD9////AQAAAAAAAAD9//7/AQAAAAAAAAACAP//AQAAAAAAAAACAP7/AQAAAAAAAAD8//7/AQAAAAAAAAD7//7/AQAAAAAAAAD6//7/AQAAAAAAAAD5//7/AQAAAAAAAAD4//7/AQAAAAAAAAD3//7/AQAAAAAAAAD0//7/AQAAAAAAAAD1//7/AQAAAAAAAAD2//7/AQAAAAAAAAD0//r/AQAAAAAAAAD1//r/AQAAAAAAAAD2//r/AQAAAAAAAAD3//r/AQAAAAAAAAD4//r/AQAAAAAAAAD5//r/AQAAAAAAAAD6//r/AQAAAAAAAAD7//r/AQAAAAAAAAD8//r/AQAAAAAAAAD9//r/AQAAAAAAAAD+//r/AQAAAAAAAAD///r/AQAAAAAAAAAAAPr/AQAAAAAAAAABAPr/AQAAAAAAAAACAPr/AQAAAAAAAAADAPr/AQAAAAAAAAAEAPr/AQAAAAAAAAAFAPr/AQAAAAAAAAAGAPr/AQAAAAAAAAADAP7/AQAAAAAAAAAEAP7/AQAAAAAAAAAFAP7/AQAAAAAAAAAGAP7/AQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Section 3/Rooms/Room18" unique_id=935724860]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Section 3/Rooms/Room18" unique_id=781875572]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 3/Rooms/Room18/RoomArea" unique_id=2061846152]
+polygon = PackedVector2Array(-352, -160, -352, -64, -64, -64, -64, 32, -96, 32, -96, 64, 96, 64, 96, 32, 64, 32, 64, -64, 192, -64, 192, -160)
+
+[node name="Platforms" type="Node" parent="Sections/Section 3/Rooms/Room18" unique_id=835861501]
+
+[node name="Spawners" type="Node" parent="Sections/Section 3/Rooms/Room18" unique_id=1380842646]
+
+[node name="Enemies" type="Node" parent="Sections/Section 3/Rooms/Room18" unique_id=330180328]
+
+[node name="Room19" type="TileMapLayer" parent="Sections/Section 3/Rooms" unique_id=1754877561]
+position = Vector2(4320, -2304)
+tile_map_data = PackedByteArray("AAD+//7/AQAAAAAAAAD///7/AQAAAAAAAAAAAP7/AQAAAAAAAAABAP7/AQAAAAAAAAACAP7/AQAAAAAAAAADAP7/AQAAAAAAAAAEAP7/AQAAAAAAAAAFAP7/AQAAAAAAAAD+/wIAAQAAAAAAAAD+/wMAAQAAAAAAAAD+/wQAAQAAAAAAAAD+/wUAAQAAAAAAAAD+/wYAAQAAAAAAAAD//wYAAQAAAAAAAAAAAAYAAQAAAAAAAAABAAYAAQAAAAAAAAACAAYAAQAAAAAAAAADAAYAAQAAAAAAAAAEAAYAAQAAAAAAAAAFAAYAAQAAAAAAAAAGAAYAAQAAAAAAAAAHAAYAAQAAAAAAAAAIAAYAAQAAAAAAAAAJAAYAAQAAAAAAAAAKAAYAAQAAAAAAAAAGAP7/AQAAAAAAAAAHAP7/AQAAAAAAAAAIAP7/AQAAAAAAAAAJAP7/AQAAAAAAAAAKAP7/AQAAAAAAAAAKAP//AQAAAAAAAAAKAAAAAQAAAAAAAAAKAAEAAQAAAAAAAAAKAAIAAQAAAAAAAAAKAAMAAQAAAAAAAAALAAMAAQAAAAAAAAALAAYAAQAAAAAAAAABAAIAAQAAAAAAAAACAAIAAQAAAAAAAAADAAIAAQAAAAAAAAAEAAIAAQAAAAAAAAAFAAIAAQAAAAAAAAAGAAIAAQAAAAAAAAAHAAIAAQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Section 3/Rooms/Room19" unique_id=1095007632]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Section 3/Rooms/Room19" unique_id=520107634]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 3/Rooms/Room19/RoomArea" unique_id=1570311744]
+polygon = PackedVector2Array(352, 128, 352, 192, -32, 192, -32, 64, -64, 64, -64, -32, 320, -32, 320, 128)
+
+[node name="Platforms" type="Node" parent="Sections/Section 3/Rooms/Room19" unique_id=465819619]
+
+[node name="Spawners" type="Node" parent="Sections/Section 3/Rooms/Room19" unique_id=1652423094]
+
+[node name="Enemies" type="Node" parent="Sections/Section 3/Rooms/Room19" unique_id=798615077]
+
+[node name="Room20" type="TileMapLayer" parent="Sections/Section 3/Rooms" unique_id=1378615690]
+position = Vector2(4800, -2144)
+tile_map_data = PackedByteArray("AAD9//7/AQAAAAAAAAD+//7/AQAAAAAAAAD///7/AQAAAAAAAAAAAP7/AQAAAAAAAAABAP7/AQAAAAAAAAACAP7/AQAAAAAAAAADAP7/AQAAAAAAAAAEAP7/AQAAAAAAAAAFAP7/AQAAAAAAAAAGAP7/AQAAAAAAAAAHAP7/AQAAAAAAAAAIAP7/AQAAAAAAAAD9/wEAAQAAAAAAAAD9/wIAAQAAAAAAAAD9/wMAAQAAAAAAAAD9/wQAAQAAAAAAAAD9/wUAAQAAAAAAAAABAAkAAQAAAAAAAAACAAkAAQAAAAAAAAADAAkAAQAAAAAAAAAEAAkAAQAAAAAAAAAFAAkAAQAAAAAAAAAGAAkAAQAAAAAAAAAHAAkAAQAAAAAAAAAIAAkAAQAAAAAAAAAJAAkAAQAAAAAAAAAKAAkAAQAAAAAAAAALAAkAAQAAAAAAAAAMAAkAAQAAAAAAAAANAAkAAQAAAAAAAAAOAAkAAQAAAAAAAAAOAAoAAQAAAAAAAAAPAAoAAQAAAAAAAAAQAAoAAQAAAAAAAAARAAoAAQAAAAAAAAASAAoAAQAAAAAAAAASAAsAAQAAAAAAAAATAAsAAQAAAAAAAAAUAAsAAQAAAAAAAAAVAAsAAQAAAAAAAAAWAAsAAQAAAAAAAAAWAAwAAQAAAAAAAAAXAAwAAQAAAAAAAAAYAAwAAQAAAAAAAAAZAAwAAQAAAAAAAAAaAAwAAQAAAAAAAAAbAAwAAQAAAAAAAAAcAAwAAQAAAAAAAAAcAAsAAQAAAAAAAAAcAAoAAQAAAAAAAAAcAAkAAQAAAAAAAAAcAAgAAQAAAAAAAAAaAAYAAQAAAAAAAAAZAAYAAQAAAAAAAAAYAAYAAQAAAAAAAAAXAAYAAQAAAAAAAAAWAAYAAQAAAAAAAAAVAAYAAQAAAAAAAAAVAAUAAQAAAAAAAAAUAAUAAQAAAAAAAAATAAUAAQAAAAAAAAASAAUAAQAAAAAAAAASAAQAAQAAAAAAAAARAAQAAQAAAAAAAAAQAAQAAQAAAAAAAAAPAAQAAQAAAAAAAAAOAAQAAQAAAAAAAAAEAAQAAQAAAAAAAAAEAAMAAQAAAAAAAAAEAAIAAQAAAAAAAAADAAIAAQAAAAAAAAACAAIAAQAAAAAAAAABAAIAAQAAAAAAAAAAAAIAAQAAAAAAAAADAAMAAQAAAAAAAAACAAMAAQAAAAAAAAABAAMAAQAAAAAAAAAAAAMAAQAAAAAAAAABAAQAAQAAAAAAAAACAAQAAQAAAAAAAAAAAAQAAQAAAAAAAAADAAQAAQAAAAAAAAAJAP7/AQAAAAAAAAAKAP7/AQAAAAAAAAALAP7/AQAAAAAAAAAMAP7/AQAAAAAAAAANAP7/AQAAAAAAAAAOAP7/AQAAAAAAAAAPAP7/AQAAAAAAAAAOAAMAAQAAAAAAAAAPAAMAAQAAAAAAAAAQAAMAAQAAAAAAAAARAAMAAQAAAAAAAAASAAMAAQAAAAAAAAASAAAAAQAAAAAAAAASAAEAAQAAAAAAAAASAAIAAQAAAAAAAAAFAAMAAQAAAAAAAAAFAAQAAQAAAAAAAAAbAAYAAQAAAAAAAAAcAAYAAQAAAAAAAAAcAAcAAQAAAAAAAAAAAAgAAQAAAAAAAAD//wgAAQAAAAAAAAD+/wgAAQAAAAAAAAABAAgAAQAAAAAAAAD+/wcAAQAAAAAAAAD9/wcAAQAAAAAAAAD9/wYAAQAAAAAAAAASAP//AQAAAAAAAAARAP//AQAAAAAAAAAQAP//AQAAAAAAAAAQAP7/AQAAAAAAAAANAAQAAQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Section 3/Rooms/Room20" unique_id=2006874344]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Section 3/Rooms/Room20" unique_id=1182951921]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Section 3/Rooms/Room20/RoomArea" unique_id=52095592]
+polygon = PackedVector2Array(-96, -32, -96, 32, -64, 32, -64, 224, -32, 224, -32, 256, 64, 256, 64, 288, 480, 288, 480, 320, 608, 320, 608, 352, 736, 352, 736, 384, 896, 384, 896, 224, 672, 224, 672, 192, 576, 192, 576, 160, 416, 160, 416, 128, 448, 128, 448, 96, 576, 96, 576, 0, 512, 0, 512, -32)
+
+[node name="Platforms" type="Node" parent="Sections/Section 3/Rooms/Room20" unique_id=1888375883]
+
+[node name="Spawners" type="Node" parent="Sections/Section 3/Rooms/Room20" unique_id=1948942791]
+
+[node name="Enemies" type="Node" parent="Sections/Section 3/Rooms/Room20" unique_id=1945349375]
+
+[node name="Boss Hallway" type="Node" parent="Sections" unique_id=1223418367]
+
+[node name="Rooms" type="Node" parent="Sections/Boss Hallway" unique_id=1774637038]
+
+[node name="Room1" type="TileMapLayer" parent="Sections/Boss Hallway/Rooms" unique_id=1300457292]
+position = Vector2(-1792, 192)
+tile_map_data = PackedByteArray("AAABAP7/AQAAAAAAAAAAAP7/AQAAAAAAAAAAAP3/AQAAAAAAAAAAAPz/AQAAAAAAAAAAAPv/AQAAAAAAAAD///v/AQAAAAAAAAD+//v/AQAAAAAAAAD9//v/AQAAAAAAAAD8//v/AQAAAAAAAAD7//v/AQAAAAAAAAD6//v/AQAAAAAAAAD5//v/AQAAAAAAAAD4//v/AQAAAAAAAAD3//v/AQAAAAAAAAD2//v/AQAAAAAAAAD1//v/AQAAAAAAAAD0//v/AQAAAAAAAADz//v/AQAAAAAAAADy//v/AQAAAAAAAADx//v/AQAAAAAAAADw//v/AQAAAAAAAADv//v/AQAAAAAAAADu//v/AQAAAAAAAADt//v/AQAAAAAAAADs//v/AQAAAAAAAADr//v/AQAAAAAAAADq//v/AQAAAAAAAADp//v/AQAAAAAAAAABAAEAAQAAAAAAAAAAAAEAAQAAAAAAAAD//wEAAQAAAAAAAAD+/wEAAQAAAAAAAAD9/wEAAQAAAAAAAAD8/wEAAQAAAAAAAAD7/wEAAQAAAAAAAAD6/wEAAQAAAAAAAAD5/wEAAQAAAAAAAAD4/wEAAQAAAAAAAAD3/wEAAQAAAAAAAAD2/wEAAQAAAAAAAAD1/wEAAQAAAAAAAAD0/wEAAQAAAAAAAADz/wEAAQAAAAAAAADy/wEAAQAAAAAAAADx/wEAAQAAAAAAAADw/wEAAQAAAAAAAADv/wEAAQAAAAAAAADu/wEAAQAAAAAAAADt/wEAAQAAAAAAAADs/wEAAQAAAAAAAADr/wEAAQAAAAAAAADq/wEAAQAAAAAAAADp/wEAAQAAAAAAAADo//v/AQAAAAAAAADo//z/AQAAAAAAAADo//3/AQAAAAAAAADo//7/AQAAAAAAAADn//7/AQAAAAAAAADm//7/AQAAAAAAAADm/wEAAQAAAAAAAADn/wEAAQAAAAAAAADo/wEAAQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Boss Hallway/Rooms/Room1" unique_id=1321733242]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Boss Hallway/Rooms/Room1" unique_id=1380232830]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Boss Hallway/Rooms/Room1/RoomArea" unique_id=551038271]
+polygon = PackedVector2Array(192, -32, 193, 32, -799, 32, -799, -32, -736, -32, -736, -128, 0, -128, 0, -32)
+
+[node name="Platforms" type="Node" parent="Sections/Boss Hallway/Rooms/Room1" unique_id=2132594913]
+
+[node name="Spawners" type="Node" parent="Sections/Boss Hallway/Rooms/Room1" unique_id=1400236758]
+
+[node name="Enemies" type="Node" parent="Sections/Boss Hallway/Rooms/Room1" unique_id=325451057]
+
+[node name="Room2" type="TileMapLayer" parent="Sections/Boss Hallway/Rooms" unique_id=1609202874]
+position = Vector2(-3008, 480)
+tile_map_data = PackedByteArray("AAD+//7/AQAAAAAAAAD+////AQAAAAAAAAD+/wAAAQAAAAAAAAD+/wEAAQAAAAAAAAD+/wIAAQAAAAAAAAD+/wMAAQAAAAAAAAD+/wQAAQAAAAAAAAD+/wUAAQAAAAAAAAD+/wYAAQAAAAAAAAD+/wcAAQAAAAAAAAD+/wgAAQAAAAAAAAD+/wkAAQAAAAAAAAD+/woAAQAAAAAAAAD+/wsAAQAAAAAAAAD+/wwAAQAAAAAAAAD+/xAAAQAAAAAAAAD+/xEAAQAAAAAAAAD+/w0AAQAAAAAAAAD+/w4AAQAAAAAAAAD+/w8AAQAAAAAAAAD+/xIAAQAAAAAAAAD+/xMAAQAAAAAAAAD+/xQAAQAAAAAAAAD+/xUAAQAAAAAAAAD+/xYAAQAAAAAAAAD+/xcAAQAAAAAAAAD+/xgAAQAAAAAAAAD+/xkAAQAAAAAAAAD+/xoAAQAAAAAAAAD+/xsAAQAAAAAAAAACAP7/AQAAAAAAAAACAP//AQAAAAAAAAACAAAAAQAAAAAAAAACAAEAAQAAAAAAAAACAAIAAQAAAAAAAAACAAMAAQAAAAAAAAACAAQAAQAAAAAAAAACAAUAAQAAAAAAAAACAAYAAQAAAAAAAAACAAcAAQAAAAAAAAACAAgAAQAAAAAAAAACAAkAAQAAAAAAAAACAAoAAQAAAAAAAAACAAsAAQAAAAAAAAACAAwAAQAAAAAAAAACAA0AAQAAAAAAAAACAA4AAQAAAAAAAAACAA8AAQAAAAAAAAACABAAAQAAAAAAAAACABEAAQAAAAAAAAACABIAAQAAAAAAAAACABMAAQAAAAAAAAACABQAAQAAAAAAAAACABUAAQAAAAAAAAACABYAAQAAAAAAAAACABcAAQAAAAAAAAACABgAAQAAAAAAAAACABkAAQAAAAAAAAACABoAAQAAAAAAAAACABsAAQAAAAAAAAACABwAAQAAAAAAAAACAB0AAQAAAAAAAAD+/xwAAQAAAAAAAAD+/x0AAQAAAAAAAAD+/x4AAQAAAAAAAAACAB4AAQAAAAAAAAADAB4AAQAAAAAAAAAEAB4AAQAAAAAAAAAFAB4AAQAAAAAAAAAFAB8AAQAAAAAAAAAFACAAAQAAAAAAAAAFACEAAQAAAAAAAAAFACIAAQAAAAAAAAAFACMAAQAAAAAAAAAFACQAAQAAAAAAAAD8/yQAAQAAAAAAAAD9/yQAAQAAAAAAAAD+/yQAAQAAAAAAAAD+/yUAAQAAAAAAAAD+/yYAAQAAAAAAAAD//yYAAQAAAAAAAAAAACYAAQAAAAAAAAABACYAAQAAAAAAAAACACYAAQAAAAAAAAACACQAAQAAAAAAAAACACUAAQAAAAAAAAADACQAAQAAAAAAAAAEACQAAQAAAAAAAAD8/x4AAQAAAAAAAAD9/x4AAQAAAAAAAAD7/x4AAQAAAAAAAAD7/x8AAQAAAAAAAAD7/yAAAQAAAAAAAAD7/yEAAQAAAAAAAAD7/yQAAQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Boss Hallway/Rooms/Room2" unique_id=1490774038]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Boss Hallway/Rooms/Room2" unique_id=1623809339]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Boss Hallway/Rooms/Room2/RoomArea" unique_id=876420888]
+polygon = PackedVector2Array(-32, -32, 64, -32, 64, 992, 160, 992, 160, 1152, 64, 1152, 64, 1216, -32, 1216, -32, 1152, -128, 1152, -128, 992, -32, 992)
+
+[node name="Platforms" type="Node" parent="Sections/Boss Hallway/Rooms/Room2" unique_id=1594770188]
+
+[node name="Spawners" type="Node" parent="Sections/Boss Hallway/Rooms/Room2" unique_id=1514306566]
+
+[node name="Enemies" type="Node" parent="Sections/Boss Hallway/Rooms/Room2" unique_id=1108017384]
+
+[node name="Room3" type="TileMapLayer" parent="Sections/Boss Hallway/Rooms" unique_id=1401118888]
+position = Vector2(-2720, 192)
+tile_map_data = PackedByteArray("AAAAAAEAAQAAAAAAAAABAAEAAQAAAAAAAAACAAEAAQAAAAAAAAACAAUAAQAAAAAAAAABAAUAAQAAAAAAAAAAAAUAAQAAAAAAAAD//wUAAQAAAAAAAAD+/wUAAQAAAAAAAAACAP7/AQAAAAAAAAACAP3/AQAAAAAAAAACAPz/AQAAAAAAAAABAPz/AQAAAAAAAAAAAPz/AQAAAAAAAAD///z/AQAAAAAAAAD+//z/AQAAAAAAAAD9//z/AQAAAAAAAAD8//z/AQAAAAAAAAD7//z/AQAAAAAAAAD6//z/AQAAAAAAAAD5//z/AQAAAAAAAAD4//z/AQAAAAAAAAD3//z/AQAAAAAAAAD2//z/AQAAAAAAAAD2//3/AQAAAAAAAAD2//7/AQAAAAAAAAD2////AQAAAAAAAAD2/wAAAQAAAAAAAAD2/wEAAQAAAAAAAAD1/wEAAQAAAAAAAAD1/wIAAQAAAAAAAAD1/wMAAQAAAAAAAAD1/wQAAQAAAAAAAAD1/wUAAQAAAAAAAAD1/wYAAQAAAAAAAAD1/wcAAQAAAAAAAAD5/wcAAQAAAAAAAAD6/wcAAQAAAAAAAAD7/wcAAQAAAAAAAAD8/wcAAQAAAAAAAAD9/wcAAQAAAAAAAAD9/wYAAQAAAAAAAAD9/wUAAQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Boss Hallway/Rooms/Room3" unique_id=526041435]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Boss Hallway/Rooms/Room3" unique_id=394090929]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Boss Hallway/Rooms/Room3/RoomArea" unique_id=668967683]
+polygon = PackedVector2Array(96, 32, 96, -32, 64, -32, 64, -96, -288, -96, -288, 64, -320, 64, -320, 224, -96, 224, -96, 160, 96, 160, 96, 64, 0, 64, 0, 32)
+
+[node name="Platforms" type="Node" parent="Sections/Boss Hallway/Rooms/Room3" unique_id=995704642]
+
+[node name="Spawners" type="Node" parent="Sections/Boss Hallway/Rooms/Room3" unique_id=2013734830]
+
+[node name="Enemies" type="Node" parent="Sections/Boss Hallway/Rooms/Room3" unique_id=1326908854]
+
+[node name="Room4" type="TileMapLayer" parent="Sections/Boss Hallway/Rooms" unique_id=1531142738]
+position = Vector2(-1472, 352)
+tile_map_data = PackedByteArray("AAD+//3/AQAAAAAAAAD+//7/AQAAAAAAAAABAP3/AQAAAAAAAAABAP7/AQAAAAAAAAACAP7/AQAAAAAAAAADAP7/AQAAAAAAAAAEAP7/AQAAAAAAAAAEAP//AQAAAAAAAAAEAAAAAQAAAAAAAAD9//7/AQAAAAAAAAD8//7/AQAAAAAAAAD7//7/AQAAAAAAAAD7/wMAAQAAAAAAAAD8/wMAAQAAAAAAAAD9/wMAAQAAAAAAAAD+/wMAAQAAAAAAAAD//wMAAQAAAAAAAAAAAAMAAQAAAAAAAAABAAMAAQAAAAAAAAACAAMAAQAAAAAAAAADAAMAAQAAAAAAAAAEAAMAAQAAAAAAAAD6/wMAAQAAAAAAAAD5/wMAAQAAAAAAAAD6/wIAAQAAAAAAAAD5/wIAAQAAAAAAAAD5/wEAAQAAAAAAAAD6//7/AQAAAAAAAAD4/wAAAQAAAAAAAAD4/wEAAQAAAAAAAAD4/wIAAQAAAAAAAAD4/wMAAQAAAAAAAAD6//3/AQAAAAAAAAD5//3/AQAAAAAAAAD3/wAAAQAAAAAAAAD2/wAAAQAAAAAAAAD1/wAAAQAAAAAAAAD0/wAAAQAAAAAAAADz/wAAAQAAAAAAAADy/wAAAQAAAAAAAADx/wAAAQAAAAAAAADw/wAAAQAAAAAAAADv/wAAAQAAAAAAAADu/wAAAQAAAAAAAADt/wAAAQAAAAAAAADs/wAAAQAAAAAAAADr/wAAAQAAAAAAAADq/wAAAQAAAAAAAADp/wAAAQAAAAAAAADo/wAAAQAAAAAAAADn/wAAAQAAAAAAAADm/wAAAQAAAAAAAADl/wAAAQAAAAAAAADk/wAAAQAAAAAAAADj/wAAAQAAAAAAAADi/wAAAQAAAAAAAADh/wAAAQAAAAAAAADg/wAAAQAAAAAAAADf/wAAAQAAAAAAAADe/wAAAQAAAAAAAADd/wAAAQAAAAAAAADc/wAAAQAAAAAAAADc//3/AQAAAAAAAADd//3/AQAAAAAAAADe//3/AQAAAAAAAADf//3/AQAAAAAAAADg//3/AQAAAAAAAADh//3/AQAAAAAAAADi//3/AQAAAAAAAADj//3/AQAAAAAAAADk//3/AQAAAAAAAADl//3/AQAAAAAAAADm//3/AQAAAAAAAADn//3/AQAAAAAAAADo//3/AQAAAAAAAADp//3/AQAAAAAAAADq//3/AQAAAAAAAADr//3/AQAAAAAAAADs//3/AQAAAAAAAADt//3/AQAAAAAAAADu//3/AQAAAAAAAADv//3/AQAAAAAAAADw//3/AQAAAAAAAADx//3/AQAAAAAAAADy//3/AQAAAAAAAADz//3/AQAAAAAAAAD0//3/AQAAAAAAAAD1//3/AQAAAAAAAAD2//3/AQAAAAAAAAD3//3/AQAAAAAAAAD4//3/AQAAAAAAAAA=")
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Sections/Boss Hallway/Rooms/Room4" unique_id=964730458]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Sections/Boss Hallway/Rooms/Room4" unique_id=229979987]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Sections/Boss Hallway/Rooms/Room4/RoomArea" unique_id=1264124779]
+polygon = PackedVector2Array(-32, -96, 32, -96, 32, -32, 128, -32, 128, 96, -160, 96, -256, 0, -1120, 0, -1120, -64, -192, -64, -192, -32, -32, -32)
+
+[node name="Platforms" type="Node" parent="Sections/Boss Hallway/Rooms/Room4" unique_id=1253799131]
+
+[node name="Spawners" type="Node" parent="Sections/Boss Hallway/Rooms/Room4" unique_id=1226202385]
+
+[node name="Enemies" type="Node" parent="Sections/Boss Hallway/Rooms/Room4" unique_id=663483931]
+
+[node name="Boss Room" type="Node" parent="Sections" unique_id=1107862479]
+
+[node name="Rooms" type="Node" parent="Sections/Boss Room" unique_id=1643365860]
+
+[node name="Example Room" type="Node" parent="." unique_id=1804498557]
+
+[node name="Room1" type="TileMapLayer" parent="Example Room" unique_id=1730582535]
+tile_set = SubResource("TileSet_g4v7s")
+
+[node name="Background" type="TileMapLayer" parent="Example Room/Room1" unique_id=980919325]
+tile_set = SubResource("TileSet_yf5fn")
+
+[node name="RoomArea" type="Area2D" parent="Example Room/Room1" unique_id=1485397748]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="Example Room/Room1/RoomArea" unique_id=483264556]
+
+[node name="Platforms" type="Node" parent="Example Room/Room1" unique_id=1222922703]
+
+[node name="Spawners" type="Node" parent="Example Room/Room1" unique_id=217590147]
+
+[node name="Enemies" type="Node" parent="Example Room/Room1" unique_id=1897054363]

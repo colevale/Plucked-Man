@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bmn860qsl2cp6"]
+
+[ext_resource type="Texture2D" uid="uid://dnh1lpabi836y" path="res://Art/Sprites/Enemies/Spider Boss Legs.png" id="1_4sujg"]
+
+[node name="Leg Seg" type="Sprite2D" unique_id=785325870]
+texture = ExtResource("1_4sujg")
+vframes = 4

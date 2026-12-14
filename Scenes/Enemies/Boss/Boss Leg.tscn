@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://b7uljqv88ujio"]
+
+[ext_resource type="Script" uid="uid://yprbqtda8o0c" path="res://Scripts/Enemies/Spider Leg.gd" id="1_1762f"]
+[ext_resource type="PackedScene" uid="uid://bmn860qsl2cp6" path="res://Scenes/Enemies/Boss/Spider Leg Segment.tscn" id="2_jkgsg"]
+[ext_resource type="Texture2D" uid="uid://dnh1lpabi836y" path="res://Art/Sprites/Enemies/Spider Boss Legs.png" id="3_lud0n"]
+
+[node name="Boss Leg" type="RayCast2D" unique_id=1511280140]
+target_position = Vector2(0, 100)
+script = ExtResource("1_1762f")
+upOffset = 30.0
+downOffset = 0.0
+
+[node name="Leg Parts" type="Node2D" parent="." unique_id=808046427]
+
+[node name="Leg Seg2" parent="Leg Parts" unique_id=1208541326 instance=ExtResource("2_jkgsg")]
+position = Vector2(0, 16)
+
+[node name="Leg Seg3" parent="Leg Parts" unique_id=1250034663 instance=ExtResource("2_jkgsg")]
+position = Vector2(0, 27)
+
+[node name="Leg Seg4" parent="Leg Parts" unique_id=1512675496 instance=ExtResource("2_jkgsg")]
+position = Vector2(0, 38)
+frame = 1
+
+[node name="Foot" type="Node2D" parent="." unique_id=1869755772]
+z_index = -1
+position = Vector2(0, 51)
+
+[node name="Foot Sprite" type="Sprite2D" parent="Foot" unique_id=1423669109]
+position = Vector2(0, -3)
+texture = ExtResource("3_lud0n")
+vframes = 4
+frame = 2

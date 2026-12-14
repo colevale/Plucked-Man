@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Plucked Man"
-run/main_scene="uid://dgnamioql1thm"
+run/main_scene="uid://wtecctfxe1q6"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -29,6 +29,7 @@ window/stretch/aspect="expand"
 Player="This class is solely to identify the player"
 Enemy="This identifies all enemy types"
 Minion="This is for identifying the players allied minions"
+EMP="This is for the EMP button for the boss"
 
 [input]
 

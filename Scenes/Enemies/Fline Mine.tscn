@@ -34,6 +34,7 @@ script = ExtResource("2_bhdhs")
 idleSpeed = 2.0
 thrusterRotateSpeed = -2.0
 velocityDecayMult = 2.0
+attackSpeed = 100.0
 eyeRow = 2
 eyesNeutralPos = Vector2(0, 2)
 eyesSidePos = Vector2(0, 4)
@@ -44,7 +45,7 @@ shape = SubResource("CircleShape2D_yf5fn")
 
 [node name="Search Ray" parent="Rays" parent_id_path=PackedInt32Array(291469396) index="0" unique_id=274638612]
 target_position = Vector2(60, 0)
-collision_mask = 9
+collision_mask = 11
 
 [node name="Move Rays" type="Node2D" parent="Rays" parent_id_path=PackedInt32Array(291469396) index="1" unique_id=468222193]
 
@@ -150,7 +151,10 @@ frame = 2
 [node name="Searchlight" parent="." index="2" unique_id=229370074]
 material = SubResource("ShaderMaterial_58eoa")
 
-[node name="CollisionShape2D" parent="Contact Hitbox" parent_id_path=PackedInt32Array(2025154701) index="0" unique_id=194725216]
+[node name="Contact Hitbox" parent="." index="3" unique_id=2025154701]
+collision_mask = 9
+
+[node name="CollisionShape2D" parent="Contact Hitbox" index="0" unique_id=194725216]
 position = Vector2(0, 0)
 shape = SubResource("CircleShape2D_57qmd")
 

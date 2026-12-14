@@ -4,7 +4,9 @@ extends Entity
 const SPEED = 200.0
 const JUMP_VELOCITY = -400.0
 
-@onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+
+@onready var animtree: AnimationTree = $AnimationTree
+@onready var sprite: Sprite2D = $Sprite
 @onready var throw_point: Marker2D = $ThrowPoint
 
 # Level Camera Variables
@@ -59,16 +61,20 @@ func _physics_process(delta: float) -> void:
 	var direction := Input.get_axis("move_left", "move_right")
 	
 	if direction > 0:
-		animated_sprite.flip_h = false
+		sprite.flip_h = false
 		facingDirection = 1
 	elif direction < 0:
-		animated_sprite.flip_h = true
+		sprite.flip_h = true
 		facingDirection = -1
 	
 	if direction:
 		velocity.x = direction * SPEED
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
+		var yAnim : float = velocity.normalized().y
+		if abs(velocity.y) < 50 :
+			yAnim = 0
+		animtree.set("parameters/Air/blend_position", yAnim)
 	
 	# PLUCKMAN MECHANICS
 	
@@ -94,6 +100,7 @@ func _physics_process(delta: float) -> void:
 				pluckmanArray[i].change_playerGrounded(true)
 	
 	#Pluckman Throwing
+	animtree.set("parameters/conditions/throw", false)
 	if pluckmanArray.size() > 0:
 		if Input.is_action_just_pressed("shoot") and holdingPluckman == false:
 			holdingPluckman = true
@@ -105,6 +112,8 @@ func _physics_process(delta: float) -> void:
 			heldPluckman.throw(throw_velocity)
 			heldPluckman.change_state(2) #Thrown State
 			holdingPluckman = false
+			
+			animtree.set("parameters/Throw/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 
 	if thrownPluckmen.size() > 0:
 		if Input.is_action_just_pressed("recall"):
@@ -120,8 +129,9 @@ func _physics_process(delta: float) -> void:
 func _on_room_detector_area_entered(area: Area2D) -> void:
 	var collision_room = area.get_parent()
 	camera.change_room(collision_room)
-	var spawner = collision_room.find_child("Player Spawner", false, true)
+	var spawner = collision_room.find_child("Player Spawner", true, true)
 	if spawner:
+		print("runs")
 		if curr_spawn != null:
 			curr_spawn.deactivate()
 		curr_spawn = spawner
@@ -150,6 +160,11 @@ func addMorePluckman():
 		return true
 	else:
 		return false
+
+func _updateHP(dir : int):
+	super._updateHP(dir)
+	animtree.set("parameters/Damage/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+	animtree.set("parameters/Damage HP/blend_position", curHP)
 
 func _onDeath():
 	# try to find a way to set reference pluckmen back to idle and to remove the player reference

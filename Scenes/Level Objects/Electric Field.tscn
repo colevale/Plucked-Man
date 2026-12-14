@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://7k614wqwqlni"]
+
+[ext_resource type="Shader" uid="uid://df5ar5a0y8keh" path="res://Shaders/Explosion.tres" id="1_0e7v7"]
+[ext_resource type="Texture2D" uid="uid://behig4ywdgxra" path="res://Art/Sprites/Tiles/Tile 1.png" id="2_reh2p"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8t0ok"]
+shader = ExtResource("1_0e7v7")
+shader_parameter/Border_Size = 0.625
+shader_parameter/Show_Radius = 0.435
+shader_parameter/Rounding = 128.0
+shader_parameter/Angle_Offset = 0.445
+shader_parameter/Spkie_Freq = 16.0
+shader_parameter/Wobble_Amplitude = -0.035
+shader_parameter/Min_Alpha = 6.0
+shader_parameter/Border_Color = Color(0.016666412, 0, 1, 1)
+shader_parameter/Inner_Ratio = -10.0
+shader_parameter/Inner_Color = Color(0.1833334, 1, 0, 1)
+
+[sub_resource type="Animation" id="Animation_kmhv2"]
+resource_name = "Pulse"
+length = 4.0
+loop_mode = 1
+step = 1.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:material:shader_parameter/Angle_Offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 4),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 3.14]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:material:shader_parameter/Wobble_Amplitude")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1, 2, 3, 4, 10),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.04, 0.06, -0.05, 0.04, -0.04, -0.035]
+}
+
+[sub_resource type="Animation" id="Animation_0e7v7"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:material:shader_parameter/Angle_Offset")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.445]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:material:shader_parameter/Wobble_Amplitude")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-0.035]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bd63m"]
+_data = {
+&"Pulse": SubResource("Animation_kmhv2"),
+&"RESET": SubResource("Animation_0e7v7")
+}
+
+[node name="ElectricField" type="Sprite2D" unique_id=59526080]
+material = SubResource("ShaderMaterial_8t0ok")
+scale = Vector2(8, 8)
+texture = ExtResource("2_reh2p")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=515183344]
+libraries/ = SubResource("AnimationLibrary_bd63m")
+autoplay = &"Pulse"

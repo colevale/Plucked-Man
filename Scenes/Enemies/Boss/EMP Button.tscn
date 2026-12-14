@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://cbdp2p7vqff13"]
+
+[ext_resource type="Texture2D" uid="uid://0j23wcjyflt7" path="res://Art/Sprites/Placeholders/Button.png" id="1_on5vt"]
+[ext_resource type="Script" uid="uid://hir8xrfn5fix" path="res://Scripts/Level Objects/EMP Button.gd" id="2_7r7y6"]
+[ext_resource type="Script" uid="uid://cluv1k3tw4c3d" path="res://Scripts/General/Collider List.gd" id="3_2nea3"]
+[ext_resource type="Shader" uid="uid://bymlcfwecpjby" path="res://Shaders/EMP.tres" id="4_hxm4h"]
+[ext_resource type="Texture2D" uid="uid://behig4ywdgxra" path="res://Art/Sprites/Tiles/Tile 1.png" id="5_f1rl4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7r7y6"]
+size = Vector2(20, 9)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 120.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_a5j31"]
+resource_local_to_scene = true
+shader = ExtResource("4_hxm4h")
+shader_parameter/Color = Color(0, 0.635294, 1, 1)
+shader_parameter/T = 48.71
+shader_parameter/Rounding = 256.0
+shader_parameter/Radius = 1.1
+shader_parameter/Radius_Pulse_Speed = 4.0
+shader_parameter/Radius_Amplitude = 0.3
+shader_parameter/Width = 0.06
+shader_parameter/Alpha_Radius = 0.0
+shader_parameter/Min_Alpha = 0.35
+
+[node name="EmpButton" type="Area2D" unique_id=1065765366]
+self_modulate = Color(0, 1, 1, 1)
+collision_layer = 9
+script = ExtResource("2_7r7y6")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=302944876]
+position = Vector2(0, -16)
+texture = ExtResource("1_on5vt")
+
+[node name="Button Hitbox" type="CollisionShape2D" parent="." unique_id=2126474675]
+position = Vector2(0, -4.5)
+shape = SubResource("RectangleShape2D_7r7y6")
+
+[node name="Field Hitbox" type="Area2D" parent="." unique_id=681112389]
+collision_layer = 8192
+collision_mask = 8192
+script = ExtResource("3_2nea3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Field Hitbox" unique_id=2064588184]
+shape = SubResource("CircleShape2D_g4v7s")
+
+[node name="Pulse" type="Sprite2D" parent="." unique_id=640643406]
+texture_filter = 1
+material = SubResource("ShaderMaterial_a5j31")
+scale = Vector2(8, 8)
+texture = ExtResource("5_f1rl4")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_entered" from="Field Hitbox" to="Field Hitbox" method="_on_body_entered"]
+[connection signal="body_exited" from="Field Hitbox" to="Field Hitbox" method="_on_body_exited"]
