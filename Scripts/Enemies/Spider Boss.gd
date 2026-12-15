@@ -57,6 +57,8 @@ var isDefeated : bool = false
 
 var contactDamage : int = 2
 
+@export var bossEventHandler: Node2D
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -198,6 +200,8 @@ func _defeat() :
 	isDefeated = true
 	bodyAnim.play("Death")
 	await get_tree().create_timer(bodyAnim.current_animation_length).timeout
+
+	bossEventHandler.boss_defeated()
 	
 	queue_free()
 	
@@ -226,9 +230,12 @@ func _onRayEnter(colNode: Node2D) : #PROJECTILES_____________________________
 	
 	
 	
-
-
 func _on_hitbox_body_entered(body: Node2D) -> void:
 	print(body.name + ", in hitbox")
 	if body.is_in_group("Player") :
 		body._updateHP(contactDamage)
+
+
+func _on_boss_area_body_entered(body: Node2D) -> void:
+	if player == null && body.is_in_group("Player"):
+		player = body

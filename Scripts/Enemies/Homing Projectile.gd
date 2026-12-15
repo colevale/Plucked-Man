@@ -30,24 +30,25 @@ func _process(delta: float) -> void:
 			queue_free()
 		return
 	
-	
-	
-	direction = direction * (1-delta) + focusSpeed*(targetNode.global_position-global_position).normalized()*delta
-	direction = direction.normalized()
-	#if t < 1 :
-		#t += delta * focusSpeed
-		#if t > 1 :
-			#t=1
-		#
-		#direction = t*(targetNode.global_position-global_position).normalized() + (1-t)*startDir
-		#direction = direction.normalized()
-		##look_at(direction)
-		##rotate(-PI/2)
+	if is_instance_valid(targetNode):
+		direction = direction * (1-delta) + focusSpeed*(targetNode.global_position-global_position).normalized()*delta
+		direction = direction.normalized()
+		#if t < 1 :
+			#t += delta * focusSpeed
+			#if t > 1 :
+				#t=1
+			#
+			#direction = t*(targetNode.global_position-global_position).normalized() + (1-t)*startDir
+			#direction = direction.normalized()
+			##look_at(direction)
+			##rotate(-PI/2)
 
-		
-	global_position += direction * speed * delta
-	look_at(global_position+direction)
-	rotate(PI/2)
+			
+		global_position += direction * speed * delta
+		look_at(global_position+direction)
+		rotate(PI/2)
+	else:
+		_killSelf()
 	
 	
 	
