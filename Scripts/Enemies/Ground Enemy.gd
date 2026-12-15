@@ -43,7 +43,9 @@ func _ready() -> void:
 	if startDirection < 0 :
 		horizRay.target_position = Vector2(horizRayBaseDir.x*-1, horizRayBaseDir.y)
 		searchRay.target_position = Vector2(searchRayBaseDir.x*-1, searchRayBaseDir.y)
-	searchLight.scale.x = searchRay.target_position.length()/16
+		
+	if !customSearchlightBehavior : 
+		searchLight.scale.x = searchRay.target_position.length()/16
 
 	treadsAnim = $"Sprites/Treads Anim"
 	treadsSpeed = treadsAnim.speed_scale

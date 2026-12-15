@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://behig4ywdgxra" path="res://Art/Sprites/Tiles/Tile 1.png" id="2_fevnv"]
 [ext_resource type="Texture2D" uid="uid://detai3oya1hl7" path="res://Art/Sprites/Enemies/Searchlight Bases.png" id="4_2erb3"]
 [ext_resource type="PackedScene" uid="uid://bhoh73ra8c724" path="res://Scenes/Enemies/Explosion.tscn" id="5_hcmgn"]
+[ext_resource type="AudioStream" uid="uid://df7wg5ru0rwd0" path="res://Audio/Sounds/Enemy Spot.wav" id="6_r1jk8"]
+[ext_resource type="Script" uid="uid://den8urn7xnx78" path="res://Scripts/General/Audio Randomizer.gd" id="7_ve4bl"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2erb3"]
 resource_local_to_scene = true
@@ -53,3 +55,9 @@ z_index = -1
 position = Vector2(0, -3)
 animSpeed = 1.0
 whichSplosion = 2
+
+[node name="Sound Spot" type="AudioStreamPlayer2D" parent="." unique_id=978884692]
+stream = ExtResource("6_r1jk8")
+volume_db = -12.0
+script = ExtResource("7_ve4bl")
+randScale = 0.1

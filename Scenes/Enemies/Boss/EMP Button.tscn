@@ -5,6 +5,9 @@
 [ext_resource type="Script" uid="uid://cluv1k3tw4c3d" path="res://Scripts/General/Collider List.gd" id="3_2nea3"]
 [ext_resource type="Shader" uid="uid://bymlcfwecpjby" path="res://Shaders/EMP.tres" id="4_hxm4h"]
 [ext_resource type="Texture2D" uid="uid://behig4ywdgxra" path="res://Art/Sprites/Tiles/Tile 1.png" id="5_f1rl4"]
+[ext_resource type="AudioStream" uid="uid://bjyifd0e42dxm" path="res://Audio/Sounds/Button Push.wav" id="6_dwhxi"]
+[ext_resource type="Script" uid="uid://den8urn7xnx78" path="res://Scripts/General/Audio Randomizer.gd" id="7_7tty8"]
+[ext_resource type="AudioStream" uid="uid://0dnnm88xj8tf" path="res://Audio/Sounds/Scanner Scramble.wav" id="8_ithdt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_7r7y6"]
 size = Vector2(20, 9)
@@ -31,6 +34,7 @@ collision_layer = 9
 script = ExtResource("2_7r7y6")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=302944876]
+modulate = Color(0, 1, 0.89999986, 1)
 position = Vector2(0, -16)
 texture = ExtResource("1_on5vt")
 
@@ -51,6 +55,16 @@ texture_filter = 1
 material = SubResource("ShaderMaterial_a5j31")
 scale = Vector2(8, 8)
 texture = ExtResource("5_f1rl4")
+
+[node name="Sound Press" type="AudioStreamPlayer2D" parent="." unique_id=1974491354]
+stream = ExtResource("6_dwhxi")
+volume_db = -10.0
+script = ExtResource("7_7tty8")
+
+[node name="Sound Scramble" type="AudioStreamPlayer2D" parent="." unique_id=2053195814]
+stream = ExtResource("8_ithdt")
+volume_db = -2.0
+script = ExtResource("7_7tty8")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_entered" from="Field Hitbox" to="Field Hitbox" method="_on_body_entered"]

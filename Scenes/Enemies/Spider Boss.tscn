@@ -3,8 +3,13 @@
 [ext_resource type="Script" uid="uid://cb7lj13vtl3s0" path="res://Scripts/Enemies/Spider Boss.gd" id="1_86mhd"]
 [ext_resource type="Texture2D" uid="uid://djehjuyak2onc" path="res://Art/Sprites/Placeholders/Spider Boss.png" id="1_mpsph"]
 [ext_resource type="Texture2D" uid="uid://c4wtpwch5k1sn" path="res://Art/Sprites/Enemies/Spider Boss.png" id="2_tupbm"]
+[ext_resource type="PackedScene" uid="uid://br3k12g2tkrs4" path="res://Scenes/Enemies/Boss/Security Light Floating.tscn" id="4_b3ilf"]
 [ext_resource type="PackedScene" uid="uid://bhoh73ra8c724" path="res://Scenes/Enemies/Explosion.tscn" id="5_niyjl"]
 [ext_resource type="PackedScene" uid="uid://b7uljqv88ujio" path="res://Scenes/Enemies/Boss/Boss Leg.tscn" id="6_b3ilf"]
+[ext_resource type="AudioStream" uid="uid://c10ti0up5o6oj" path="res://Audio/Sounds/Boss Explosion.wav" id="7_bjtno"]
+[ext_resource type="AudioStream" uid="uid://dfjhgou2ic7ae" path="res://Audio/Sounds/Boss Get Hit.wav" id="8_2ydx7"]
+[ext_resource type="Script" uid="uid://den8urn7xnx78" path="res://Scripts/General/Audio Randomizer.gd" id="9_2ydx7"]
+[ext_resource type="AudioStream" uid="uid://c2fdtnbfv0qq5" path="res://Audio/Sounds/Enemy Shoot.wav" id="10_buapj"]
 
 [sub_resource type="Animation" id="Animation_bjtno"]
 resource_name = "Death"
@@ -208,6 +213,18 @@ texture = ExtResource("2_tupbm")
 vframes = 2
 frame = 1
 
+[node name="SecurityLight" parent="Parts/Sprites/Body" unique_id=815635165 node_paths=PackedStringArray("rayDest") instance=ExtResource("4_b3ilf")]
+z_index = -1
+position = Vector2(-47, -5)
+rotation = -2.1293018
+rayDest = NodePath("../../../..")
+
+[node name="SecurityLight2" parent="Parts/Sprites/Body" unique_id=798430470 node_paths=PackedStringArray("rayDest") instance=ExtResource("4_b3ilf")]
+z_index = -1
+position = Vector2(47, -5)
+rotation = 2.1293018
+rayDest = NodePath("../../../..")
+
 [node name="Cannon 1" type="Node2D" parent="Parts/Sprites" unique_id=684198204]
 position = Vector2(-52, -20)
 
@@ -274,6 +291,7 @@ animSpeed = 4.0
 whichSplosion = 3
 numSplosions = 10
 randomPositionRange = Vector2(60, 20)
+clip = ExtResource("7_bjtno")
 
 [node name="Explosion2" parent="Parts/Explosions" unique_id=184916518 instance=ExtResource("5_niyjl")]
 position = Vector2(0, -45)
@@ -282,6 +300,7 @@ whichSplosion = 3
 numSplosions = 10
 randomPositionRange = Vector2(60, 20)
 delayTime = 0.125
+clip = ExtResource("7_bjtno")
 
 [node name="Explosion3" parent="Parts/Explosions" unique_id=303194154 instance=ExtResource("5_niyjl")]
 position = Vector2(0, -45)
@@ -290,6 +309,7 @@ whichSplosion = 3
 numSplosions = 10
 randomPositionRange = Vector2(60, 20)
 delayTime = 0.25
+clip = ExtResource("7_bjtno")
 
 [node name="Explosion4" parent="Parts/Explosions" unique_id=1256374736 instance=ExtResource("5_niyjl")]
 position = Vector2(0, -45)
@@ -298,6 +318,7 @@ whichSplosion = 3
 numSplosions = 10
 randomPositionRange = Vector2(60, 20)
 delayTime = 0.375
+clip = ExtResource("7_bjtno")
 
 [node name="Hitbox" type="Area2D" parent="Parts" unique_id=1937567626]
 collision_layer = 0
@@ -307,6 +328,18 @@ collision_mask = 6281
 position = Vector2(0, -45)
 build_mode = 1
 polygon = PackedVector2Array(0, -8, -48, -21, -58, -8, -36, 21, 0, 11, 36, 21, 58, -8, 48, -21)
+
+[node name="Sounds" type="Node2D" parent="." unique_id=13952082]
+
+[node name="Hit" type="AudioStreamPlayer2D" parent="Sounds" unique_id=625978046]
+stream = ExtResource("8_2ydx7")
+volume_db = -3.0
+script = ExtResource("9_2ydx7")
+
+[node name="Shoot" type="AudioStreamPlayer2D" parent="Sounds" unique_id=2113591816]
+stream = ExtResource("10_buapj")
+volume_db = -8.0
+script = ExtResource("9_2ydx7")
 
 [connection signal="body_entered" from="Parts/Sprites/Cover/Cover Hitbox" to="." method="_on_cover_hitbox_body_entered"]
 [connection signal="body_entered" from="Parts/Hitbox" to="." method="_on_hitbox_body_entered"]

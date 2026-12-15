@@ -12,6 +12,9 @@ var maxRadius : float = 0.46
 
 var pulseSprite : Sprite2D
 
+@onready var soundPress : AudioRand = $"Sound Press"
+@onready var soundScramble : AudioRand = $"Sound Scramble"
+
 func _ready() -> void:
 	colList = $"Field Hitbox"
 	
@@ -32,6 +35,9 @@ func _process(delta: float) -> void:
 		hasDisabled = true
 		for i in colList.objs :
 			i._enableRay(false)
+		
+		if colList.objs.size() > 0 :
+			soundScramble.playRand()
 	
 	pulseSprite.material.set_shader_parameter("T", sqrt(t) * maxTime)
 	pulseSprite.material.set_shader_parameter("Alpha_Radius", sin(t) * maxRadius)
@@ -44,3 +50,5 @@ func _on_body_entered(body: Node2D) -> void:
 	buttonHit = true
 	hasDisabled = false
 	t = 0
+	
+	soundPress.playRand()

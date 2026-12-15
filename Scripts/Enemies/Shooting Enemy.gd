@@ -75,7 +75,7 @@ func _attack(node : Node2D) :
 	var proj : Projectile = load(projectileScene).instantiate()
 	get_tree().root.add_child(proj)
 	proj._shoot(node.global_position-global_position, cannon1.global_position)
-	
+	soundAttack.playRand()
 	
 	
 	#var scene = load("res://scenes/MyScene.tscn")

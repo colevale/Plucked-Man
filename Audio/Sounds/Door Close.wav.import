@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://lw0wskh8ikwr"
+path="res://.godot/imported/Door Close.wav-511e8a06e7ea26ed5b4916342eaa22ce.sample"
+
+[deps]
+
+source_file="res://Audio/Sounds/Door Close.wav"
+dest_files=["res://.godot/imported/Door Close.wav-511e8a06e7ea26ed5b4916342eaa22ce.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

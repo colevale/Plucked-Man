@@ -37,6 +37,14 @@ var move: bool = false
 @onready var legAnimTree : AnimationTree = $Sprites/LegsAnimTree
 @onready var bodyAnimTree : AnimationTree = $Sprites/BodyAnimTree
 
+@onready var soundJump : AudioRand = $Sounds/Jump
+@onready var soundLand : AudioRand = $Sounds/Land
+@onready var soundHit : AudioRand = $Sounds/Hit
+@onready var soundAttack : AudioRand = $Sounds/Attack
+@onready var soundThrow : AudioRand = $Sounds/Throw
+
+
+var prevOnFloor : bool = true
 
 func _ready():
 	#Turns off physics collider and sets the target position to where it is on spawn
@@ -56,6 +64,9 @@ func _physics_process(delta: float) -> void:
 	
 	if not is_on_floor():
 		velocity += get_gravity() * delta
+	if is_on_floor() && !prevOnFloor :
+		soundLand.playRand()
+	prevOnFloor = is_on_floor()
 	
 	move_and_slide()
 	if velocity.x > 0 :
@@ -90,6 +101,7 @@ func following_commands(delta: float):
 	# Checks if it is on the floor and player is above a certain height
 	if is_on_floor() and abs(global_position.y - targetPos.y) > jump_threshold and !playerGrounded:
 		velocity.y = jump_velocity
+		soundJump.playRand()
 
 #If State = 2
 func throwing_commands(delta: float):
@@ -129,6 +141,7 @@ func throw(throwVelocity: Vector2) -> void:
 	velocity = throwVelocity
 	isThrown = true
 	bodyAnimTree.set("parameters/Attack/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+	soundThrow.playRand()
 	
 
 func change_state(index: int):
@@ -139,6 +152,9 @@ func change_playerGrounded(state: bool):
 
 func _updateHP(dir : int):
 	super._updateHP(dir)
+	if dir > 0 :
+		soundHit.playRand()
+	
 	bodyAnimTree.set("parameters/Hit/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 	bodyAnimTree.set("parameters/Hit HP/blend_position", curHP)
 

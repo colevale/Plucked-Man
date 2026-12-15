@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://c10ti0up5o6oj"
+path="res://.godot/imported/Boss Explosion.wav-c1078cc6444d663f39983aea4cb51c27.sample"
+
+[deps]
+
+source_file="res://Audio/Sounds/Boss Explosion.wav"
+dest_files=["res://.godot/imported/Boss Explosion.wav-c1078cc6444d663f39983aea4cb51c27.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

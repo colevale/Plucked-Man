@@ -20,6 +20,8 @@ func _process(delta: float) -> void:
 	#super._process(delta)
 	if !isFired :
 		return
+	if targetNode == null :
+		return
 		
 	lifetime -= delta
 	if lifetime < 0 :

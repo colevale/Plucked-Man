@@ -57,6 +57,8 @@ var isDefeated : bool = false
 
 var contactDamage : int = 2
 
+@onready var soundHit : AudioRand = $Sounds/Hit
+@onready var soundShoot : AudioRand = $Sounds/Shoot
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -165,6 +167,8 @@ func _on_cover_hitbox_body_entered(body: Node2D) -> void:
 	if iframes > 0 || !body.is_in_group("Minion"):
 		return
 	
+	soundHit.playRand()
+	
 	iframes = iframesMax
 	phase += 1
 	
@@ -223,7 +227,7 @@ func _onRayEnter(colNode: Node2D) : #PROJECTILES_____________________________
 	var proj : HomingProjectile = load(projectileScene).instantiate()
 	get_tree().root.add_child(proj)
 	proj._shootSpecial(tempCannon.global_position-global_position, tempCannon.global_position, colNode)
-	
+	soundShoot.playRand()
 	
 	
 

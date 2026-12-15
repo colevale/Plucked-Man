@@ -14,6 +14,8 @@ var offColor : Color = Color.CYAN
 @export var rayDest : SpiderBoss
 var explosion : Explosion
 
+@onready var soundSpot : AudioRand = $"Sound Spot"
+var prevColliding : bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -44,9 +46,14 @@ func _process(delta: float) -> void:
 			rayDest._onRayEnter(ray.get_collider())
 		else :
 			print("Searchlight with no destination node: " + name)
+			
+		if !prevColliding :
+			prevColliding = true
+			soundSpot.playRand()
 	else :
 		light.material.set_shader_parameter("Color", idleColor)
 		eyeSprite.self_modulate = idleColor
+		prevColliding = false
 		
 		
 func _enableRay(isOn : bool) :

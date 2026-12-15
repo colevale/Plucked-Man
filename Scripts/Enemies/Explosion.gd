@@ -17,6 +17,9 @@ var sprite : Sprite2D
 
 @export var delayTime : float = 0
 
+@onready var sound : AudioRand = $ExplodeSound
+@export var clip : AudioStream
+
 enum ExplosionType {
 	SMALL = 1,
 	ELECTRIC = 2,
@@ -28,6 +31,7 @@ func _ready() -> void:
 	anim = $AnimationPlayer
 	sprite = $"Explosion Sprite"
 	anim.speed_scale = animSpeed
+	sound.stream = clip
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -51,6 +55,8 @@ func _onLoop() :
 	isPlaying = splosionsLeft > 0
 	sprite.position = Vector2(randf_range(-randomPositionRange.x, randomPositionRange.x), \
 		randf_range(-randomPositionRange.y, randomPositionRange.y))
+	
+	sound.playRand()
 		
 func _isFinished() -> bool :
 	return !(anim.is_playing() || splosionsLeft > 0)

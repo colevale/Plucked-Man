@@ -31,8 +31,8 @@ var frameSprite : Sprite2D
 var chainSprite : Sprite2D
 var chainConnection : Node2D
 
-
-
+var maxDamage : float = 3
+var damageDealt : float 
 
 
 
@@ -76,6 +76,9 @@ func _attackMove(delta : float):
 			trapAttackTimerCur = trapAttackTimerMax
 			if victim != null :
 				victim._updateHP(trapDamage)
+				damageDealt += 1
+				if damageDealt >= maxDamage :
+					_endAttack()
 			else :
 				_endAttack()
 			
@@ -129,3 +132,8 @@ func _bobGrabber(delta : float, grabT : float) :
 	
 	chainSprite.material.set_shader_parameter("Frame_UV", frameSprite.get_screen_transform().origin / Vector2(get_window().size))
 	chainSprite.material.set_shader_parameter("Grabber_UV", (chainConnection.get_screen_transform().origin) / Vector2(get_window().size))
+
+func _updateHP(dir : int):
+	super._updateHP(dir)
+	if isAttacking :
+		_endAttack()

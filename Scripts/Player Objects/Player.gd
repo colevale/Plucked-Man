@@ -34,12 +34,26 @@ var thrownPluckmen: Array[Node2D] = []
 var removeLock: bool = false
 var pluckmanLeverInteraction: bool
 
+
+
+@onready var soundJump : AudioRand = $Sounds/Jump
+@onready var soundLand : AudioRand = $Sounds/Land
+@onready var soundHit : AudioRand = $Sounds/Hit
+@onready var soundDeath : AudioRand = $Sounds/Death
+@onready var soundRecall : AudioRand = $Sounds/Recall
+
+
+var prevOnFloor : bool = true
+
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if is_on_floor():
 		jumps_used = 0
+		if !prevOnFloor :
+			soundLand.playRand()
 	else:
 		velocity += get_gravity() * delta
+	prevOnFloor = is_on_floor()
 
 	# Handle jump and falling through platforms, currently using layer 5 as a method for platforms you can drop down from, but can be changed
 	if Input.is_action_just_pressed("jump"):
@@ -49,10 +63,12 @@ func _physics_process(delta: float) -> void:
 			velocity.y = JUMP_VELOCITY
 			jumps_used += 1
 			set_collision_mask_value(5, true)
+			soundJump.playRand()
 		else:
 			if jumps_used < PlayerPowerupVariables.max_jumps:
 				velocity.y = JUMP_VELOCITY
 				jumps_used += 1
+				soundJump.playRand()
 			set_collision_mask_value(5, true)
 		
 
@@ -71,10 +87,10 @@ func _physics_process(delta: float) -> void:
 		velocity.x = direction * SPEED
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
-		var yAnim : float = velocity.normalized().y
+		var yAnim : float = velocity.y
 		if abs(velocity.y) < 50 :
 			yAnim = 0
-		animtree.set("parameters/Air/blend_position", yAnim)
+		animtree.set("parameters/AnimationNodeStateMachine/Air/blend_position", yAnim)
 	
 	# PLUCKMAN MECHANICS
 	
@@ -117,6 +133,7 @@ func _physics_process(delta: float) -> void:
 
 	if thrownPluckmen.size() > 0:
 		if Input.is_action_just_pressed("recall"):
+			soundRecall.playRand()
 			for i in range(thrownPluckmen.size()):
 				var currentPluckman = thrownPluckmen.pop_front()
 				currentPluckman.change_state(1)
@@ -163,6 +180,10 @@ func addMorePluckman():
 
 func _updateHP(dir : int):
 	super._updateHP(dir)
+	if curHP > 0 && dir > 0:
+		soundHit.playRand()
+	elif curHP <= 0 :
+		soundDeath.playRand()
 	animtree.set("parameters/Damage/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 	animtree.set("parameters/Damage HP/blend_position", curHP)
 
