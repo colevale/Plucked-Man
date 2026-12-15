@@ -5,6 +5,7 @@
 [ext_resource type="Shader" uid="uid://bwnwf4ovj11kg" path="res://Shaders/Searchlight.tres" id="2_wpo4r"]
 [ext_resource type="Texture2D" uid="uid://b03fqe73g425k" path="res://Art/Sprites/Enemies/Tankle.png" id="3_wpo4r"]
 [ext_resource type="Texture2D" uid="uid://cc12jh3ajljfq" path="res://Art/Sprites/Enemies/Treads.png" id="4_0uv7q"]
+[ext_resource type="AudioStream" uid="uid://c2fdtnbfv0qq5" path="res://Audio/Sounds/Enemy Shoot.wav" id="7_5jpvv"]
 [ext_resource type="Texture2D" uid="uid://bu4t56fo04lq5" path="res://Art/Sprites/Enemies/Bot Eyes.png" id="8_04mpc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jdhqn"]
@@ -114,6 +115,7 @@ position = Vector2(0, 2)
 shape = SubResource("RectangleShape2D_jdhqn")
 
 [node name="Search Ray" parent="Rays" parent_id_path=PackedInt32Array(291469396) index="0" unique_id=274638612]
+scale = Vector2(4, 4)
 collision_mask = 9
 collide_with_areas = true
 
@@ -130,6 +132,7 @@ target_position = Vector2(0, 17)
 
 [node name="Searchlight" parent="." index="2" unique_id=229370074]
 material = SubResource("ShaderMaterial_0uv7q")
+scale = Vector2(10, 2)
 
 [node name="CollisionShape2D" parent="Contact Hitbox" parent_id_path=PackedInt32Array(2025154701) index="0" unique_id=194725216]
 position = Vector2(0, 1)
@@ -197,3 +200,6 @@ speed_scale = 4.0
 libraries/ = SubResource("AnimationLibrary_5jpvv")
 autoplay = &"Treads"
 speed_scale = 4.0
+
+[node name="Attack" parent="Sounds" parent_id_path=PackedInt32Array(834091705) index="2" unique_id=2128016105]
+stream = ExtResource("7_5jpvv")

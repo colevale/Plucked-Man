@@ -89,7 +89,6 @@ sources/0 = SubResource("TileSetAtlasSource_1rtl3")
 
 [node name="FollowCamera" parent="." unique_id=672479724 node_paths=PackedStringArray("room", "player") instance=ExtResource("1_of355")]
 position = Vector2(0, -100)
-zoom = Vector2(4, 4)
 room = NodePath("../Important Parts/Room1")
 player = NodePath("../Player")
 

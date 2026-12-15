@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://b22dlth0ao0b5" path="res://Scripts/Enemies/Explosion.gd" id="1_2q5qj"]
 [ext_resource type="Shader" uid="uid://df5ar5a0y8keh" path="res://Shaders/Explosion.tres" id="1_ywhtx"]
 [ext_resource type="Texture2D" uid="uid://behig4ywdgxra" path="res://Art/Sprites/Tiles/Tile 1.png" id="2_2q5qj"]
+[ext_resource type="AudioStream" uid="uid://bgj41fhk210b1" path="res://Audio/Sounds/Missile Explode.wav" id="4_k7rtv"]
+[ext_resource type="Script" uid="uid://den8urn7xnx78" path="res://Scripts/General/Audio Randomizer.gd" id="5_k1jif"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xit2w"]
 resource_local_to_scene = true
@@ -591,6 +593,7 @@ _data = {
 
 [node name="Explosion" type="Node2D" unique_id=2024280254]
 script = ExtResource("1_2q5qj")
+clip = ExtResource("4_k7rtv")
 
 [node name="Explosion Sprite" type="Sprite2D" parent="." unique_id=733158460]
 material = SubResource("ShaderMaterial_xit2w")
@@ -599,3 +602,8 @@ texture = ExtResource("2_2q5qj")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1139394085]
 libraries/ = SubResource("AnimationLibrary_xit2w")
 autoplay = &"Hide"
+
+[node name="ExplodeSound" type="AudioStreamPlayer2D" parent="." unique_id=2123180086]
+stream = ExtResource("4_k7rtv")
+volume_db = -8.0
+script = ExtResource("5_k1jif")

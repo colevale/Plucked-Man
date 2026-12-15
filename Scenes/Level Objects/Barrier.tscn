@@ -3,6 +3,9 @@
 [ext_resource type="Texture2D" uid="uid://b6fh5wf78njth" path="res://Art/Sprites/Tiles/Tile 2.png" id="1_b07ii"]
 [ext_resource type="Script" uid="uid://dqvj35svxunob" path="res://Scripts/Level Objects/Barrier.gd" id="2_m515f"]
 [ext_resource type="Texture2D" uid="uid://ogdhwpuqxqjq" path="res://Art/Sprites/Tiles/Tiles.png" id="2_niwkv"]
+[ext_resource type="AudioStream" uid="uid://bnju0v851ykln" path="res://Audio/Sounds/Door Open.wav" id="4_vo3bt"]
+[ext_resource type="Script" uid="uid://den8urn7xnx78" path="res://Scripts/General/Audio Randomizer.gd" id="5_p6eio"]
+[ext_resource type="AudioStream" uid="uid://lw0wskh8ikwr" path="res://Audio/Sounds/Door Close.wav" id="6_tv301"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_m515f"]
 texture = ExtResource("1_b07ii")
@@ -58,3 +61,13 @@ sources/1 = SubResource("TileSetAtlasSource_q8vvy")
 [node name="Barrier" type="TileMapLayer" unique_id=2019439973]
 tile_set = SubResource("TileSet_g4v7s")
 script = ExtResource("2_m515f")
+
+[node name="Sound Open" type="AudioStreamPlayer2D" parent="." unique_id=304320293]
+stream = ExtResource("4_vo3bt")
+volume_db = -10.0
+script = ExtResource("5_p6eio")
+
+[node name="Sound Close" type="AudioStreamPlayer2D" parent="." unique_id=363352907]
+stream = ExtResource("6_tv301")
+volume_db = -10.0
+script = ExtResource("5_p6eio")

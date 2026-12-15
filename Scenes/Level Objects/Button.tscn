@@ -2,6 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://0j23wcjyflt7" path="res://Art/Sprites/Placeholders/Button.png" id="1_r7k2b"]
 [ext_resource type="Script" uid="uid://bqt3ah30kpctx" path="res://Scripts/Level Objects/Button.gd" id="1_thf3a"]
+[ext_resource type="AudioStream" uid="uid://bjyifd0e42dxm" path="res://Audio/Sounds/Button Push.wav" id="3_3bnjh"]
+[ext_resource type="Script" uid="uid://den8urn7xnx78" path="res://Scripts/General/Audio Randomizer.gd" id="4_1boui"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
 animations = [{
@@ -28,6 +30,11 @@ sprite_frames = SubResource("SpriteFrames_g4v7s")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2012788859]
 position = Vector2(0, -4.5)
 shape = SubResource("RectangleShape2D_yf5fn")
+
+[node name="Sound Press" type="AudioStreamPlayer2D" parent="." unique_id=1875633554]
+stream = ExtResource("3_3bnjh")
+volume_db = -10.0
+script = ExtResource("4_1boui")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]

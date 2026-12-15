@@ -53,7 +53,10 @@ var eyesCurEnd : Vector2
 var eyesHurtTimer : float
 
 
-
+@onready var soundHit : AudioRand = $Sounds/Hit
+@onready var soundSpot : AudioRand = $Sounds/Spot
+@onready var soundAttack : AudioRand = $Sounds/Attack
+@onready var soundDeath : AudioRand = $Sounds/Death
 
 
 # Called when the node enters the scene tree for the first time.
@@ -121,6 +124,10 @@ func _attack(_node : Node2D) :
 	
 	_newEyePosition()
 	eyeSprite.frame = EyesFrames.ATTACK + eyeSprite.hframes*eyeRow
+	
+	soundSpot.playRand()
+	
+	
 
 func _endAttack() :
 	isAttacking = false
@@ -150,6 +157,11 @@ func _updateHP(dir : int):
 		eyeSprite.frame = EyesFrames.DEAD + eyeSprite.hframes*eyeRow
 		
 	eyesHurtTimer = eyesHurtTimerMax
+	
+	if curHP > 0 :
+		soundHit.playRand()
+	else :
+		soundDeath.playRand()
 
 
 #Animation____________________________________________________________________

@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://cyld6i8ionrqo" path="res://Scripts/Enemies/Enemy.gd" id="1_cqxn6"]
 [ext_resource type="Shader" uid="uid://bwnwf4ovj11kg" path="res://Shaders/Searchlight.tres" id="2_22304"]
 [ext_resource type="Texture2D" uid="uid://behig4ywdgxra" path="res://Art/Sprites/Tiles/Tile 1.png" id="3_v4n5w"]
+[ext_resource type="AudioStream" uid="uid://bjyifd0e42dxm" path="res://Audio/Sounds/Button Push.wav" id="4_sp22y"]
+[ext_resource type="Script" uid="uid://den8urn7xnx78" path="res://Scripts/General/Audio Randomizer.gd" id="5_8olfl"]
+[ext_resource type="AudioStream" uid="uid://df7wg5ru0rwd0" path="res://Audio/Sounds/Enemy Spot.wav" id="6_aolug"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sp22y"]
 size = Vector2(26, 25)
@@ -39,5 +42,24 @@ collision_mask = 8
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Contact Hitbox" unique_id=194725216]
 position = Vector2(0, 1.5)
 shape = SubResource("RectangleShape2D_aolug")
+
+[node name="Sounds" type="Node2D" parent="." unique_id=834091705]
+
+[node name="Hit" type="AudioStreamPlayer2D" parent="Sounds" unique_id=674970305]
+stream = ExtResource("4_sp22y")
+script = ExtResource("5_8olfl")
+
+[node name="Spot" type="AudioStreamPlayer2D" parent="Sounds" unique_id=131111797]
+stream = ExtResource("6_aolug")
+volume_db = -10.0
+script = ExtResource("5_8olfl")
+
+[node name="Attack" type="AudioStreamPlayer2D" parent="Sounds" unique_id=2128016105]
+stream = ExtResource("4_sp22y")
+script = ExtResource("5_8olfl")
+
+[node name="Death" type="AudioStreamPlayer2D" parent="Sounds" unique_id=1447865691]
+stream = ExtResource("4_sp22y")
+script = ExtResource("5_8olfl")
 
 [connection signal="body_entered" from="Contact Hitbox" to="." method="_on_contact_hitbox_body_entered"]

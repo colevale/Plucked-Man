@@ -6,6 +6,12 @@
 [ext_resource type="Texture2D" uid="uid://c8hwxx60uc0cw" path="res://Art/Sprites/Player/Pluckbot Body.png" id="4_kom5u"]
 [ext_resource type="Texture2D" uid="uid://otb8vcpuxrmx" path="res://Art/Sprites/Player/Pluckbot Head.png" id="5_356jl"]
 [ext_resource type="Texture2D" uid="uid://80jdyxnacild" path="res://Art/Sprites/Player/Pluckbot Legs.png" id="6_ry3j0"]
+[ext_resource type="AudioStream" uid="uid://c2phpl61g0xy1" path="res://Audio/Sounds/Minion Jump.wav" id="7_x5o1o"]
+[ext_resource type="Script" uid="uid://den8urn7xnx78" path="res://Scripts/General/Audio Randomizer.gd" id="8_2kj8u"]
+[ext_resource type="AudioStream" uid="uid://cj2h01pa4stgf" path="res://Audio/Sounds/Minion Throw.wav" id="9_xdibd"]
+[ext_resource type="AudioStream" uid="uid://b78ehogbjjbc5" path="res://Audio/Sounds/Minion Get Hit.wav" id="10_xe0ky"]
+[ext_resource type="AudioStream" uid="uid://b3akjwgogcgjh" path="res://Audio/Sounds/Minion Land.wav" id="11_cwobv"]
+[ext_resource type="AudioStream" uid="uid://dkr0an7dxnmwk" path="res://Audio/Sounds/Minion Attack.wav" id="12_mp3c0"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
 animations = [{
@@ -557,7 +563,6 @@ transitions = ["Start", "Ground", SubResource("AnimationNodeStateMachineTransiti
 graph_offset = Vector2(-9, 77)
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_fsb3j"]
-graph_offset = Vector2(-509.62198, 9.855395)
 nodes/Hit/node = SubResource("AnimationNodeOneShot_2kj8u")
 nodes/Hit/position = Vector2(-8.591769, 158.24452)
 "nodes/Hit HP/node" = SubResource("AnimationNodeBlendSpace1D_x5o1o")
@@ -653,6 +658,32 @@ parameters/Attack/request = 0
 parameters/Attack/observer = null
 parameters/StateMachine/Ground/blend_position = 0.0
 parameters/StateMachine/Ground/observer = null
+
+[node name="Sounds" type="Node2D" parent="." unique_id=1838501255]
+
+[node name="Jump" type="AudioStreamPlayer2D" parent="Sounds" unique_id=344879551]
+stream = ExtResource("7_x5o1o")
+script = ExtResource("8_2kj8u")
+
+[node name="Throw" type="AudioStreamPlayer2D" parent="Sounds" unique_id=29809837]
+stream = ExtResource("9_xdibd")
+volume_db = -5.0
+script = ExtResource("8_2kj8u")
+
+[node name="Hit" type="AudioStreamPlayer2D" parent="Sounds" unique_id=947040261]
+stream = ExtResource("10_xe0ky")
+script = ExtResource("8_2kj8u")
+
+[node name="Land" type="AudioStreamPlayer2D" parent="Sounds" unique_id=2063878571]
+stream = ExtResource("11_cwobv")
+volume_db = -2.005
+script = ExtResource("8_2kj8u")
+basePitch = 1.2
+
+[node name="Attack" type="AudioStreamPlayer2D" parent="Sounds" unique_id=1361467386]
+stream = ExtResource("12_mp3c0")
+script = ExtResource("8_2kj8u")
+basePitch = 1.2
 
 [connection signal="body_entered" from="PickupArea" to="." method="_on_pickup_area_body_entered"]
 [connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]
