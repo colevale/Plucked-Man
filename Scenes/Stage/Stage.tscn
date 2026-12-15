@@ -4133,7 +4133,8 @@ camera = NodePath("../../../../../../FollowCamera")
 position = Vector2(730, 1688)
 
 [node name="PowerUp" parent="Sections/Section 1/Rooms/Room9" unique_id=1342706122 instance=ExtResource("18_e0cyg")]
-position = Vector2(882, 1629)
+position = Vector2(240, 860)
+sprite = 2
 whichPowerup = 2
 
 [node name="Room10" type="TileMapLayer" parent="Sections/Section 1/Rooms" unique_id=376284515]
@@ -4211,7 +4212,7 @@ object_to_spawn = ExtResource("12_2erbf")
 camera = NodePath("../../../../../../FollowCamera")
 
 [node name="KeyCard" parent="Sections/Section 1/Rooms/Room10" unique_id=987449426 node_paths=PackedStringArray("activate_triggers") instance=ExtResource("19_xgwpl")]
-position = Vector2(113, 85)
+position = Vector2(112, 81)
 activate_triggers = [NodePath("../../../../Main Hub/Rooms/Room3/Barriers + Buttons/Barrier"), NodePath("../../../../Section 3/Rooms/Room1/Buttons + Barriers/Barrier")]
 
 [node name="Room12" type="TileMapLayer" parent="Sections/Section 1/Rooms" unique_id=73535599]
@@ -4344,6 +4345,7 @@ polygon = PackedVector2Array(-64, -32, -64, 32, 1024, 32, 1024, -64, 864, -64, 8
 
 [node name="KeyCard" parent="Sections/Section 1/Rooms/Room16" unique_id=686949198 instance=ExtResource("19_xgwpl")]
 position = Vector2(957, -5)
+keycardNum = 1
 
 [node name="Room17" type="TileMapLayer" parent="Sections/Section 1/Rooms" unique_id=1522537329]
 position = Vector2(1696, 960)
@@ -5351,6 +5353,7 @@ activate_triggers = [NodePath("../Barrier")]
 
 [node name="KeyCard" parent="Sections/Section 2/Rooms/Room8" unique_id=732821749 instance=ExtResource("19_xgwpl")]
 position = Vector2(241, -167)
+keycardNum = 2
 
 [node name="Room9" type="TileMapLayer" parent="Sections/Section 2/Rooms" unique_id=2095640220]
 position = Vector2(320, -1664)
@@ -5620,6 +5623,7 @@ position = Vector2(-2029, -1443)
 
 [node name="PowerUp" parent="Sections/Section 2/Rooms/Room11" unique_id=1148855878 instance=ExtResource("18_e0cyg")]
 position = Vector2(-64, 49)
+sprite = 1
 whichPowerup = 1
 amount = 3
 
@@ -6095,7 +6099,8 @@ shape = SubResource("RectangleShape2D_q8vvy")
 position = Vector2(963, -1057)
 
 [node name="KeyCard" parent="Sections/Section 3/Rooms/Room3" unique_id=1059866643 instance=ExtResource("19_xgwpl")]
-position = Vector2(896, -924)
+position = Vector2(896, -911)
+keycardNum = 3
 
 [node name="Room4" type="TileMapLayer" parent="Sections/Section 3/Rooms" unique_id=382001823]
 position = Vector2(1984, -832)

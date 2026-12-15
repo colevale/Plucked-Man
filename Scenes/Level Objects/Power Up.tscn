@@ -1,13 +1,21 @@
 [gd_scene format=3 uid="uid://q7yj6w6lamrn"]
 
 [ext_resource type="Script" uid="uid://dam2kmo3bbc3s" path="res://Scripts/Level Objects/Power Up.gd" id="1_6cksa"]
-[ext_resource type="Texture2D" uid="uid://bybx1til77nfo" path="res://Art/Sprites/Enemies/Projectile.png" id="2_12pqi"]
+[ext_resource type="Texture2D" uid="uid://c5k6p18aqrhlw" path="res://Art/Sprites/Items/powerupjump.png" id="2_8ygby"]
+[ext_resource type="Texture2D" uid="uid://c8ch0gfpghqbo" path="res://Art/Sprites/Items/powerupminions.png" id="3_dkbk0"]
+[ext_resource type="Texture2D" uid="uid://df0olqq6mlwln" path="res://Art/Sprites/Items/poweruplever.png" id="4_j8i3r"]
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_8ygby"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_ahbsv"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_12pqi")
+"texture": ExtResource("2_8ygby")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_dkbk0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_j8i3r")
 }],
 "loop": 1,
 "name": &"default",
@@ -15,14 +23,15 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xxwk2"]
-radius = 5.0990195
+radius = 16.0
 
 [node name="PowerUp" type="Area2D" unique_id=1342706122]
 collision_mask = 2048
 script = ExtResource("1_6cksa")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=240536600]
-sprite_frames = SubResource("SpriteFrames_8ygby")
+position = Vector2(-1, 0)
+sprite_frames = SubResource("SpriteFrames_ahbsv")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1142741415]
 shape = SubResource("CircleShape2D_xxwk2")

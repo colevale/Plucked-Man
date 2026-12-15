@@ -2,8 +2,12 @@ extends Area2D
 
 enum Type { JUMP, PLUCKMAN_AMOUNT, LEVERS}
 
+@export var sprite: int
 @export var whichPowerup: Type
 @export var amount: int
+
+func _ready() -> void:
+	$AnimatedSprite2D.frame = sprite
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Player"):
