@@ -39,21 +39,22 @@ func _process(delta: float) -> void:
 		else :
 			return
 	
-	if ray.is_colliding() && ray.get_collider().is_in_group("Player") :
-		light.material.set_shader_parameter("Color", spotColor)
-		eyeSprite.self_modulate = spotColor
-		if rayDest != null :
-			rayDest._onRayEnter(ray.get_collider())
+	if is_instance_valid(ray.get_collider()):
+		if ray.is_colliding() && ray.get_collider().is_in_group("Player") :
+			light.material.set_shader_parameter("Color", spotColor)
+			eyeSprite.self_modulate = spotColor
+			if rayDest != null :
+				rayDest._onRayEnter(ray.get_collider())
+			else :
+				print("Searchlight with no destination node: " + name)
+				
+			if !prevColliding :
+				prevColliding = true
+				soundSpot.playRand()
 		else :
-			print("Searchlight with no destination node: " + name)
-			
-		if !prevColliding :
-			prevColliding = true
-			soundSpot.playRand()
-	else :
-		light.material.set_shader_parameter("Color", idleColor)
-		eyeSprite.self_modulate = idleColor
-		prevColliding = false
+			light.material.set_shader_parameter("Color", idleColor)
+			eyeSprite.self_modulate = idleColor
+			prevColliding = false
 		
 		
 func _enableRay(isOn : bool) :

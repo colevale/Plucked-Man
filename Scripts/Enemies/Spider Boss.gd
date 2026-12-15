@@ -57,6 +57,8 @@ var isDefeated : bool = false
 
 var contactDamage : int = 2
 
+@export var bossEventHandler: Node2D
+
 @onready var soundHit : AudioRand = $Sounds/Hit
 @onready var soundShoot : AudioRand = $Sounds/Shoot
 
@@ -122,9 +124,9 @@ func _seekMove(delta) :
 	var frontRay : RayCast2D = rightRay if direction > 0 else leftRay
 	var backRay : RayCast2D = leftRay if direction > 0 else rightRay
 	
-	if frontRay.is_colliding() && !frontRay.get_collider().is_in_group("Player") && !frontRay.get_collider().is_in_group("Minion") && !frontRay.get_collider().is_in_group("Enemy"):#|| leftRay.is_colliding() :
+	if is_instance_valid(frontRay.get_collider()) && frontRay.is_colliding() && !frontRay.get_collider().is_in_group("Player") && !frontRay.get_collider().is_in_group("Minion") && !frontRay.get_collider().is_in_group("Enemy"):#|| leftRay.is_colliding() :
 		rotation += moveDelta * rotateSpeed * -1
-	elif backRay.is_colliding() && !backRay.get_collider().is_in_group("Player") && !backRay.get_collider().is_in_group("Minion") && !backRay.get_collider().is_in_group("Enemy"):
+	elif is_instance_valid(backRay.get_collider()) && backRay.is_colliding() && !backRay.get_collider().is_in_group("Player") && !backRay.get_collider().is_in_group("Minion") && !backRay.get_collider().is_in_group("Enemy"):
 		var dir : Vector2 = Vector2.from_angle(rotation)
 		if abs(dir.x) > rotationDeadZone && abs(dir.y) > rotationDeadZone :
 			rotation += moveDelta * rotateSpeed * -1
@@ -203,6 +205,8 @@ func _defeat() :
 	bodyAnim.play("Death")
 	await get_tree().create_timer(bodyAnim.current_animation_length).timeout
 	
+	bossEventHandler.boss_defeated()
+	
 	queue_free()
 	
 func _onRayEnter(colNode: Node2D) : #PROJECTILES_____________________________
@@ -230,9 +234,12 @@ func _onRayEnter(colNode: Node2D) : #PROJECTILES_____________________________
 	soundShoot.playRand()
 	
 	
-
-
 func _on_hitbox_body_entered(body: Node2D) -> void:
 	print(body.name + ", in hitbox")
 	if body.is_in_group("Player") :
 		body._updateHP(contactDamage)
+
+
+func _on_boss_area_body_entered(body: Node2D) -> void:
+	if player == null && body.is_in_group("Player"):
+		player = body
