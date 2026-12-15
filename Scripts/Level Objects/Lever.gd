@@ -26,11 +26,15 @@ func leverSwitched():
 
 # can change to be both minion or player
 func _on_flip_distance_body_entered(body: Node2D) -> void:
-	if body.is_in_group("Minion") or body.is_in_group("Player"): #check if there is a way to just press a single button for player
-		print("entered")
+	if body.is_in_group("Minion") and PlayerPowerupVariables.pluckmanLeverInteraction: #check if there is a way to just press a single button for player
+		inArea = true
+		
+	if body.is_in_group("Player"):
 		inArea = true
 
 func _on_flip_distance_body_exited(body: Node2D) -> void:
-	if body.is_in_group("Minion") or body.is_in_group("Player"):
-		print("exited")
+	if body.is_in_group("Minion") and PlayerPowerupVariables.pluckmanLeverInteraction:
+		inArea = false
+		
+	if body.is_in_group("Player"):
 		inArea = false

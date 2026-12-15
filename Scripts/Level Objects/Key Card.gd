@@ -1,8 +1,8 @@
 extends Area2D
 
-@export var barrier: TileMapLayer
+@export var activate_triggers: Array[Button_Interactable]
 
 func _on_body_entered(body: Node2D) -> void:
-	barrier.buttonPressed()
-	$CollisionShape2D.set_deferred("disabled", true)
+	for i in activate_triggers:
+		i._buttonPressed()
 	queue_free()
