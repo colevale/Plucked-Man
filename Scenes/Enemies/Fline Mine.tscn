@@ -38,6 +38,7 @@ attackSpeed = 100.0
 eyeRow = 2
 eyesNeutralPos = Vector2(0, 2)
 eyesSidePos = Vector2(0, 4)
+maxHP = 6
 
 [node name="CollisionShape2D" parent="." index="0" unique_id=271179105]
 position = Vector2(0, 0)

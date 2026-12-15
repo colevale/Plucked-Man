@@ -107,6 +107,7 @@ customSearchlightBehavior = true
 turnOnPlayer = true
 turnOnMinion = true
 eyeRow = 3
+maxHP = 9
 
 [node name="CollisionShape2D" parent="." index="0" unique_id=271179105]
 position = Vector2(0, 2)

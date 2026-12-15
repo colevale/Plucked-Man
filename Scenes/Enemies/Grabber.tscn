@@ -199,6 +199,7 @@ turnOnPlayer = true
 turnOnMinion = true
 eyesNeutralPos = Vector2(0.5, 1)
 eyesSidePos = Vector2(4, 0)
+maxHP = 3
 
 [node name="CollisionShape2D" parent="." index="0" unique_id=271179105]
 position = Vector2(0, 9)

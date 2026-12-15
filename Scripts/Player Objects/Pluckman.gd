@@ -99,8 +99,7 @@ func throwing_commands(delta: float):
 		isThrown = false # Changes throw bool
 		if velocity == Vector2.ZERO: # Sets back to idle when it stops moving // If we add a state for when it can be commanded should go here
 			change_state(3)
-			if PlayerPowerupVariables.pluckmanLeverInteraction:
-				controlable = true
+			controlable = true
 
 func control_commands(delta: float):
 	if controlable == true:

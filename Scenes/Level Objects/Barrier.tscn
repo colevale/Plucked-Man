@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://b6fh5wf78njth" path="res://Art/Sprites/Tiles/Tile 2.png" id="1_b07ii"]
 [ext_resource type="Script" uid="uid://dqvj35svxunob" path="res://Scripts/Level Objects/Barrier.gd" id="2_m515f"]
+[ext_resource type="Texture2D" uid="uid://ogdhwpuqxqjq" path="res://Art/Sprites/Tiles/Tiles.png" id="2_niwkv"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_m515f"]
 texture = ExtResource("1_b07ii")
@@ -9,11 +10,50 @@ texture = ExtResource("1_b07ii")
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_q8vvy"]
+texture = ExtResource("2_niwkv")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-6.372616, -16, 6.372616, -16, 8.603031, 0.95589066, 9.877552, 16, -8.921661, 16, -8.284401, 0)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9.558924, -16, 9.240292, -16, 7.965767, 0.95589066, 9.877552, 16, -8.921661, 16, -8.284401, 0)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-6.372616, -16, 6.372616, -16, 8.603031, 0.95589066, 9.877552, 16, -8.921661, 16, -8.284401, 0)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9.558924, -16, 9.240292, -16, 7.965767, 0.95589066, 9.877552, 16, -8.921661, 16, -8.284401, 0)
+4:0/0 = 0
+4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-6.372616, -16, 6.372616, -16, 8.603031, 0.95589066, 9.877552, 16, -8.921661, 16, -8.284401, 0)
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9.558924, -16, 9.240292, -16, 7.965767, 0.95589066, 9.877552, 16, -8.921661, 16, -8.284401, 0)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9.558924, -16, 9.240292, -16, 7.965767, 0.95589066, 9.877552, 16, -8.921661, 16, -8.284401, 0)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-9.558924, -16, 9.240292, -16, 7.965767, 0.95589066, 9.877552, 16, -8.921661, 16, -8.284401, 0)
+3:1/0 = 0
+4:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+1:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+2:4/0 = 0
+2:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+3:4/0 = 0
+
 [sub_resource type="TileSet" id="TileSet_g4v7s"]
 tile_size = Vector2i(32, 32)
 physics_layer_0/collision_layer = 129
 physics_layer_0/collision_mask = 129
 sources/0 = SubResource("TileSetAtlasSource_m515f")
+sources/1 = SubResource("TileSetAtlasSource_q8vvy")
 
 [node name="Barrier" type="TileMapLayer" unique_id=2019439973]
 tile_set = SubResource("TileSet_g4v7s")
