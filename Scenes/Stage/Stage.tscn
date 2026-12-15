@@ -2667,7 +2667,7 @@ sources/1 = SubResource("TileSetAtlasSource_g3wu3")
 [node name="Level" type="Node2D" unique_id=159042618]
 
 [node name="Player" parent="." unique_id=860349107 node_paths=PackedStringArray("camera") instance=ExtResource("2_jptyp")]
-position = Vector2(535, 2233)
+position = Vector2(2416, 837)
 camera = NodePath("../FollowCamera")
 
 [node name="FollowCamera" parent="." unique_id=672479724 node_paths=PackedStringArray("room", "player") instance=ExtResource("1_2s2j5")]
