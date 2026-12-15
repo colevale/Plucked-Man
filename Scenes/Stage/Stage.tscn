@@ -4362,6 +4362,7 @@ keycardNum = 1
 =======
 [node name="KeyCard" parent="Sections/Section 1/Rooms/Room16" unique_id=686949198 instance=ExtResource("19_xgwpl")]
 position = Vector2(957, -5)
+<<<<<<< HEAD
 >>>>>>> parent of 6af8222 (Added new sprites for keycards and powerups)
 
 [node name="Buttons + Barriers" type="Node" parent="Sections/Section 1/Rooms/Room16" unique_id=182153591]
@@ -4473,6 +4474,8 @@ offPos = Vector2(-115, -200)
 onPhases = Array[bool]([false, false, false, true, false, false])
 whichWall = Vector2(1, 0)
 swapXOnFail = true
+=======
+>>>>>>> parent of 6af8222 (Added new sprites for keycards and powerups)
 
 [node name="Room17" type="TileMapLayer" parent="Sections/Section 1/Rooms" unique_id=1522537329]
 position = Vector2(1696, 960)
@@ -5479,8 +5482,11 @@ activate_triggers = [NodePath("../Barrier")]
 [node name="KeyCard" parent="Sections/Section 2/Rooms/Room8" unique_id=732821749 node_paths=PackedStringArray("activate_triggers") instance=ExtResource("19_xgwpl")]
 position = Vector2(241, -167)
 <<<<<<< HEAD
+<<<<<<< HEAD
 activate_triggers = [NodePath("../../../../Boss Hallway/Rooms/Room1/Buttons + Barriers/Barrier2")]
 keycardNum = 2
+=======
+>>>>>>> parent of 6af8222 (Added new sprites for keycards and powerups)
 =======
 >>>>>>> parent of 6af8222 (Added new sprites for keycards and powerups)
 
@@ -6227,10 +6233,15 @@ shape = SubResource("RectangleShape2D_q8vvy")
 position = Vector2(963, -1057)
 
 <<<<<<< HEAD
+<<<<<<< HEAD
 [node name="KeyCard" parent="Sections/Section 3/Rooms/Room3" unique_id=1059866643 node_paths=PackedStringArray("activate_triggers") instance=ExtResource("19_xgwpl")]
 position = Vector2(896, -911)
 activate_triggers = [NodePath("../../../../Boss Hallway/Rooms/Room1/Buttons + Barriers/Barrier3")]
 keycardNum = 3
+=======
+[node name="KeyCard" parent="Sections/Section 3/Rooms/Room3" unique_id=1059866643 instance=ExtResource("19_xgwpl")]
+position = Vector2(896, -924)
+>>>>>>> parent of 6af8222 (Added new sprites for keycards and powerups)
 =======
 [node name="KeyCard" parent="Sections/Section 3/Rooms/Room3" unique_id=1059866643 instance=ExtResource("19_xgwpl")]
 position = Vector2(896, -924)
