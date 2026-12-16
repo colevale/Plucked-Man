@@ -10,10 +10,10 @@ config_version=5
 
 [application]
 
-config/name="Plucked Man"
+config/name="Pluckbots"
 run/main_scene="uid://wtecctfxe1q6"
 config/features=PackedStringArray("4.8", "Forward Plus")
-config/icon="res://icon.svg"
+config/icon="uid://dsb06hsfy441p"
 
 [autoload]
 
