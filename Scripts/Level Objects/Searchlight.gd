@@ -51,10 +51,10 @@ func _process(delta: float) -> void:
 			if !prevColliding :
 				prevColliding = true
 				soundSpot.playRand()
-		else :
-			light.material.set_shader_parameter("Color", idleColor)
-			eyeSprite.self_modulate = idleColor
-			prevColliding = false
+	if !is_instance_valid(ray.get_collider()) || !(ray.is_colliding() && ray.get_collider().is_in_group("Player")) :
+		light.material.set_shader_parameter("Color", idleColor)
+		eyeSprite.self_modulate = idleColor
+		prevColliding = false
 		
 		
 func _enableRay(isOn : bool) :

@@ -44,8 +44,12 @@ var pluckmanLeverInteraction: bool
 
 
 var prevOnFloor : bool = true
+var isDead : bool = false
 
 func _physics_process(delta: float) -> void:
+	if isDead : 
+		return
+		
 	# Add the gravity.
 	if is_on_floor():
 		jumps_used = 0
@@ -179,6 +183,8 @@ func addMorePluckman():
 		return false
 
 func _updateHP(dir : int):
+	if isDead :
+		return
 	super._updateHP(dir)
 	if curHP > 0 && dir > 0:
 		soundHit.playRand()
@@ -189,6 +195,10 @@ func _updateHP(dir : int):
 
 func _onDeath():
 	# try to find a way to set reference pluckmen back to idle and to remove the player reference
+	
+	#reset the music to base
+	AudioManager.instance._resetPhase()
+	
 	if deletaOnDeath:
 		if pluckmanArray.size() > 0:
 			for i in range(pluckmanArray.size()):
@@ -198,7 +208,11 @@ func _onDeath():
 			for i in range(thrownPluckmen.size()):
 				thrownPluckmen[i].change_state(0)
 				thrownPluckmen[i].remove_player()
-		
+				
+		soundDeath.playRand()
+		isDead = true
+		await get_tree().create_timer(1).timeout
+		isDead = false
 		queue_free()
 
 # OPTIONAL if camera will always be in final game just set it as an onready instead

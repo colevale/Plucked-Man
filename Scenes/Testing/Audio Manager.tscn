@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://liqwdpkjn4ci"]
+
+[ext_resource type="Script" uid="uid://ckgiwfb5bp700" path="res://Scripts/General/Audio Manager.gd" id="1_rt1jn"]
+[ext_resource type="AudioStream" uid="uid://nsx2jpagntqk" path="res://Audio/Music/Pluckman Atmosphere.ogg" id="1_yuijs"]
+[ext_resource type="AudioStream" uid="uid://btjjkfspxvljy" path="res://Audio/Music/Poss Phase 1.wav" id="2_rt1jn"]
+[ext_resource type="AudioStream" uid="uid://bwvkdaw0phg6t" path="res://Audio/Music/Boss Phase 2.ogg" id="3_lh881"]
+[ext_resource type="AudioStream" uid="uid://6w4lu8wambhl" path="res://Audio/Music/Boss Phase 3.ogg" id="4_p0cs8"]
+[ext_resource type="AudioStream" uid="uid://dpfcv2itadij7" path="res://Audio/Music/Boss Phase 4.ogg" id="5_xthbl"]
+
+[node name="Audio Manager" type="Node2D" unique_id=368897774]
+script = ExtResource("1_rt1jn")
+
+[node name="Roaming" type="AudioStreamPlayer2D" parent="." unique_id=819724077]
+stream = ExtResource("1_yuijs")
+parameters/looping = true
+
+[node name="Boss 1" type="AudioStreamPlayer2D" parent="." unique_id=447396458]
+stream = ExtResource("2_rt1jn")
+
+[node name="Boss 2" type="AudioStreamPlayer2D" parent="." unique_id=681438120]
+stream = ExtResource("3_lh881")
+parameters/looping = true
+
+[node name="Boss 3" type="AudioStreamPlayer2D" parent="." unique_id=1685798239]
+stream = ExtResource("4_p0cs8")
+parameters/looping = true
+
+[node name="Boss 4" type="AudioStreamPlayer2D" parent="." unique_id=310698778]
+stream = ExtResource("5_xthbl")
+parameters/looping = true

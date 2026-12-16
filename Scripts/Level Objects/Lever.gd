@@ -9,14 +9,16 @@ var clickPos: Vector2
 var inArea: bool = false
 var flipped: bool = false
 
+@onready var soundPress : AudioRand = $"Sound Press"
+
 func _ready() -> void:
 	animated_sprite_2d.flip_h = false
 
 func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("click") and inArea and !flipped:
 		clickPos = get_global_mouse_position()
-		if global_position.distance_to(clickPos) < spriteRadius:
-			leverSwitched()
+		#if global_position.distance_to(clickPos) < spriteRadius:
+		leverSwitched()
 
 func leverSwitched():
 	flipped = true

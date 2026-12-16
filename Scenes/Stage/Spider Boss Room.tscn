@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://kc584722235l" path="res://Scenes/Player Objects/Follow Camera.tscn" id="1_of355"]
 [ext_resource type="PackedScene" uid="uid://cclg2aqoigr26" path="res://Scenes/Player Objects/Player.tscn" id="2_g16hp"]
 [ext_resource type="Texture2D" uid="uid://b6fh5wf78njth" path="res://Art/Sprites/Tiles/Tile 2.png" id="3_7rswe"]
+[ext_resource type="PackedScene" uid="uid://liqwdpkjn4ci" path="res://Scenes/Testing/Audio Manager.tscn" id="3_cdxck"]
 [ext_resource type="Texture2D" uid="uid://bpek65jw7rcp3" path="res://Art/Sprites/Tiles/Tile 3.png" id="4_du5ts"]
 [ext_resource type="Texture2D" uid="uid://behig4ywdgxra" path="res://Art/Sprites/Tiles/Tile 1.png" id="5_at0x6"]
 [ext_resource type="PackedScene" uid="uid://ix088eq7ber1" path="res://Scenes/Enemies/Spider Boss.tscn" id="6_jqi84"]
@@ -95,6 +96,8 @@ player = NodePath("../Player")
 [node name="Player" parent="." unique_id=860349107 node_paths=PackedStringArray("camera") instance=ExtResource("2_g16hp")]
 position = Vector2(-155, 208)
 camera = NodePath("../FollowCamera")
+
+[node name="Audio Manager" parent="Player" unique_id=368897774 instance=ExtResource("3_cdxck")]
 
 [node name="Pluckman" parent="." unique_id=581896398 instance=ExtResource("11_fii5j")]
 position = Vector2(-228, 197)

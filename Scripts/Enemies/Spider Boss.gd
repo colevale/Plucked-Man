@@ -173,6 +173,7 @@ func _on_cover_hitbox_body_entered(body: Node2D) -> void:
 	
 	iframes = iframesMax
 	phase += 1
+	AudioManager.instance._setPhase(phase)
 	
 	match phase :
 		1:
@@ -187,6 +188,7 @@ func _on_cover_hitbox_body_entered(body: Node2D) -> void:
 			dontStop = true
 		5 : 
 			_defeat()
+			AudioManager.instance._setPhase()
 			return
 
 	

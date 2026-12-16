@@ -52,6 +52,7 @@ collision_mask = 11
 
 [node name="Right Ray" type="RayCast2D" parent="Rays/Move Rays" index="0" unique_id=818916835]
 target_position = Vector2(30, 0)
+collision_mask = 17
 script = ExtResource("3_58eoa")
 
 [node name="Thruster" type="Sprite2D" parent="Rays/Move Rays/Right Ray" index="0" unique_id=614662653]
@@ -77,6 +78,7 @@ frame = 2
 
 [node name="Left Ray" type="RayCast2D" parent="Rays/Move Rays" index="1" unique_id=1931288282]
 target_position = Vector2(-30, 0)
+collision_mask = 17
 script = ExtResource("3_58eoa")
 
 [node name="Thruster" type="Sprite2D" parent="Rays/Move Rays/Left Ray" index="0" unique_id=1937296544]
@@ -102,6 +104,7 @@ frame = 2
 
 [node name="Up Ray" type="RayCast2D" parent="Rays/Move Rays" index="2" unique_id=997653205]
 target_position = Vector2(0, -30)
+collision_mask = 17
 script = ExtResource("3_58eoa")
 
 [node name="Thruster" type="Sprite2D" parent="Rays/Move Rays/Up Ray" index="0" unique_id=1653085252]
@@ -126,6 +129,7 @@ frame = 2
 
 [node name="Down Ray" type="RayCast2D" parent="Rays/Move Rays" index="3" unique_id=1720906939]
 target_position = Vector2(0, 30)
+collision_mask = 17
 script = ExtResource("3_58eoa")
 
 [node name="Thruster" type="Sprite2D" parent="Rays/Move Rays/Down Ray" index="0" unique_id=1823692047]

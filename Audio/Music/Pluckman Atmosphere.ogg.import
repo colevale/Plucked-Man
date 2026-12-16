@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://nsx2jpagntqk"
+path="res://.godot/imported/Pluckman Atmosphere.ogg-6a5942b890c7ca7b0a6ddf9838fec08c.oggvorbisstr"
+
+[deps]
+
+source_file="res://Audio/Music/Pluckman Atmosphere.ogg"
+dest_files=["res://.godot/imported/Pluckman Atmosphere.ogg-6a5942b890c7ca7b0a6ddf9838fec08c.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

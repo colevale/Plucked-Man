@@ -215,14 +215,17 @@ target_position = Vector2(0, 60)
 [node name="Horizontal Ray" type="RayCast2D" parent="Rays" index="1" unique_id=490659924]
 position = Vector2(0, 6)
 target_position = Vector2(18, 0)
+collision_mask = 17
 
 [node name="Left Vertical Ray" type="RayCast2D" parent="Rays" index="2" unique_id=542555814]
 position = Vector2(-11, 0)
 target_position = Vector2(0, -10)
+collision_mask = 17
 
 [node name="Right Vertical Ray" type="RayCast2D" parent="Rays" index="3" unique_id=1195641918]
 position = Vector2(11, 0)
 target_position = Vector2(0, -10)
+collision_mask = 17
 
 [node name="Searchlight" parent="." index="2" unique_id=229370074]
 material = SubResource("ShaderMaterial_lx01h")

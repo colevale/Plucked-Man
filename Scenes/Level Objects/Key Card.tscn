@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://coe1prs3gwvbt" path="res://Art/Sprites/Items/keycard02.png" id="3_xxwk2"]
 [ext_resource type="Texture2D" uid="uid://cbkkt2ncwxm7t" path="res://Art/Sprites/Items/keycard03.png" id="4_63yb2"]
 [ext_resource type="Texture2D" uid="uid://ns0ne8umrteq" path="res://Art/Sprites/Items/keycard04.png" id="5_miqmy"]
+[ext_resource type="AudioStream" uid="uid://cmkuo55nu6vra" path="res://Audio/Sounds/Pickup Item.wav" id="6_63yb2"]
+[ext_resource type="Script" uid="uid://den8urn7xnx78" path="res://Scripts/General/Audio Randomizer.gd" id="7_miqmy"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_xraow"]
 animations = [{
@@ -41,5 +43,10 @@ frame_progress = 0.59045875
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2027217146]
 position = Vector2(0, -1)
 shape = SubResource("RectangleShape2D_ac3uq")
+
+[node name="Pickup Sound" type="AudioStreamPlayer2D" parent="." unique_id=973881722]
+stream = ExtResource("6_63yb2")
+volume_db = -12.0
+script = ExtResource("7_miqmy")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

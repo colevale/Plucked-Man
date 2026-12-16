@@ -132,14 +132,17 @@ shape = SubResource("RectangleShape2D_bhdhs")
 
 [node name="Horizontal Ray" type="RayCast2D" parent="Rays" parent_id_path=PackedInt32Array(291469396) index="1" unique_id=48133772]
 target_position = Vector2(14, 0)
+collision_mask = 17
 
 [node name="Left Vertical Ray" type="RayCast2D" parent="Rays" parent_id_path=PackedInt32Array(291469396) index="2" unique_id=13977972]
 position = Vector2(-11, 0)
 target_position = Vector2(0, 17)
+collision_mask = 17
 
 [node name="Right Vertical Ray" type="RayCast2D" parent="Rays" parent_id_path=PackedInt32Array(291469396) index="3" unique_id=1768382041]
 position = Vector2(11, 0)
 target_position = Vector2(0, 17)
+collision_mask = 17
 
 [node name="Searchlight" parent="." index="2" unique_id=229370074]
 material = SubResource("ShaderMaterial_f7wve")

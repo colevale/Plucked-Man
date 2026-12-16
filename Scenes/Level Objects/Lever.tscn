@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://cfearn474kjop" path="res://Scripts/Level Objects/Lever.gd" id="1_81bjl"]
 [ext_resource type="Texture2D" uid="uid://bcv132hxeq5v7" path="res://Art/Sprites/Placeholders/Lever.png" id="1_e5jd7"]
+[ext_resource type="AudioStream" uid="uid://bjyifd0e42dxm" path="res://Audio/Sounds/Button Push.wav" id="3_7g8r6"]
+[ext_resource type="Script" uid="uid://den8urn7xnx78" path="res://Scripts/General/Audio Randomizer.gd" id="4_7dnbh"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_yf5fn"]
 animations = [{
@@ -30,6 +32,11 @@ collision_mask = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="FlipDistance" unique_id=1477478646]
 shape = SubResource("CircleShape2D_57qmd")
+
+[node name="Sound Press" type="AudioStreamPlayer2D" parent="." unique_id=1287379434]
+stream = ExtResource("3_7g8r6")
+volume_db = -10.0
+script = ExtResource("4_7dnbh")
 
 [connection signal="body_entered" from="FlipDistance" to="." method="_on_flip_distance_body_entered"]
 [connection signal="body_exited" from="FlipDistance" to="." method="_on_flip_distance_body_exited"]
