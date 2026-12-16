@@ -827,11 +827,11 @@ texture = ExtResource("3_sqlok")
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_coxvt"]
 texture = ExtResource("21_g3wu3")
 texture_region_size = Vector2i(32, 32)
-0:0/next_alternative_id = 2
+0:0/animation_frame_0/duration = 0.2
+0:0/animation_frame_1/duration = 0.2
+0:0/animation_frame_2/duration = 0.2
+0:0/animation_frame_3/duration = 0.2
 0:0/0 = 0
-1:0/0 = 0
-2:0/0 = 0
-3:0/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ahbsv"]
 texture = ExtResource("22_ahbsv")
